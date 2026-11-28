@@ -70,6 +70,10 @@ import studentCommsRoom from "@/assets/student-rollout-comms-room-wide.webp.asse
 import platinumLifeRack from "@/assets/platinum-life-network-rack-privacy.webp.asset.json";
 import platinumLifeCabling from "@/assets/platinum-life-rack-cabling-privacy.webp.asset.json";
 import refurbishedKeyboard from "@/assets/refurbished-laptop-keyboard-view.webp.asset.json";
+import incoHarbourCctv from "@/assets/inco-creative-harbour-cctv.webp.asset.json";
+import specialisedCablingRack from "@/assets/specialised-data-cabling-rack.webp.asset.json";
+import classroomProjector from "@/assets/classroom-projector-installation.webp.asset.json";
+import projectorDetail from "@/assets/projector-equipment-detail.webp.asset.json";
 import refurbishedConvertible from "@/assets/refurbished-laptop-convertible-view.webp.asset.json";
 
 export interface CaseStudy {
@@ -860,6 +864,12 @@ export const CASE_STUDIES: CaseStudy[] = [
         alt: "UGREEN NASync DXP8800 Plus eight-bay network storage unit",
         width: 702,
         height: 878,
+      },      {
+        src: incoHarbourCctv.url,
+        caption: "Exterior CCTV view overlooking the harbour",
+        alt: "Example exterior CCTV camera view overlooking a harbour, supplied as an example view",
+        width: 1280,
+        height: 470,
       },
     ],
   },
@@ -937,6 +947,62 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
+    slug: "specialised-data-cabling",
+    client: "Specialised data cabling",
+    title: "Specialised Data Cabling & Network Troubleshooting",
+    industry: "Commercial & Corporate Offices",
+    location: "",
+    hero: specialisedCablingRack.url,
+    heroPhoto: {
+      alt: "Example network rack with patch panels and cabling, shown as network infrastructure Siyakha has worked on",
+      caption: "Example of network infrastructure worked on",
+      width: 494,
+      height: 803,
+      portrait: true,
+    },
+    summary: "Siyakha Technology Solutions provides specialised copper and fibre data cabling and troubleshoots networks across South Africa, from data points and cabinets to switches and Wi-Fi.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Structured Cabling", "Network Troubleshooting"],
+    factual: {
+      overview: "Siyakha Technology Solutions provides specialised data cabling and troubleshoots networks across South Africa. The photo shows an example of network infrastructure our team has worked on. Enquire to discuss your site and availability.",
+      scopeLabel: "What we can help with",
+      scope: ["Structured copper and fibre data cabling", "Data point termination and testing", "Cabinet and patch panel work", "Network fault-finding across switches, Wi-Fi and cabling"],
+    },
+  },
+  {
+    slug: "projector-installations",
+    client: "Projector installations",
+    title: "Projector Installations for Classrooms & Boardrooms",
+    industry: "Schools & Education",
+    location: "",
+    hero: classroomProjector.url,
+    heroPhoto: {
+      alt: "Ceiling-mounted projector installation in a classroom",
+      caption: "Classroom projector installation",
+      width: 494,
+      height: 878,
+      portrait: true,
+    },
+    summary: "Siyakha Technology Solutions installs projectors for classrooms, training rooms and boardrooms, including mounting, AV cable routing, picture alignment and testing.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Projector Installation", "AV Cabling"],
+    factual: {
+      overview: "Siyakha Technology Solutions installs projectors for classrooms, training rooms and boardrooms. Enquire to discuss your room and requirements.",
+      scopeLabel: "What we can help with",
+      scope: ["Projector mounting", "AV cable routing", "Picture alignment and testing", "Classrooms, training rooms and boardrooms"],
+      galleryLabel: "Installation detail",
+    },
+    gallery: [
+      { src: projectorDetail.url, caption: "InFocus projector installed by Siyakha", alt: "InFocus projector installed by Siyakha", width: 494, height: 878, enhanced: true },
+    ],
+  },
+  {
     slug: "eve-on-board-guest-wifi-website-voip",
     client: "Eve on Board",
     title: "Eve on Board: Guest Wi-Fi, Website & VoIP Support",
@@ -967,6 +1033,15 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
 ];
+
+export const PROJECT_CATEGORIES = ["All", "Specialised Data Cabling", "Network Troubleshooting", "Projector & AV Installation"] as const;
+
+/** Explicit, owner-confirmed category membership; never inferred from prose. */
+export const PROJECT_CATEGORY_SLUGS: Record<Exclude<(typeof PROJECT_CATEGORIES)[number], "All">, readonly string[]> = {
+  "Specialised Data Cabling": ["sun-international-head-office", "sapath-network-infrastructure", "exmile-student-accommodation", "marist-brothers-linmeyer", "specialised-data-cabling"],
+  "Network Troubleshooting": ["platinum-life-network-infrastructure-support", "specialised-data-cabling"],
+  "Projector & AV Installation": ["tiger-brands-boardroom-technology", "projector-installations"],
+};
 
 export function getCaseStudy(slug: string) {
   return CASE_STUDIES.find((c) => c.slug === slug);

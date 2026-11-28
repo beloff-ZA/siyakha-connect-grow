@@ -14,3 +14,4 @@
 - Campaign-only email routing and idempotency stay server-owned; public clients cannot choose recipients, URLs or storage paths, and provider acceptance is not delivery confirmation.
 - Project service badges reuse each CASE_STUDIES entry’s services through ProjectServices on listing and detail views; shared rendering prevents service assignments or presentation from diverging.
 - The shared thumbnail/dialog gallery is scoped to Sun International, Tiger Brands, Capital Air, the short-stay solution showcase, SAPath and student accommodation rollout slugs and reuses existing photo metadata with a client-specific accessible description; other galleries retain their original rendering.
+- Projects category filters use explicit PROJECT_CATEGORY_SLUGS membership in caseStudies.ts; categories are never inferred from prose, so support requests and AV work are not misclassified.

@@ -1,12 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import heroVideo from "@/assets/hero-cable-management.mp4.asset.json";
-import heroPoster from "@/assets/hero-cable-management-poster.jpg.asset.json";
+import paballoPhoto from "@/assets/paballo-siyakha-team.webp.asset.json";
 import { enquiryHref } from "@/lib/leadForm";
 import { BRAND } from "@/lib/brand";
 
-const HERO_VIDEO = heroVideo.url;
-const HERO_POSTER = heroPoster.url;
 
 /**
  * Master-brand homepage hero. Positioning is business-technology first —
@@ -14,21 +11,6 @@ const HERO_POSTER = heroPoster.url;
  */
 const HomeHero = () => (
   <section className="relative flex flex-col bg-background overflow-hidden">
-    <div className="absolute inset-0">
-      <video
-        src={HERO_VIDEO}
-        poster={HERO_POSTER}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        className="absolute inset-0 w-full h-full object-cover grayscale brightness-[0.55]"
-        aria-hidden="true"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/55 via-background/25 to-background" />
-    </div>
-
     <div className="relative z-10 container mx-auto px-6 lg:px-10 pt-10">
       <div className="flex items-center justify-between gap-4 text-[10px] md:text-[11px] uppercase tracking-[0.22em] text-foreground/70">
         <span>Johannesburg · Durban · Business Technology</span>
@@ -36,13 +18,13 @@ const HomeHero = () => (
       </div>
     </div>
 
-    <div className="relative z-10 flex-1 flex items-center py-16 md:py-24">
-      <div className="container mx-auto px-6 lg:px-10">
-        <div className="max-w-5xl">
+    <div className="relative z-10 flex-1 flex items-center py-10 md:py-20">
+      <div className="container mx-auto px-6 lg:px-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-center">
+        <div className="min-w-0 max-w-4xl">
           <p className="text-[11px] uppercase tracking-[0.28em] text-foreground/70 mb-6">
             Managed IT · Projects · Security · Digital · AI
           </p>
-          <h1 className="font-display font-light text-[2rem] sm:text-4xl md:text-6xl lg:text-[4.25rem] tracking-[-0.02em] text-foreground leading-[1.06]">
+          <h1 className="font-display font-light text-[2rem] sm:text-4xl md:text-5xl lg:text-[3.5rem] tracking-[-0.02em] text-foreground leading-[1.06]">
             Your technology partner for{" "}
             <span className="italic font-extralight">growing businesses, schools</span> and{" "}
             <span className="italic font-extralight">multi-site properties</span>.
@@ -82,6 +64,22 @@ const HomeHero = () => (
             </Link>
           </div>
         </div>
+
+        <figure className="w-full max-w-[22rem] mx-auto lg:mx-0">
+          <img
+            src={paballoPhoto.url}
+            alt="Paballo with an in-vehicle display setup"
+            width={385}
+            height={505}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="block w-full h-auto border border-foreground/15"
+          />
+          <figcaption className="mt-3 text-[11px] uppercase tracking-[0.22em] text-foreground/70">
+            Paballo, Siyakha Technology Solutions
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>

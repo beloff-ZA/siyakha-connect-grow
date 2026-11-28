@@ -1,13 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { CASE_STUDIES, getCaseStudy, LATEST_PROJECT_SLUGS } from "@/content/caseStudies";
+import { CASE_STUDIES, getCaseStudy, LATEST_PROJECT_SLUGS, PROJECT_CATEGORY_SLUGS } from "@/content/caseStudies";
 import { inferClientType, inferRegion } from "./projectFilters";
 
 describe("confirmed project scope", () => {
+  it("maps project categories to explicit existing slugs", () => {
+    expect(PROJECT_CATEGORY_SLUGS["Network Troubleshooting"]).toEqual(["platinum-life-network-infrastructure-support", "specialised-data-cabling"]);
+    expect(PROJECT_CATEGORY_SLUGS["Projector & AV Installation"]).toEqual(["tiger-brands-boardroom-technology", "projector-installations"]);
+    expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).toContain("sun-international-head-office");
+    Object.values(PROJECT_CATEGORY_SLUGS).flat().forEach(slug => expect(getCaseStudy(slug)).toBeDefined());
+    expect(getCaseStudy("inco-creative-storage")?.gallery?.map(g => g.src.split("/").pop())).toEqual([expect.stringMatching(/\.webp$|\.jpg$|\.png$/), "inco-creative-harbour-cctv.webp"]);
+  });
+
   it("puts Sun first, the laptop showcase immediately before Eve last, preserving every other study's relative order", () => {
     expect(CASE_STUDIES[0]?.slug).toBe("sun-international-head-office");
     expect(CASE_STUDIES[CASE_STUDIES.length - 1]?.slug).toBe("eve-on-board-guest-wifi-website-voip");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 2]?.slug).toBe("refurbished-laptop-sales");
-    expect(CASE_STUDIES.slice(1, -2).map(study => study.slug)).toEqual([
+    expect(CASE_STUDIES[CASE_STUDIES.length - 2]?.slug).toBe("projector-installations");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 3]?.slug).toBe("specialised-data-cabling");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 4]?.slug).toBe("refurbished-laptop-sales");
+    expect(CASE_STUDIES.slice(1, -4).map(study => study.slug)).toEqual([
       "platinum-life-network-infrastructure-support",
       "taxi-fleet-advertising-wifi",
       "short-stay-guest-wifi",
@@ -526,7 +536,7 @@ describe("confirmed project scope", () => {
     expect(study?.equipment).toBeUndefined();
     expect(study?.clientIdentity).toBeUndefined();
     expect(study?.hero).toMatch(/\/inco-creative-nas-delivery\.webp$/);
-    expect(study?.gallery).toHaveLength(1);
+    expect(study?.gallery).toHaveLength(2);
     expect(study?.gallery?.[0]?.src).toMatch(/\/inco-creative-nas-unit\.webp$/);
     expect(JSON.stringify(study)).not.toMatch(/completed|deployed|migrated|award|partner|endorse/i);
     expect(CASE_STUDIES.filter((s) => s.slug === "inco-creative-storage")).toHaveLength(1);

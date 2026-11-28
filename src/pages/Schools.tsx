@@ -1,6 +1,8 @@
 import ServicePageTemplate from "@/components/site/ServicePageTemplate";
 import CaseStudyCard from "@/components/site/CaseStudyCard";
 import SchoolProductsBand from "@/components/site/SchoolProductsBand";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES } from "@/content/caseStudies";
 import {
   Network,
@@ -50,6 +52,20 @@ const Schools = () => (
     extraSection={
       <>
       <SchoolProductsBand />
+      <section className="bg-background border-b border-foreground/10">
+        <div className="container mx-auto px-6 lg:px-10 py-16 md:py-20">
+          <div className="max-w-3xl">
+            <p className="text-[11px] uppercase tracking-[0.28em] text-foreground/60 mb-4">Projector installations</p>
+            <h2 className="font-display font-light text-3xl md:text-5xl tracking-[-0.02em] text-foreground leading-[1.05]">
+              Projectors for <span className="italic font-extralight">classrooms and training rooms</span>.
+            </h2>
+            <p className="mt-6 text-foreground/75 leading-relaxed">Projector mounting, AV cable routing, picture alignment and testing.</p>
+            <Link to="/case-studies/projector-installations" className="mt-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-foreground border-b border-foreground/40 pb-1 hover:border-foreground">
+              See projector installations <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
       <section className="bg-background border-b border-foreground/10">
         <div className="container mx-auto px-6 lg:px-10 py-20 md:py-28">
           <div className="max-w-3xl mb-14">

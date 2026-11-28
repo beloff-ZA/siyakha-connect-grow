@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SiteSEO from "@/components/site/SiteSEO";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { CASE_STUDIES } from "@/content/caseStudies";
+import { CASE_STUDIES, PROJECT_CATEGORIES, PROJECT_CATEGORY_SLUGS } from "@/content/caseStudies";
 import { Button } from "@/components/ui/button";
 import ProjectTypeCover from "@/components/site/ProjectTypeCover";
 import ProjectServices from "@/components/site/ProjectServices";
@@ -17,15 +17,17 @@ const REGIONS = ["All", "South Africa", "GCC", "UK"] as const;
 const Projects = () => {
   const [clientType, setClientType] = useState<string>("All");
   const [region, setRegion] = useState<string>("All");
+  const [category, setCategory] = useState<string>("All");
 
   const filtered = useMemo(
     () =>
       CASE_STUDIES.filter((s) => {
         const ct = inferClientType(s.industry);
         const r = inferRegion(s.location);
-        return (clientType === "All" || ct === clientType) && (region === "All" || r === region);
+        const inCategory = category === "All" || (PROJECT_CATEGORY_SLUGS[category as keyof typeof PROJECT_CATEGORY_SLUGS] ?? []).includes(s.slug);
+        return inCategory && (clientType === "All" || ct === clientType) && (region === "All" || r === region);
       }),
-    [clientType, region],
+    [clientType, region, category],
   );
 
   return (
@@ -48,7 +50,29 @@ const Projects = () => {
             Projects.
           </h1>
 
+          <div className="mt-8 flex flex-wrap gap-3 text-[11px] uppercase tracking-[0.22em]">
+            <Link to="/case-studies/specialised-data-cabling" className="inline-flex items-center gap-2 border-b border-foreground/40 pb-1 text-foreground hover:border-foreground">Specialised data cabling & troubleshooting <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+            <Link to="/case-studies/projector-installations" className="inline-flex items-center gap-2 border-b border-foreground/40 pb-1 text-foreground hover:border-foreground">Projector installations <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+          </div>
+
           <div className="mt-10 flex flex-wrap gap-6">
+            <div role="group" aria-label="Project category">
+              <p className="text-[10px] uppercase tracking-[0.24em] text-foreground/50 mb-2">Project category</p>
+              <div className="flex flex-wrap gap-2">
+                {PROJECT_CATEGORIES.map((c) => (
+                  <Button
+                    key={c}
+                    variant="outline"
+                    size="sm"
+                    aria-pressed={category === c}
+                    onClick={() => setCategory(c)}
+                    className={`px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] border ${category === c ? "bg-foreground text-background border-foreground" : "border-foreground/20 text-foreground/70 hover:text-foreground"}`}
+                  >
+                    {c}
+                  </Button>
+                ))}
+              </div>
+            </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.24em] text-foreground/50 mb-2">Client type</p>
               <div className="flex flex-wrap gap-2">
