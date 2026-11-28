@@ -3,6 +3,26 @@ import { CASE_STUDIES, getCaseStudy, LATEST_PROJECT_SLUGS } from "@/content/case
 import { inferClientType, inferRegion } from "./projectFilters";
 
 describe("confirmed project scope", () => {
+  it("adds one anonymous 20-taxi rollout with only confirmed scope and the two exact supplied photos", () => {
+    const study = getCaseStudy("taxi-fleet-advertising-wifi");
+    expect(CASE_STUDIES.filter(item => item.slug === "taxi-fleet-advertising-wifi")).toHaveLength(1);
+    expect(study?.client).toBe("Taxi fleet rollout");
+    expect(study?.industry).toBe("Transport & Fleet");
+    expect(study?.location).toBe("");
+    expect(study?.year).toBeUndefined();
+    expect(study?.factual?.scopeMetric).toEqual({ value: 20, label: "Taxis" });
+    expect(study?.services).toEqual(["Smart TV installation in taxis", "Onboard advert playback", "Passenger Wi-Fi"]);
+    expect(study?.factual?.scope).toEqual(study?.services);
+    expect(study?.equipment).toBeUndefined();
+    expect(study?.clientIdentity).toBeUndefined();
+    expect(study?.quote).toBeUndefined();
+    expect(study?.results).toEqual([]);
+    expect(study?.hero).toMatch(/\/taxi-fleet-advertising-display\.webp$/);
+    expect(study?.heroPhoto).toMatchObject({ width: 864, height: 1536, portrait: true });
+    expect(study?.gallery).toHaveLength(1);
+    expect(study?.gallery?.[0]).toMatchObject({ src: expect.stringMatching(/\/taxi-fleet-screen-mount\.webp$/), width: 864, height: 1536 });
+    expect(LATEST_PROJECT_SLUGS).not.toContain("taxi-fleet-advertising-wifi");
+  });
   it("adds one short-stay solution showcase with only the offered services and no property or contract claims", () => {
     const study = getCaseStudy("short-stay-guest-wifi");
     expect(CASE_STUDIES.filter(item => item.slug === "short-stay-guest-wifi")).toHaveLength(1);

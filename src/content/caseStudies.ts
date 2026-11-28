@@ -57,6 +57,8 @@ import hospitalityTvConcept from "@/assets/hospitality-tv-welcome-concept.webp.a
 import shortStayLounge from "@/assets/short-stay-guest-wifi-lounge.webp.asset.json";
 import shortStayTv from "@/assets/short-stay-guest-wifi-tv-privacy.webp.asset.json";
 import shortStayLivingArea from "@/assets/short-stay-guest-wifi-living-area.webp.asset.json";
+import taxiFleetDisplay from "@/assets/taxi-fleet-advertising-display.webp.asset.json";
+import taxiFleetScreenMount from "@/assets/taxi-fleet-screen-mount.webp.asset.json";
 
 export interface CaseStudy {
   slug: string;
@@ -95,6 +97,35 @@ export interface CaseStudy {
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: "taxi-fleet-advertising-wifi",
+    client: "Taxi fleet rollout",
+    title: "Taxi Fleet: Advertising Screens & Passenger Wi-Fi",
+    industry: "Transport & Fleet",
+    location: "",
+    hero: taxiFleetDisplay.url,
+    heroPhoto: {
+      alt: "Smart TV advertising display mounted inside a taxi",
+      caption: "In-taxi advertising display",
+      width: 864,
+      height: 1536,
+      portrait: true,
+    },
+    summary: "Siyakha Technology Solutions rolled out in-vehicle smart TV advertising screens and passenger Wi-Fi across 20 taxis. The screens ran adverts, while the Wi-Fi solution provided connectivity for passengers.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Smart TV installation in taxis", "Onboard advert playback", "Passenger Wi-Fi"],
+    factual: {
+      overview: "Siyakha Technology Solutions rolled out in-vehicle smart TV advertising screens and passenger Wi-Fi across 20 taxis. The screens ran adverts, while the Wi-Fi solution provided connectivity for passengers.",
+      scope: ["Smart TV installation in taxis", "Onboard advert playback", "Passenger Wi-Fi"],
+      scopeMetric: { value: 20, label: "Taxis" },
+    },
+    gallery: [
+      { src: taxiFleetScreenMount.url, caption: "Side view of the mounted screen", alt: "Side view of a smart TV screen and mounting frame inside a taxi", width: 864, height: 1536, enhanced: true },
+    ],
+  },
   {
     slug: "short-stay-guest-wifi",
     client: "Short-stay accommodation",
