@@ -987,6 +987,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { src: "/project-photos/cabling-under-workstation.webp", caption: "Cabling under a workstation", alt: "Example of network cabling routed under a workstation", width: 444, height: 605, enhanced: true },
       { src: "/project-photos/network-switch-stack.webp", caption: "Network switch stack", alt: "Example network switch stack", width: 410, height: 474, enhanced: true },
       { src: "/project-photos/network-planning-map.webp", caption: "Network planning map", alt: "Network planning map used to plan cabling work", width: 697, height: 244, enhanced: true, thumbFit: "contain" },
+      { src: "/project-photos/network-infrastructure-equipment-room.webp", caption: "Network infrastructure equipment room", alt: "Generic view of a network infrastructure equipment room", width: 440, height: 590, enhanced: true },
     ],
   },
   {
@@ -1223,6 +1224,30 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
+    slug: "insurance-network-infrastructure",
+    client: "Insurance companies",
+    title: "Network Infrastructure for Insurance Companies",
+    industry: "Commercial & Corporate Offices",
+    location: "",
+    hero: "/project-photos/insurance-network-installation-team.webp",
+    heroPhoto: { alt: "Siyakha team working on network infrastructure for an insurance company", caption: "Network infrastructure installation", width: 465, height: 693, portrait: true, preserveFullScene: true },
+    summary: "Siyakha built network infrastructure for insurance companies, including network cabinet and switching work.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Network Infrastructure", "Network Cabinets", "Switching"],
+    factual: {
+      overview: "Siyakha built network infrastructure for insurance companies, including network cabinet and switching work.",
+      scopeLabel: "Project scope",
+      scope: ["Network infrastructure", "Network cabinet work", "Switching work"],
+      galleryLabel: "Project photographs",
+    },
+    gallery: [
+      { src: "/project-photos/insurance-network-switch-rack.webp", caption: "Network switch rack", alt: "Network switch rack with patch cabling", width: 263, height: 800, enhanced: true, objectPosition: "center 40%" },
+    ],
+  },
+  {
     slug: "eve-on-board-guest-wifi-website-voip",
     client: "Eve on Board",
     title: "Eve on Board: Guest Wi-Fi, Website & VoIP Support",
@@ -1258,7 +1283,7 @@ export const PROJECT_CATEGORIES = ["All", "Specialised Data Cabling", "Network T
 
 /** Explicit, owner-confirmed category membership; never inferred from prose. */
 export const PROJECT_CATEGORY_SLUGS: Record<Exclude<(typeof PROJECT_CATEGORIES)[number], "All">, readonly string[]> = {
-  "Specialised Data Cabling": ["sun-international-head-office", "sapath-network-infrastructure", "exmile-student-accommodation", "marist-brothers-linmeyer", "specialised-data-cabling", "school-network-upgrade-and-training"],
+  "Specialised Data Cabling": ["sun-international-head-office", "sapath-network-infrastructure", "exmile-student-accommodation", "marist-brothers-linmeyer", "specialised-data-cabling", "school-network-upgrade-and-training", "insurance-network-infrastructure"],
   "Network Troubleshooting": ["platinum-life-network-infrastructure-support", "specialised-data-cabling"],
   "Projector & AV Installation": ["tiger-brands-boardroom-technology", "projector-installations", "smart-boards-in-classrooms"],
   "Website Services": ["frederic-place-donated-website"],

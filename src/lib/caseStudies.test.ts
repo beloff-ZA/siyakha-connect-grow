@@ -12,24 +12,26 @@ describe("confirmed project scope", () => {
   });
 
   it("adds the November batch before Eve with all 27 bundled photos in their specified entries", () => {
-    expect(CASE_STUDIES.slice(-9, -1).map(s => s.slug)).toEqual(["smart-boards-in-classrooms", "school-network-upgrade-and-training", "pretoria-field-skills-development", "creative-display-and-workstation-supply", "edenvale-microsoft-365-data-restoration", "famous-brands-johannesburg-field-support", "frederic-place-donated-website", "always-on-it-helion-field-support"]);
+    expect(CASE_STUDIES.slice(-10, -2).map(s => s.slug)).toEqual(["smart-boards-in-classrooms", "school-network-upgrade-and-training", "pretoria-field-skills-development", "creative-display-and-workstation-supply", "edenvale-microsoft-365-data-restoration", "famous-brands-johannesburg-field-support", "frederic-place-donated-website", "always-on-it-helion-field-support"]);
     const used = CASE_STUDIES.flatMap(s => [s.hero, ...(s.gallery ?? []).map(g => g.src)]).filter(u => u.startsWith("/project-photos/"));
-    expect(new Set(used).size).toBe(30);
-    expect(used.length).toBe(30);
+    expect(new Set(used).size).toBe(33);
+    expect(used.length).toBe(33);
     expect(PROJECT_CATEGORY_SLUGS["Website Services"]).toEqual(["frederic-place-donated-website"]);
     expect(PROJECT_CATEGORY_SLUGS["Projector & AV Installation"]).toContain("smart-boards-in-classrooms");
     expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).toContain("school-network-upgrade-and-training");
-    expect(getCaseStudy("specialised-data-cabling")?.gallery).toHaveLength(6);
+    expect(getCaseStudy("specialised-data-cabling")?.gallery).toHaveLength(7);
+    expect(CASE_STUDIES[CASE_STUDIES.length - 2]?.slug).toBe("insurance-network-infrastructure");
+    expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).toContain("insurance-network-infrastructure");
     expect(getCaseStudy("projector-installations")?.gallery?.[0]?.caption).toBe("InFocus projector installed by Siyakha");
   });
 
   it("puts Sun first, the laptop showcase immediately before Eve last, preserving every other study's relative order", () => {
     expect(CASE_STUDIES[0]?.slug).toBe("sun-international-head-office");
     expect(CASE_STUDIES[CASE_STUDIES.length - 1]?.slug).toBe("eve-on-board-guest-wifi-website-voip");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 10]?.slug).toBe("projector-installations");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 11]?.slug).toBe("specialised-data-cabling");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 12]?.slug).toBe("refurbished-laptop-sales");
-    expect(CASE_STUDIES.slice(1, -12).map(study => study.slug)).toEqual([
+    expect(CASE_STUDIES[CASE_STUDIES.length - 11]?.slug).toBe("projector-installations");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 12]?.slug).toBe("specialised-data-cabling");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 13]?.slug).toBe("refurbished-laptop-sales");
+    expect(CASE_STUDIES.slice(1, -13).map(study => study.slug)).toEqual([
       "platinum-life-network-infrastructure-support",
       "taxi-fleet-advertising-wifi",
       "short-stay-guest-wifi",

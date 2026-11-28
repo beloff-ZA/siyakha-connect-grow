@@ -130,6 +130,11 @@ const About = () => (
             </figcaption>
           </figure>
         </div>
+        <figure className="mt-16 max-w-md">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-foreground/60 mb-6">Meet our senior network engineers</p>
+          <img src="/project-photos/michael-and-tebogo-network-engineers.webp" alt="Michael and Tebogo, senior network engineers at Siyakha Technology Solutions" width={871} height={1050} loading="lazy" decoding="async" className="block w-full h-auto border border-foreground/15" />
+          <figcaption className="pt-4 text-[11px] uppercase tracking-[0.24em] text-foreground/70">Michael and Tebogo, senior network engineers at Siyakha Technology Solutions</figcaption>
+        </figure>
       </div>
     </section>
 
