@@ -640,6 +640,6 @@ describe("fibre and Umlazi café cases", () => {
     expect(u.year).toBe("2014");
     expect(u.gallery?.map(g => g.caption.split(":")[0])).toEqual(["Workstation setup", "Workstation setup", "Work in progress", "Work in progress"]);
     expect(CASE_STUDIES[0].slug).toBe("sun-international-head-office");
-    expect(CASE_STUDIES.at(-1)?.slug).toBe("eve-on-board-guest-wifi-website-voip");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 1]?.slug).toBe("eve-on-board-guest-wifi-website-voip");
   });
 });
