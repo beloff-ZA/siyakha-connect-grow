@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
-import cableVideo from "@/assets/hero-cable-management.mp4.asset.json";
 import paballoPhoto from "@/assets/paballo-siyakha-team.webp.asset.json";
 import sunExterior from "@/assets/sun-international-head-office.jpg.asset.json";
 import { enquiryHref } from "@/lib/leadForm";
@@ -13,7 +12,7 @@ import { enquiryHref } from "@/lib/leadForm";
  * captioned as Paballo's work.
  */
 /** Paballo still shows first; the cable-management clip plays over it only when motion is allowed and playback succeeds. */
-const HeroMedia = () => {
+const HeroMedia = ({ onPlayingChange }: { onPlayingChange?: (p: boolean) => void }) => {
   const ref = useRef<HTMLVideoElement>(null);
   const [allowMotion, setAllowMotion] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -57,7 +56,7 @@ const HeroMedia = () => {
         {showVideo && (
           <video
             ref={ref}
-            src={cableVideo.url}
+            src="/media/hero-cable-management-loop.mp4"
             poster={paballoPhoto.url}
             muted
             loop
@@ -66,9 +65,9 @@ const HeroMedia = () => {
             preload="metadata"
             aria-hidden="true"
             tabIndex={-1}
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            onError={() => setFailed(true)}
+            onPlaying={() => { setPlaying(true); onPlayingChange?.(true); }}
+            onPause={() => { setPlaying(false); onPlayingChange?.(false); }}
+            onError={() => { setFailed(true); onPlayingChange?.(false); }}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${playing ? "opacity-100" : "opacity-0"}`}
           />
         )}
@@ -88,7 +87,9 @@ const HeroMedia = () => {
   );
 };
 
-const HomeHero = () => (
+const HomeHero = () => {
+  const [clipPlaying, setClipPlaying] = useState(false);
+  return (
   <section className="relative bg-ink text-ink-foreground overflow-hidden">
     <div
       aria-hidden="true"
@@ -106,9 +107,9 @@ const HomeHero = () => (
 
       <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:self-center">
         <figure className="grid grid-cols-[minmax(0,13rem)_minmax(0,1fr)] lg:block gap-4 items-start">
-          <HeroMedia />
+          <HeroMedia onPlayingChange={setClipPlaying} />
           <figcaption className="text-[11px] uppercase tracking-[0.2em] text-ink-foreground/70 lg:mt-3 max-w-[9rem] lg:max-w-none">
-            Paballo, Siyakha Technology Solutions
+            {clipPlaying ? "Cable management in action" : "Paballo, Siyakha Technology Solutions"}
           </figcaption>
         </figure>
 
@@ -165,5 +166,6 @@ const HomeHero = () => (
     </div>
   </section>
 );
+};
 
 export default HomeHero;
