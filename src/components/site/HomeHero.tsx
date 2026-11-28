@@ -1,157 +1,200 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
-import paballoPhoto from "@/assets/paballo-siyakha-team.webp.asset.json";
 import { enquiryHref } from "@/lib/leadForm";
 
+type Marker = { label: string; x: number; y: number; side: "left" | "right" };
+
 /**
- * Homepage hero: ink-navy editorial two-column layout. Paballo is the main
- * photograph (DOM-placed right after the H1 so it shows early on mobile). The
- * Sun International exterior is a separate, labelled project card and is never
- * captioned as Paballo's work.
+ * Illustrative brand scenes (not client deployments or endorsements), shown in
+ * this exact order. `focusX` is the horizontal anchor (0–1) kept in view when
+ * the 2.4:1 photo is cropped. Marker x/y are percentages of the full photo.
  */
-/** Paballo still shows first; the cable-management clip plays over it only when motion is allowed and playback succeeds. */
-const HeroMedia = ({ onPlayingChange }: { onPlayingChange?: (p: boolean) => void }) => {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [allowMotion, setAllowMotion] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [playing, setPlaying] = useState(false);
+export const HERO_SLIDES = [
+  { src: "/media/home/siyakha-hero-train.webp", label: "Connected work", alt: "Professional working on a laptop aboard a train", focusX: 0.62 },
+  { src: "/media/home/siyakha-hero-golf.webp", label: "Performance", alt: "Golfer mid-swing on a course at dawn", focusX: 0.66 },
+  {
+    src: "/media/home/siyakha-hero-fleet.webp", label: "Smart fleet solutions", alt: "Truck driver on a highway with a dash camera and mounted dash tablet", focusX: 0.66,
+    markers: [
+      { label: "Vehicle camera", x: 66, y: 26, side: "left" },
+      { label: "GPS & telematics", x: 57.5, y: 58, side: "right" },
+    ] as Marker[],
+  },
+  { src: "/media/home/siyakha-hero-bus.webp", label: "Safer school transport", alt: "School bus interior with a ceiling dome camera", focusX: 0.72 },
+] as const;
+
+export const HERO_INTERVAL_MS = 3500;
+
+/** Box that reproduces object-cover inside a size container so markers stay aligned to the photo. */
+const coverBox = (focusX: number): CSSProperties => ({
+  position: "absolute",
+  top: "50%",
+  width: "max(100cqw, 240cqh)",
+  height: "max(100cqh, 41.667cqw)",
+  left: `calc(${focusX} * (100cqw - max(100cqw, 240cqh)))`,
+  transform: "translateY(-50%)",
+});
+
+const HomeHero = () => {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [restReady, setRestReady] = useState(false);
+  const firstRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setAllowMotion(!mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    const u = () => setReduced(mq.matches);
+    u();
+    mq.addEventListener("change", u);
+    return () => mq.removeEventListener("change", u);
   }, []);
 
   useEffect(() => {
-    const v = ref.current;
-    if (!allowMotion || failed || !v) return;
-    v.play().catch(() => setFailed(true));
-  }, [allowMotion, failed]);
+    const img = firstRef.current;
+    if (!img || img.complete) { setRestReady(true); return; }
+    const done = () => setRestReady(true);
+    img.addEventListener("load", done);
+    img.addEventListener("error", done);
+    return () => { img.removeEventListener("load", done); img.removeEventListener("error", done); };
+  }, []);
 
-  const showVideo = allowMotion && !failed;
-  const toggle = () => {
-    const v = ref.current;
-    if (!v) return;
-    if (v.paused) v.play().catch(() => setFailed(true));
-    else v.pause();
-  };
+  const rotating = !reduced && !paused && !hovering;
+  useEffect(() => {
+    if (!rotating) return;
+    const t = window.setTimeout(() => setIndex((i) => (i + 1) % HERO_SLIDES.length), HERO_INTERVAL_MS);
+    return () => window.clearTimeout(t);
+  }, [rotating, index]);
 
   return (
-    <div className="relative border border-ink-foreground/15 bg-ink-soft p-2 lg:h-full lg:border-0 lg:border-l lg:p-0">
-      <svg aria-hidden="true" className="pointer-events-none absolute -left-px top-10 z-10 hidden lg:block h-40 w-24 text-signal" viewBox="0 0 96 160" fill="none">
-        <path d="M0 8H40V120H96" stroke="currentColor" strokeWidth="1.5" />
-        <circle cx="40" cy="8" r="3" fill="currentColor" />
-        <circle cx="40" cy="120" r="3" fill="currentColor" />
-      </svg>
-      <span aria-hidden="true" className="pointer-events-none absolute right-6 top-6 z-10 hidden lg:block bg-ink/80 px-2 py-1 font-mono text-[10px] tracking-[0.2em] text-signal">
-        01 / CABLE ROUTING
-      </span>
-      <div className="relative lg:h-full">
-        <img
-          src={paballoPhoto.url}
-          alt="Paballo with an in-vehicle display setup"
-          width={385}
-          height={505}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="block w-full h-auto max-h-[30vh] sm:max-h-[46vh] lg:h-full lg:max-h-none object-cover object-top"
-        />
-        {showVideo && (
-          <video
-            ref={ref}
-            src="/media/hero-cable-management-loop.mp4"
-            poster={paballoPhoto.url}
-            muted
-            loop
-            playsInline
-            autoPlay
-            preload="metadata"
-            aria-hidden="true"
-            tabIndex={-1}
-            onPlaying={() => { setPlaying(true); onPlayingChange?.(true); }}
-            onPause={() => { setPlaying(false); onPlayingChange?.(false); }}
-            onError={() => { setFailed(true); onPlayingChange?.(false); }}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${playing ? "opacity-100" : "opacity-0"}`}
-          />
-        )}
+    <section
+      aria-roledescription="carousel"
+      aria-label="Siyakha Technology Solutions"
+      className="relative bg-ink text-ink-foreground overflow-clip h-[max(620px,82svh)] md:h-[max(560px,min(41.667vw,760px))] [container-type:size]"
+      onMouseEnter={() => setHovering(true)}
+      onMouseLeave={() => setHovering(false)}
+      onFocus={() => setHovering(true)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setHovering(false); }}
+    >
+      {HERO_SLIDES.map((s, i) => {
+        if (i > 0 && !restReady) return null;
+        const active = i === index;
+        return (
+          <div
+            key={s.src}
+            data-testid="hero-slide"
+            data-active={active}
+            aria-hidden={!active}
+            className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${active ? "opacity-100" : "opacity-0"}`}
+          >
+            <div style={coverBox(s.focusX)}>
+              <img
+                ref={i === 0 ? firstRef : undefined}
+                src={s.src}
+                alt={active ? s.alt : ""}
+                width={1920}
+                height={800}
+                loading="eager"
+                fetchPriority={i === 0 ? "high" : "low"}
+                decoding="async"
+                className="block h-full w-full object-cover"
+              />
+            </div>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/0 md:bg-gradient-to-r md:from-ink md:via-ink/70 md:to-transparent" />
+            {"markers" in s && (
+              <div style={coverBox(s.focusX)} className="pointer-events-none">
+              {"markers" in s && s.markers?.map((m) => (
+                <span key={m.label} data-testid="hero-marker" className="absolute hidden md:flex items-center gap-2" style={{ left: `${m.x}%`, top: `${m.y}%`, transform: m.side === "left" ? "translate(calc(-100% + 6px), -50%)" : "translate(-6px, -50%)", flexDirection: m.side === "left" ? "row" : "row-reverse" }}>
+                  <span className="whitespace-nowrap bg-ink/90 border border-signal/60 px-2.5 py-1 text-[11px] uppercase tracking-[0.18em] text-ink-foreground">{m.label}</span>
+                  <span aria-hidden="true" className="h-px w-10 bg-signal" />
+                  <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-signal ring-4 ring-signal/25" />
+                </span>
+              ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+
+
+      <div className="relative h-full container mx-auto px-5 sm:px-6 lg:px-10 flex flex-col justify-end md:justify-center pb-24 md:pb-20 pt-10">
+        <div className="max-w-2xl">
+          <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-signal">
+            <span aria-hidden="true" className="h-px w-8 bg-mustard" />
+            South African managed IT &amp; network engineering
+          </p>
+          <h1 className="mt-4 font-display font-normal text-[2.15rem] leading-[1.05] sm:text-5xl lg:text-[4.25rem] xl:text-[4.75rem] tracking-[-0.03em]">
+            IT infrastructure that keeps your business running.
+          </h1>
+          <p className="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-ink-foreground/85 hidden sm:block">
+            Managed IT, connectivity, security and digital systems for businesses, schools and multi-site operations.
+            From site assessment and installation to ongoing support.
+          </p>
+          <div className="mt-6 md:mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+            <Link
+              to={enquiryHref("Office Networking & Structured Cabling")}
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-signal text-ink px-6 py-3 text-[13px] font-medium uppercase tracking-[0.16em] hover:bg-ink-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mustard focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            >
+              Request a site assessment <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/projects"
+              className="inline-flex items-center justify-center min-h-[48px] border border-ink-foreground/50 bg-ink/40 text-ink-foreground px-6 py-3 text-[13px] uppercase tracking-[0.16em] hover:border-ink-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            >
+              View our projects
+            </Link>
+            <Link
+              to={enquiryHref("Managed IT Services")}
+              className="hidden sm:inline text-[13px] text-ink-foreground/80 underline underline-offset-4 decoration-ink-foreground/40 hover:text-ink-foreground sm:ml-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-sm"
+            >
+              Need IT help now?
+            </Link>
+          </div>
+        </div>
       </div>
-      {showVideo && (
-        <button
-          type="button"
-          onClick={toggle}
-          aria-pressed={!playing}
-          aria-label={playing ? "Pause background video" : "Play background video"}
-          className="absolute bottom-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink/80 text-ink-foreground border border-ink-foreground/30 hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
-        >
-          {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-        </button>
-      )}
-    </div>
-  );
-};
 
-const HomeHero = () => {
-  const [clipPlaying, setClipPlaying] = useState(false);
-  return (
-  <section className="relative bg-ink text-ink-foreground overflow-hidden">
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(hsl(var(--ink-foreground))_1px,transparent_1px),linear-gradient(90deg,hsl(var(--ink-foreground))_1px,transparent_1px)] [background-size:64px_64px]"
-    />
-    <div className="relative container mx-auto px-5 sm:px-6 lg:px-10 py-6 md:py-16 lg:py-28 lg:min-h-[40rem] grid gap-5 md:gap-6 lg:gap-y-8 lg:pr-[calc(42vw+2rem)] lg:content-center">
-      <p className="min-w-0 flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-signal ">
-        <span aria-hidden="true" className="h-px w-8 bg-mustard" />
-        South African managed IT &amp; network engineering
-      </p>
-
-      <h1 className="min-w-0 font-display font-normal text-[2.15rem] leading-[1.05] sm:text-5xl lg:text-[4.5rem] xl:text-[5rem] tracking-[-0.03em] text-ink-foreground">
-        IT infrastructure that keeps your business running.
-      </h1>
-
-      <div className="min-w-0 lg:absolute lg:inset-y-0 lg:right-[calc((100%-100vw)/2)] lg:w-[42vw]">
-        <figure className="grid grid-cols-[minmax(0,13rem)_minmax(0,1fr)] lg:block lg:relative lg:h-full gap-4 items-start">
-          <HeroMedia onPlayingChange={setClipPlaying} />
-          <figcaption className="text-[11px] uppercase tracking-[0.2em] text-ink-foreground/70 max-w-[9rem] lg:max-w-none lg:absolute lg:left-8 lg:bottom-6 lg:bg-ink/80 lg:px-3 lg:py-2">
-            {clipPlaying ? "Cable management in action" : "Paballo, Siyakha Technology Solutions"}
-          </figcaption>
-        </figure>
-
-      </div>
-
-      <div className="min-w-0 order-last lg:order-none">
-        <p className="max-w-xl text-base md:text-lg leading-relaxed text-ink-foreground/80">
-          Managed IT, connectivity, security and digital systems for businesses, schools and multi-site operations.
-          From site assessment and installation to ongoing support.
+      {/* Phone-only device labels for the fleet scene (markers are hidden below md). */}
+      {index === 2 && (
+        <p data-testid="hero-marker-strip" className="md:hidden absolute left-5 right-5 bottom-[4.25rem] flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.16em]" aria-hidden="true">
+          {HERO_SLIDES[2].markers.map((m) => (
+            <span key={m.label} className="inline-flex items-center gap-1.5 bg-ink/85 border border-signal/50 px-2 py-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-signal" />{m.label}
+            </span>
+          ))}
         </p>
-      </div>
+      )}
 
-      <div className="min-w-0 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
-        <Link
-          to={enquiryHref("Office Networking & Structured Cabling")}
-          className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-signal text-ink px-6 py-3 text-[13px] font-medium uppercase tracking-[0.16em] hover:bg-ink-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mustard focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
-        >
-          Request a site assessment <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-        <Link
-          to="/projects"
-          className="inline-flex items-center justify-center min-h-[48px] border border-ink-foreground/40 text-ink-foreground px-6 py-3 text-[13px] uppercase tracking-[0.16em] hover:border-ink-foreground hover:bg-ink-foreground/[0.06] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
-        >
-          View our projects
-        </Link>
-        <Link
-          to={enquiryHref("Managed IT Services")}
-          className="text-[13px] text-ink-foreground/75 underline underline-offset-4 decoration-ink-foreground/30 hover:text-ink-foreground sm:ml-2 self-start sm:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-sm"
-        >
-          Need IT help now?
-        </Link>
+      <div className="absolute inset-x-0 bottom-0">
+        <div className="container mx-auto px-5 sm:px-6 lg:px-10 pb-4 md:pb-6 flex items-center gap-2 md:gap-3">
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            disabled={reduced}
+            aria-label={paused || reduced ? "Play slideshow" : "Pause slideshow"}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink-foreground/40 bg-ink/70 hover:border-ink-foreground disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+          >
+            {paused || reduced ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
+          </button>
+          <div role="group" aria-label="Choose a scene" className="flex min-w-0 flex-1 gap-1.5 md:gap-3">
+            {HERO_SLIDES.map((s, i) => (
+              <button
+                key={s.src}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Scene ${i + 1} of ${HERO_SLIDES.length}: ${s.label}`}
+                aria-current={i === index ? "true" : undefined}
+                className="group min-w-0 flex-1 text-left py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+              >
+                <span className={`block h-0.5 ${i === index ? "bg-signal" : "bg-ink-foreground/35 group-hover:bg-ink-foreground/70"}`} />
+                <span className={`mt-2 hidden md:block truncate text-[11px] uppercase tracking-[0.18em] ${i === index ? "text-ink-foreground" : "text-ink-foreground/60"}`}>{s.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
 };
 
 export default HomeHero;
