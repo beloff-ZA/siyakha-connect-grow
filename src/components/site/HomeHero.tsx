@@ -128,13 +128,14 @@ const HomeHero = () => {
         <div className="max-w-2xl">
           <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.16em] md:tracking-[0.24em] text-signal">
             <span aria-hidden="true" className="h-px w-8 shrink-0 bg-mustard" />
-            LEVEL 1 B-BBEE ICT SERVICE PROVIDER
+            Enterprise ICT · Level 1 B-BBEE
           </p>
           <h1 className="mt-4 font-display font-normal text-[2.15rem] leading-[1.05] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] tracking-normal">
-            Enterprise technology built for the way you work.
+            <span className="block">Your operations can’t stop.</span>{" "}
+            <span className="block">Your technology shouldn’t either.</span>
           </h1>
           <p className="mt-4 md:mt-5 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed text-ink-foreground/85">
-            We design, deploy and support the infrastructure, security and automation that keep your teams connected and your operations running smoothly.
+            Keep your sites connected, your systems secure and your teams productive. Siyakha designs, installs and supports the networks, security and automation your business depends on.
           </p>
           {note && (
             <div data-testid="hero-slide-note" className="mt-3 max-w-xl text-xs md:text-sm leading-relaxed text-ink-foreground/85">
