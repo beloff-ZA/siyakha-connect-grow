@@ -3,6 +3,32 @@ import { CASE_STUDIES, getCaseStudy, LATEST_PROJECT_SLUGS } from "@/content/case
 import { inferClientType, inferRegion } from "./projectFilters";
 
 describe("confirmed project scope", () => {
+  it("adds one short-stay solution showcase with only the offered services and no property or contract claims", () => {
+    const study = getCaseStudy("short-stay-guest-wifi");
+    expect(CASE_STUDIES.filter(item => item.slug === "short-stay-guest-wifi")).toHaveLength(1);
+    expect(study?.client).toBe("Short-stay accommodation");
+    expect(study?.industry).toBe("Hospitality");
+    expect(study?.location).toBe("");
+    expect(inferRegion(study?.location ?? "")).toBe("");
+    expect(study?.services).toEqual(["Guest Wi-Fi setup", "Guest access and coverage planning", "Smart TV connectivity"]);
+    expect(study?.factual?.scope).toEqual(study?.services);
+    expect(study?.year).toBeUndefined();
+    expect(study?.equipment).toBeUndefined();
+    expect(study?.quote).toBeUndefined();
+    expect(study?.clientIdentity).toBeUndefined();
+    expect(study?.factual?.scopeMetric).toBeUndefined();
+    expect(study?.results).toEqual([]);
+    expect(study?.process).toEqual([]);
+    expect(LATEST_PROJECT_SLUGS).not.toContain("short-stay-guest-wifi");
+  });
+  it("uses only the supplied short-stay cover and two example photos in order", () => {
+    const study = getCaseStudy("short-stay-guest-wifi");
+    expect(study?.hero).toMatch(/\/short-stay-guest-wifi-lounge\.webp$/);
+    expect(study?.heroPhoto).toMatchObject({ width: 1080, height: 1440, portrait: true });
+    expect(study?.gallery).toHaveLength(2);
+    expect(study?.gallery?.[0]).toMatchObject({ src: expect.stringMatching(/\/short-stay-guest-wifi-tv-privacy\.webp$/), width: 1080, height: 1440, enhanced: true });
+    expect(study?.gallery?.[1]).toMatchObject({ src: expect.stringMatching(/\/short-stay-guest-wifi-living-area\.webp$/), width: 1440, height: 1080, enhanced: true });
+  });
   it("adds one municipal contractor support entry without replacing curated homepage projects", () => {
     const slug = "municipal-cbd-calltech-microsoft-365";
     expect(CASE_STUDIES.filter(study => study.slug === slug)).toHaveLength(1);

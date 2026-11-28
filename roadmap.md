@@ -1,5 +1,9 @@
 # Roadmap — DIGICONNECT C/O SUN INTERNATIONAL site delivery
 
+## Short-stay solution showcase — unpublished
+- [x] Add one factual offered-services showcase with three exact supplied assets, unknown location/date, existing compact gallery and sitemap path; preserve all other entries and curated homepage selection.
+- [x] All 34 focused tests and automatic preview build passed; exact hosted photo bytes, single listing entry, direct route/canonical, scope/gallery labels and desktop/320px uncropped viewer Next/Close checked with screenshots inspected. Local browser photo requests forwarded to hosted assets; no publication.
+
 ## Tiger Brands installation gallery — unpublished
 - [x] Add the two exact authorized installation photos ahead of the existing detail and reuse the compact Sun gallery only for Tiger; preserve scope, hero, attribution and all other entries.
 - [x] All 31 focused tests and automatic preview build passed; exact hosted asset bytes verified, 1280/390/320px galleries and uncropped viewer/Next/Close/keyboard/focus checked with screenshots inspected. Sun retains six photos and its default description. Local CDN serving required forwarding to actual hosted assets for browser checks; no publication.

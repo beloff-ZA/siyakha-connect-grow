@@ -54,6 +54,9 @@ import incoNasDelivery from "@/assets/inco-creative-nas-delivery.webp.asset.json
 import incoNasUnit from "@/assets/inco-creative-nas-unit.webp.asset.json";
 import impalaMineTeam from "@/assets/impala-mine-team.webp.asset.json";
 import hospitalityTvConcept from "@/assets/hospitality-tv-welcome-concept.webp.asset.json";
+import shortStayLounge from "@/assets/short-stay-guest-wifi-lounge.webp.asset.json";
+import shortStayTv from "@/assets/short-stay-guest-wifi-tv-privacy.webp.asset.json";
+import shortStayLivingArea from "@/assets/short-stay-guest-wifi-living-area.webp.asset.json";
 
 export interface CaseStudy {
   slug: string;
@@ -92,6 +95,37 @@ export interface CaseStudy {
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: "short-stay-guest-wifi",
+    client: "Short-stay accommodation",
+    title: "Guest Wi-Fi & Smart TV Connectivity for Short-Stay Rentals",
+    industry: "Hospitality",
+    location: "",
+    hero: shortStayLounge.url,
+    heroPhoto: {
+      alt: "Rental lounge with a TV and router",
+      caption: "Short-stay lounge setup example",
+      width: 1080,
+      height: 1440,
+      portrait: true,
+    },
+    summary: "Siyakha Technology Solutions offers guest Wi-Fi and smart TV connectivity for Airbnb hosts and other short-stay rentals. We help hosts plan coverage, set up guest access and connect in-room TVs.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Guest Wi-Fi setup", "Guest access and coverage planning", "Smart TV connectivity"],
+    factual: {
+      overview: "Siyakha Technology Solutions offers guest Wi-Fi and smart TV connectivity for Airbnb hosts and other short-stay rentals. We help hosts plan coverage, set up guest access and connect in-room TVs.",
+      scopeLabel: "What we can help with",
+      scope: ["Guest Wi-Fi setup", "Guest access and coverage planning", "Smart TV connectivity"],
+      galleryLabel: "Short-stay setup examples",
+    },
+    gallery: [
+      { src: shortStayTv.url, caption: "Smart TV setup in a guest lounge", alt: "Wall-mounted smart TV setup in a guest lounge", width: 1080, height: 1440, enhanced: true },
+      { src: shortStayLivingArea.url, caption: "Living-area entertainment setup", alt: "Living area with a TV, seating and entertainment setup", width: 1440, height: 1080, enhanced: true },
+    ],
+  },
   {
     slug: "municipal-cbd-calltech-microsoft-365",
     client: "Municipal CBD · CallTech",
