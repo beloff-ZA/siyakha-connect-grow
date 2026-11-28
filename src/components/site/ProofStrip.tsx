@@ -1,28 +1,31 @@
-const STATS = [
-  { value: "20", label: "Deployed high-density sites" },
-  { value: "120 km", label: "Perimeter covered" },
-  { value: "12 yrs", label: "Operating" },
-  { value: "7", label: "Countries active" },
-];
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+
+export const PROOF_ITEMS = [
+  { label: "Sun International · 1,000+ data points across five floors", to: "/case-studies/sun-international-head-office" },
+  { label: "Tiger Brands · Boardroom technology", to: "/case-studies/tiger-brands-boardroom-technology" },
+  { label: "School technology · 22 classrooms connected", to: "/case-studies/marist-brothers-linmeyer" },
+] as const;
 
 const ProofStrip = () => (
-  <section className="bg-background border-y border-foreground/10">
-    <div className="container mx-auto px-6 lg:px-10">
-      <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-foreground/10">
-        {STATS.map((s, i) => (
-          <div key={s.label} className={`py-8 md:py-10 ${i > 0 ? "pl-6 md:pl-10" : ""} pr-4`}>
-            <div className="font-display font-light text-3xl md:text-5xl tracking-tight text-foreground">
-              {s.value}
-            </div>
-            <div className="mt-2 text-[10px] md:text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-              {s.label}
-            </div>
-          </div>
-        ))}
-      </div>
-      <p className="pb-4 text-[10px] uppercase tracking-[0.24em] text-foreground/40">
-        Indicative — figures pending verification
+  <section aria-labelledby="proof-strip-label" className="border-t border-border bg-background">
+    <div className="container mx-auto px-6 lg:px-10 py-5 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-8">
+      <p id="proof-strip-label" className="text-[11px] uppercase tracking-[0.28em] text-foreground/70 shrink-0">
+        See our work
       </p>
+      <ul className="flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-2">
+        {PROOF_ITEMS.map((item) => (
+          <li key={item.to}>
+            <Link
+              to={item.to}
+              className="inline-flex items-start gap-1.5 text-sm text-foreground hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 rounded-sm"
+            >
+              <span>{item.label}</span>
+              <ArrowUpRight className="h-4 w-4 mt-0.5 shrink-0" aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 );

@@ -1416,6 +1416,7 @@ export function getCaseStudy(slug: string) {
 }
 
 export const LATEST_PROJECT_SLUGS = [
+  "sun-international-head-office",
   "tcts-autobody-randburg",
   "afro-muse-hair-and-beauty",
   "angolan-mining-business-forum",
@@ -1426,6 +1427,5 @@ export const LATEST_PROJECT_SLUGS = [
   "nomination-italy-waterfront",
   "st-josephs-marist-cape-town",
   "tiger-brands-boardroom-technology",
-  "sun-international-head-office",
   "capital-air-randburg",
 ] as const;

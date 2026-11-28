@@ -413,7 +413,7 @@ describe("confirmed project scope", () => {
   it("retains all twelve recent projects with one St Joseph's entry", () => {
     expect(CASE_STUDIES.filter((study) => study.slug === "st-josephs-marist-cape-town")).toHaveLength(1);
     expect(LATEST_PROJECT_SLUGS).toEqual([
-      "tcts-autobody-randburg", "afro-muse-hair-and-beauty",
+      "sun-international-head-office", "tcts-autobody-randburg", "afro-muse-hair-and-beauty",
       "angolan-mining-business-forum",
       "impala-platinum-laptop-rollout",
       "campuskey-port-elizabeth",
@@ -421,7 +421,7 @@ describe("confirmed project scope", () => {
       "catch-22-connectivity",
       "nomination-italy-waterfront",
       "st-josephs-marist-cape-town", "tiger-brands-boardroom-technology",
-      "sun-international-head-office", "capital-air-randburg",
+      "capital-air-randburg",
     ]);
     expect(LATEST_PROJECT_SLUGS.every((slug) => getCaseStudy(slug) !== undefined)).toBe(true);
   });
