@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import siyakhaWordmark from "@/assets/siyakha-wordmark.png";
 import LanguageToggle from "@/components/LanguageToggle";
 import { useTranslation } from "react-i18next";
@@ -38,24 +38,24 @@ const Header = () => {
       </div>
 
       <div className="bg-background/90 border-b border-border backdrop-blur-md">
-        <div className="container mx-auto px-6 lg:px-10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex items-center justify-between gap-3 h-20 md:h-28">
-            <Link to="/" aria-label={`${BRAND.name} home`} className="flex items-center min-w-0 flex-shrink">
+            <Link to="/" aria-label={`${BRAND.name} home`} className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground">
               <img
                 src={siyakhaWordmark}
                 alt={`${BRAND.name} logo`}
-                className="h-8 w-auto md:h-12 flex-shrink-0"
+                className="w-28 h-auto sm:w-auto sm:h-8 md:h-12 flex-shrink-0"
                 decoding="async"
               />
               <span className="sr-only">{BRAND.name}</span>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-6 flex-1 justify-center">
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-6 flex-1 justify-center [&_a]:min-h-11 [&_a]:inline-flex [&_a]:items-center [&_a]:focus-visible:outline-none [&_a]:focus-visible:ring-2 [&_a]:focus-visible:ring-foreground">
               <div className="relative group">
-                <button className="flex items-center gap-1 text-[11px] uppercase tracking-[0.22em] text-foreground/75 hover:text-foreground transition-colors py-2">
+                <button className="flex items-center gap-1 min-h-11 text-[11px] uppercase tracking-[0.22em] text-foreground/75 hover:text-foreground transition-colors py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground">
                   Services <ChevronDown className="h-3 w-3" />
                 </button>
-                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50">
                   <div className="bg-background border border-border shadow-lg min-w-[260px] py-2">
                     {serviceLinks.map((l) => (
                       <Link
@@ -76,12 +76,12 @@ const Header = () => {
                 </div>
               </div>
 
-              <Link
+              <NavLink
                 to="/projects"
-                className="text-[11px] uppercase tracking-[0.22em] text-foreground/75 hover:text-foreground transition-colors"
+                className="text-[11px] uppercase tracking-[0.22em] text-foreground/75 hover:text-foreground transition-colors aria-[current=page]:text-foreground aria-[current=page]:underline underline-offset-4"
               >
                 Cases
-              </Link>
+              </NavLink>
 
               <Link
                 to="/about"
@@ -112,8 +112,8 @@ const Header = () => {
               </Link>
             </nav>
 
-            <div className="flex items-center gap-3 md:gap-5 flex-shrink-0">
-              <span className="text-[10px] md:text-[11px] uppercase tracking-[0.18em] md:tracking-[0.22em] text-foreground/80 text-right">
+            <div className="flex items-center gap-2 sm:gap-3 md:gap-5 flex-shrink-0">
+              <span className="hidden sm:block text-[10px] md:text-[11px] uppercase tracking-[0.18em] md:tracking-[0.22em] text-foreground/80 text-right">
                 <span className="hidden sm:inline">{t("header.selectYourLanguage")}</span>
                 <span className="sm:hidden">{t("header.language")}</span>
               </span>
@@ -125,7 +125,7 @@ const Header = () => {
                   <button
                     type="button"
                     aria-label="Open menu"
-                    className="lg:hidden border border-border p-2 hover:bg-muted transition-colors"
+                    className="lg:hidden border border-border min-h-11 min-w-11 flex items-center justify-center hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
                   >
                     <Menu className="h-4 w-4" strokeWidth={1.5} />
                   </button>
@@ -163,7 +163,7 @@ const Header = () => {
                           key={l.to}
                           to={l.to}
                           onClick={() => setMenuOpen(false)}
-                          className="flex items-center min-h-[44px] text-sm uppercase tracking-[0.18em] text-foreground/80 hover:text-foreground transition-colors"
+                          className="flex items-center min-h-[44px] text-sm uppercase tracking-[0.18em] text-foreground/80 hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
                         >
                           {l.label}
                         </Link>
@@ -172,14 +172,14 @@ const Header = () => {
                     <div className="space-y-2">
                       <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Company</p>
                       {companyLinks.map((l) => (
-                        <Link
+                        <NavLink
                           key={l.to}
                           to={l.to}
                           onClick={() => setMenuOpen(false)}
-                          className="block text-sm uppercase tracking-[0.18em] text-foreground/80 hover:text-foreground transition-colors py-1"
+                          className="flex items-center min-h-11 text-sm uppercase tracking-[0.18em] text-foreground/80 hover:text-foreground transition-colors py-1 aria-[current=page]:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
                         >
                           {l.label}
-                        </Link>
+                        </NavLink>
                       ))}
                     </div>
                     <Link

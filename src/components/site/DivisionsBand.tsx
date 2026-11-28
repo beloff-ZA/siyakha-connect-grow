@@ -9,9 +9,7 @@ const DivisionsBand = () => (
       <div className="max-w-3xl mb-12 md:mb-14">
         <p className="text-[11px] uppercase tracking-[0.28em] text-signal mb-4">What we do</p>
         <h2 className="font-display font-light text-3xl md:text-5xl tracking-[-0.02em] leading-[1.05]">
-          Five divisions.
-          <br />
-          <span className="italic font-extralight">One accountable team.</span>
+          Technology that keeps your operations moving.
         </h2>
       </div>
 

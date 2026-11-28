@@ -77,7 +77,7 @@ const HomeHero = () => {
     <section
       aria-roledescription="carousel"
       aria-label="Siyakha Technology Solutions"
-      className="relative bg-ink text-ink-foreground overflow-clip h-[max(620px,82svh)] md:h-[max(560px,min(41.667vw,760px))] [container-type:size]"
+      className="relative bg-ink text-ink-foreground overflow-clip h-[max(620px,82svh)] md:h-[max(700px,min(41.667vw,760px))] [container-type:size]"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       onFocus={() => setHovering(true)}
@@ -126,30 +126,30 @@ const HomeHero = () => {
 
       <div className="relative h-full container mx-auto px-5 sm:px-6 lg:px-10 flex flex-col justify-end md:justify-center pb-24 md:pb-20 pt-10">
         <div className="max-w-2xl">
-          <p className={`flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] ${note ? "text-mustard" : "text-signal"}`}>
+          <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.16em] md:tracking-[0.24em] text-signal">
             <span aria-hidden="true" className="h-px w-8 shrink-0 bg-mustard" />
-            {note ? note.title : <>South African managed IT &amp; network engineering</>}
+            LEVEL 1 B-BBEE ICT SERVICE PROVIDER
           </p>
-          <h1 className="mt-4 font-display font-normal text-[2.15rem] leading-[1.05] sm:text-5xl lg:text-[4.25rem] xl:text-[4.75rem] tracking-[-0.03em]">
-            IT infrastructure that keeps your business running.
+          <h1 className="mt-4 font-display font-normal text-[2.15rem] leading-[1.05] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] tracking-normal">
+            Enterprise ICT that makes your business run better.
           </h1>
-          {note ? (
-            <p data-testid="hero-slide-note" className="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-ink-foreground/85 hidden sm:block">
-              {note.text}{" "}
-              <Link to={note.to} className="text-signal underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-sm">{note.cta}</Link>
-            </p>
-          ) : (
-            <p className="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-ink-foreground/85 hidden sm:block">
-              Managed IT, connectivity, security and digital systems for businesses, schools and multi-site operations.
-              From site assessment and installation to ongoing support.
-            </p>
+          <p className="mt-4 md:mt-5 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed text-ink-foreground/85">
+            Advanced IT infrastructure, security and automation that simplify how your teams work. We design, deploy and support it across South Africa.
+          </p>
+          {note && (
+            <div data-testid="hero-slide-note" className="mt-3 max-w-xl text-xs md:text-sm leading-relaxed text-ink-foreground/85">
+              <p className="text-signal font-medium">{note.title}</p>
+              <p className="hidden sm:block">{note.text}{" "}
+                <Link to={note.to} className="text-signal underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-sm">{note.cta}</Link>
+              </p>
+            </div>
           )}
           <div className="mt-6 md:mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
             <Link
               to={enquiryHref("Office Networking & Structured Cabling")}
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-signal text-ink px-6 py-3 text-[13px] font-medium uppercase tracking-[0.16em] hover:bg-ink-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mustard focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-signal text-ink px-4 sm:px-6 py-3 text-xs sm:text-[13px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.16em] hover:bg-ink-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mustard focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
-              Request a site assessment <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              Request a site assessment <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
             <Link
               to="/projects"

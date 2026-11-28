@@ -43,7 +43,7 @@ const ProofStrip = () => (
         <div className="min-w-0">
           <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-ink font-medium">
             <span aria-hidden="true" className="h-px w-8 bg-mustard" />
-            Featured work
+            PROVEN IN THE FIELD
           </p>
           <h2 id="featured-work-heading" className="mt-4 font-display font-normal text-3xl md:text-5xl tracking-[-0.02em] leading-[1.05] text-ink">
             Sun International: a five-floor network rollout

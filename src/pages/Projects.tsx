@@ -117,7 +117,7 @@ const Projects = () => {
       <section className="bg-background">
         <div className="container mx-auto px-6 lg:px-10 py-16 md:py-20">
           {filtered.length === 0 ? (
-            <p className="text-foreground/60 italic">No projects match that filter yet.</p>
+            <p className="text-foreground/60 italic">No cases match that filter yet.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-foreground/15 border border-foreground/15">
               {filtered.map((s) => (
