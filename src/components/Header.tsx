@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 import siyakhaWordmark from "@/assets/siyakha-wordmark.png";
 import LanguageToggle from "@/components/LanguageToggle";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, Menu, Phone } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
+import WhatsAppChooser, { WhatsAppChoiceList } from "@/components/site/WhatsAppChooser";
+import { CONTACT } from "@/lib/contact";
 import { DIVISIONS } from "@/content/divisions";
 import { BRAND } from "@/lib/brand";
 import { enquiryHref } from "@/lib/leadForm";
@@ -30,18 +32,7 @@ const Header = () => {
       <div className="bg-foreground text-background">
         <div className="container mx-auto px-6 lg:px-10 py-2.5">
           <div className="flex items-center justify-center gap-x-5 gap-y-1.5 flex-wrap text-center">
-            <a
-              href="tel:+27877239183"
-              aria-label="Call Siyakha on 087 723 9183"
-              className="flex items-center gap-2.5 hover:text-background/80 transition-colors"
-            >
-              <Phone className="h-4 w-4 flex-shrink-0" strokeWidth={1.5} />
-              <span className="text-sm md:text-base font-medium tracking-wide">087 723 9183</span>
-              <span className="hidden sm:inline text-background/70" aria-hidden="true">·</span>
-              <span className="text-[11px] md:text-xs uppercase tracking-[0.18em] text-background/80">
-                Speak to our AI agent, she will help you log a call faster
-              </span>
-            </a>
+            <WhatsAppChooser className="text-sm md:text-base font-medium tracking-wide hover:text-background/80" />
           </div>
         </div>
       </div>
@@ -145,18 +136,10 @@ const Header = () => {
                     <SheetDescription className="sr-only">Site navigation</SheetDescription>
                   </SheetHeader>
                   <div className="flex flex-col gap-6 pt-8 overflow-y-auto">
-                    <a
-                      href="tel:+27877239183"
-                      className="flex items-center gap-3 bg-foreground text-background px-4 py-3"
-                    >
-                      <Phone className="h-4 w-4 flex-shrink-0" strokeWidth={1.5} />
-                      <div className="flex flex-col">
-                        <span className="text-sm font-medium tracking-wide">087 723 9183</span>
-                        <span className="text-[10px] uppercase tracking-[0.16em] text-background/80">
-                          Speak to our AI agent
-                        </span>
-                      </div>
-                    </a>
+                    <div className="border border-border">
+                      <p className="px-3 pt-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">WhatsApp {CONTACT.whatsappDisplay}</p>
+                      <WhatsAppChoiceList onPick={() => setMenuOpen(false)} />
+                    </div>
                     <div className="flex flex-col gap-2">
                       <Link
                         to={enquiryHref("Managed IT Services")}

@@ -1,6 +1,6 @@
 import EnquiryForm from "./EnquiryForm";
 import { CONTACT } from "@/lib/contact";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import WhatsAppChooser from "@/components/site/WhatsAppChooser";
 import { SERVICE_COVERAGE_COPY } from "@/lib/seoSchema";
 
 /**
@@ -35,15 +35,7 @@ const QualifyForm = () => (
                 {CONTACT.phoneDisplay}
               </a>{" "}
               ·{" "}
-              <a
-                className="hover:text-background underline-offset-4 hover:underline"
-                href={buildWhatsAppUrl(CONTACT.whatsappE164, "Hi Siyakha, I'd like some help with our technology.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`WhatsApp ${CONTACT.whatsappDisplay} (opens in a new tab)`}
-              >
-                WhatsApp {CONTACT.whatsappDisplay}
-              </a>
+              <WhatsAppChooser className="hover:text-background underline-offset-4 hover:underline" />
             </p>
             <p className="text-background/50">
               {SERVICE_COVERAGE_COPY}
