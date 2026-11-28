@@ -3,6 +3,31 @@ import { CASE_STUDIES, getCaseStudy, LATEST_PROJECT_SLUGS } from "@/content/case
 import { inferClientType, inferRegion } from "./projectFilters";
 
 describe("confirmed project scope", () => {
+  it("keeps Eve on Board a single past project with no ongoing support or inferred equipment/date/location", () => {
+    const slug = "eve-on-board-guest-wifi-website-voip";
+    const study = getCaseStudy(slug);
+    expect(CASE_STUDIES.filter(item => item.slug === slug)).toHaveLength(1);
+    expect(study?.client).toBe("Eve on Board");
+    expect(study?.summary).toContain("This is a past project; Siyakha no longer provides support for it.");
+    expect(study?.factual?.overview).toBe(study?.summary);
+    expect(study?.services).toEqual(["Guest Wi-Fi", "Website support", "VoIP and telephony services"]);
+    expect(study?.factual?.scope).toEqual(study?.services);
+    expect(study?.location).toBe("");
+    expect(study?.year).toBeUndefined();
+    expect(study?.equipment).toBeUndefined();
+    expect(study?.quote).toBeUndefined();
+    expect(study?.clientIdentity).toBeUndefined();
+    expect(study?.factual?.scopeMetric).toBeUndefined();
+    expect(study?.results).toEqual([]);
+    expect(LATEST_PROJECT_SLUGS).not.toContain(slug);
+  });
+  it("uses the exact Eve historical screenshot uncropped and one color equipment image", () => {
+    const study = getCaseStudy("eve-on-board-guest-wifi-website-voip");
+    expect(study?.hero).toMatch(/\/eve-on-board-historical-website\.webp$/);
+    expect(study?.heroPhoto).toMatchObject({ width: 666, height: 1440, portrait: true, preserveFullScene: true });
+    expect(study?.gallery).toHaveLength(1);
+    expect(study?.gallery?.[0]).toMatchObject({ src: expect.stringMatching(/\/eve-on-board-network-equipment\.webp$/), width: 1440, height: 810, enhanced: true });
+  });
   it("adds one anonymous 20-taxi rollout with only confirmed scope and the two exact supplied photos", () => {
     const study = getCaseStudy("taxi-fleet-advertising-wifi");
     expect(CASE_STUDIES.filter(item => item.slug === "taxi-fleet-advertising-wifi")).toHaveLength(1);

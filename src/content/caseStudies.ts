@@ -59,6 +59,8 @@ import shortStayTv from "@/assets/short-stay-guest-wifi-tv-privacy.webp.asset.js
 import shortStayLivingArea from "@/assets/short-stay-guest-wifi-living-area.webp.asset.json";
 import taxiFleetDisplay from "@/assets/taxi-fleet-advertising-display.webp.asset.json";
 import taxiFleetScreenMount from "@/assets/taxi-fleet-screen-mount.webp.asset.json";
+import eveHistoricalWebsite from "@/assets/eve-on-board-historical-website.webp.asset.json";
+import eveNetworkEquipment from "@/assets/eve-on-board-network-equipment.webp.asset.json";
 
 export interface CaseStudy {
   slug: string;
@@ -97,6 +99,36 @@ export interface CaseStudy {
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: "eve-on-board-guest-wifi-website-voip",
+    client: "Eve on Board",
+    title: "Eve on Board: Guest Wi-Fi, Website & VoIP Support",
+    industry: "Beauty & Wellness",
+    location: "",
+    hero: eveHistoricalWebsite.url,
+    heroPhoto: {
+      alt: "Historical Eve on Board website screenshot",
+      caption: "Historical website screenshot",
+      width: 666,
+      height: 1440,
+      portrait: true,
+      preserveFullScene: true,
+    },
+    summary: "Siyakha Technology Solutions previously assisted Eve on Board with guest Wi-Fi, website support, and VoIP and telephony services. This is a past project; Siyakha no longer provides support for it.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Guest Wi-Fi", "Website support", "VoIP and telephony services"],
+    factual: {
+      overview: "Siyakha Technology Solutions previously assisted Eve on Board with guest Wi-Fi, website support, and VoIP and telephony services. This is a past project; Siyakha no longer provides support for it.",
+      scopeLabel: "Past project scope",
+      scope: ["Guest Wi-Fi", "Website support", "VoIP and telephony services"],
+    },
+    gallery: [
+      { src: eveNetworkEquipment.url, caption: "Network equipment from the project", alt: "Network equipment arranged on a table from the Eve on Board project", width: 1440, height: 810, enhanced: true },
+    ],
+  },
   {
     slug: "taxi-fleet-advertising-wifi",
     client: "Taxi fleet rollout",
