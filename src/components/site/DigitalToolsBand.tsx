@@ -21,12 +21,8 @@ const OFFERS = [
 const DigitalToolsBand = () => (
   <section aria-labelledby="digital-tools-heading" className="bg-[#FBF8F1] border-b border-foreground/10" style={{ color: NAVY }}>
     <div className="container mx-auto px-6 lg:px-10 py-20 md:py-28">
-      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-        <figure className="min-w-0 order-2 lg:order-1">
-          <img src="/project-photos/siyakha-typewriter-to-digital.webp" alt="Siyakha concept: a typewriter and laptop side by side"
-            width={878} height={878} loading="lazy" decoding="async" className="block w-full max-w-xl mx-auto h-auto aspect-square object-contain" />
-        </figure>
-        <div className="min-w-0 order-1 lg:order-2">
+      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <div className="min-w-0">
           <p className="text-[11px] uppercase tracking-[0.28em] font-medium mb-4" style={{ color: TEAL }}>Digital tools, AI &amp; automation</p>
           <h2 id="digital-tools-heading" className="font-display font-light text-3xl md:text-5xl tracking-[-0.02em] leading-[1.05]">
             Less admin. <span className="italic font-extralight">More time for the work that matters.</span>
@@ -35,7 +31,9 @@ const DigitalToolsBand = () => (
           <p className="mt-6 text-base md:text-lg leading-relaxed opacity-90">
             Siyakha helps you move paperwork online, automate repetitive steps and put AI to work where it helps, starting with the tasks that slow your team down.
           </p>
-          <ul className="mt-8 space-y-5">
+        </div>
+        <div className="min-w-0">
+          <ul className="space-y-5">
             {CAPABILITIES.map(([title, text]) => (
               <li key={title} className="border-l-2 pl-4" style={{ borderColor: TEAL }}>
                 <p className="font-medium">{title}</p>
