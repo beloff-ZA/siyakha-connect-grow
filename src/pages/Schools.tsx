@@ -63,6 +63,9 @@ const Schools = () => (
             <Link to="/case-studies/projector-installations" className="mt-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-foreground border-b border-foreground/40 pb-1 hover:border-foreground">
               See projector installations <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
+            <Link to="/case-studies/smart-boards-in-classrooms" className="mt-8 ml-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-foreground border-b border-foreground/40 pb-1 hover:border-foreground">
+              See smart boards in classrooms <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </section>

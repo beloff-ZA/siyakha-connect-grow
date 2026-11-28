@@ -96,7 +96,9 @@ export interface CaseStudy {
   equipment?: { name: string; logo: string; width: number; height: number; source: string }[];
   clientIdentity?: { logo: string; width: number; height: number; source: string };
   quote?: { text: string; author: string };
-  gallery?: { src: string; caption: string; alt?: string; width?: number; height?: number; enhanced?: boolean }[];
+  gallery?: { src: string; caption: string; alt?: string; width?: number; height?: number; enhanced?: boolean; objectPosition?: string; thumbFit?: "contain"; lowRes?: boolean }[];
+  /** Clearly titled supplementary panels (proposed concepts, range features); never project evidence. */
+  infoPanels?: { title: string; note?: string; items: string[]; link?: { to: string; label: string } }[];
   /** Fact-only entries: replaces problem/solution/process/results sections. */
   factual?: { overview: string; scope: string[]; scopeLabel?: string; galleryLabel?: string; scopeMetric?: { value: number | string; label: string } };
   sequence?: {
@@ -332,7 +334,11 @@ export const CASE_STUDIES: CaseStudy[] = [
       overview: "Siyakha Technology Solutions worked on the formulation of digital systems and software tools to assist event management for the Angolan Mining Business Forum.",
       scope: ["Digital systems formulation", "Event-management software tools"],
       scopeLabel: "Project scope",
+      galleryLabel: "Event photographs",
     },
+    gallery: [
+      { src: "/project-photos/angola-mining-forum-speaker.webp", caption: "Speaker at the Angolan Mining Business Forum", alt: "Speaker addressing the Angolan Mining Business Forum", width: 869, height: 696, enhanced: true },
+    ],
   },
   {
     slug: "impala-platinum-laptop-rollout",
@@ -785,7 +791,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "CCTV Installation Support",
     ],
     factual: {
-      overview: "Siyakha Technology Solutions provides national multi-site field support across South Africa for eXmile Technologies, one of Africa's biggest managed connectivity solutions providers. The work runs across many retail sites and ranges from firewall installations and ongoing maintenance to new connectivity installs, alongside on-site support for connectivity, store technology and signage. This includes comms-cabinet rebuild and re-cabling work at Coricraft in a subcontractor/partner-support capacity. Retail brands pictured are project context, not a claim of direct retailer appointment or endorsement.",
+      overview: "Siyakha Technology Solutions provides national multi-site field support across South Africa for eXmile Technologies, one of Africa's biggest managed connectivity solutions providers. The work runs across many retail sites and ranges from firewall installations and ongoing maintenance to new connectivity installs, alongside on-site support for connectivity, store technology and signage. This includes comms-cabinet rebuild and re-cabling work at Coricraft in a subcontractor/partner-support capacity. Partner field support at Coricraft also included repairing faulty network points, workstation moves, phone setup and retail network cleanup. Retail brands pictured are project context, not a claim of direct retailer appointment or endorsement.",
       scope: ["National multi-site field support", "Firewall installations", "Maintenance and new connectivity installs", "In-Store IT Support", "Guest Wi-Fi Solutions", "Desktop & Printer Support", "Network Rebuilds", "Comms-Cabinet Re-Cabling", "Store Signage Support", "CCTV Installation Support"],
       scopeLabel: "Support scope",
       galleryLabel: "ICT partner retail project context",
@@ -810,6 +816,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { src: franchiseWifiPortalImg, caption: "Guest Wi-Fi · ICT partner project support" },
       { src: franchiseSignageImg, caption: "Store signage and CCTV · ICT partner project support" },
       { src: franchisePosImg, caption: "Store technology · ICT partner project support" },
+      { src: "/project-photos/coricraft-retail-it-support.webp", caption: "Coricraft retail IT support · partner field support", alt: "Retail IT support work at Coricraft in a subcontractor/partner-support capacity", width: 543, height: 356 },
     ],
     sequence: {
       title: "Coricraft cabinet cleanup — partner-support sequence",
@@ -970,7 +977,16 @@ export const CASE_STUDIES: CaseStudy[] = [
       overview: "Siyakha Technology Solutions provides specialised data cabling and troubleshoots networks across South Africa. The photo shows an example of network infrastructure our team has worked on. Enquire to discuss your site and availability.",
       scopeLabel: "What we can help with",
       scope: ["Structured copper and fibre data cabling", "Data point termination and testing", "Cabinet and patch panel work", "Network fault-finding across switches, Wi-Fi and cabling"],
+      galleryLabel: "Process and equipment examples",
     },
+    gallery: [
+      { src: "/project-photos/siyakha-installed-network-switches.webp", caption: "Network switches installed by Siyakha", alt: "Network switches installed by Siyakha in a rack", width: 361, height: 786, enhanced: true },
+      { src: "/project-photos/network-cabinet-in-progress.webp", caption: "Network cabinet work in progress", alt: "Network cabinet with cabling work in progress", width: 452, height: 720, enhanced: true },
+      { src: "/project-photos/patch-panel-and-switch-work.webp", caption: "Patch panel and switch work", alt: "Patch panel and switch cabling work example", width: 427, height: 829, enhanced: true },
+      { src: "/project-photos/cabling-under-workstation.webp", caption: "Cabling under a workstation", alt: "Example of network cabling routed under a workstation", width: 444, height: 605, enhanced: true },
+      { src: "/project-photos/network-switch-stack.webp", caption: "Network switch stack", alt: "Example network switch stack", width: 410, height: 474, enhanced: true },
+      { src: "/project-photos/network-planning-map.webp", caption: "Network planning map", alt: "Network planning map used to plan cabling work", width: 697, height: 244, enhanced: true, thumbFit: "contain" },
+    ],
   },
   {
     slug: "projector-installations",
@@ -993,13 +1009,214 @@ export const CASE_STUDIES: CaseStudy[] = [
     results: [],
     services: ["Projector Installation", "AV Cabling"],
     factual: {
-      overview: "Siyakha Technology Solutions installs projectors for classrooms, school halls, training rooms and boardrooms. Enquire to discuss your room and requirements.",
+      overview: "Siyakha Technology Solutions installs projectors for classrooms, school halls, training rooms and boardrooms. On one school-hall job, Siyakha hired a scissor lift to install a projector at height. Enquire to discuss your room and requirements.",
       scopeLabel: "What we can help with",
       scope: ["Projector mounting", "AV cable routing", "Picture alignment and testing", "Classrooms, school halls, training rooms and boardrooms"],
       galleryLabel: "Installation detail",
     },
     gallery: [
       { src: projectorDetail.url, caption: "InFocus projector installed by Siyakha", alt: "InFocus projector installed by Siyakha", width: 494, height: 878, enhanced: true },
+      { src: "/project-photos/school-hall-projector-room.webp", caption: "School hall projector job", alt: "School hall where Siyakha installed a projector", width: 1240, height: 781, enhanced: true },
+      { src: "/project-photos/school-hall-lift-at-work.webp", caption: "Hired scissor lift for installation at height", alt: "Hired scissor lift raised for projector installation in a school hall", width: 599, height: 847, enhanced: true, objectPosition: "center 30%" },
+      { src: "/project-photos/school-hall-hired-access-lift.webp", caption: "Hired access lift on site", alt: "Hired scissor lift on site for the school-hall projector job", width: 460, height: 712, enhanced: true },
+    ],
+  },
+  {
+    slug: "smart-boards-in-classrooms",
+    client: "Smart boards in classrooms",
+    title: "Smart Boards in Classrooms",
+    industry: "Schools & Education",
+    location: "",
+    hero: "/project-photos/smart-classroom-display.webp",
+    heroPhoto: { alt: "Interactive display in a classroom; loose leads tidied and learner anonymised in retouching", caption: "Smart board in a classroom · retouched for tidiness and privacy", width: 1400, height: 788, portrait: false },
+    summary: "Siyakha Technology Solutions installs interactive smart boards in classrooms for teaching, presentations and visual collaboration.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Smart Board Installation", "Interactive Displays"],
+    factual: {
+      overview: "Siyakha Technology Solutions installs interactive displays in classrooms for teaching, presentations and visual collaboration. Photos were retouched to tidy loose leads and anonymise a learner. Enquire to discuss your classrooms.",
+      scopeLabel: "What we can help with",
+      scope: ["Interactive display installation", "Teaching and presentation setup", "Visual collaboration in classrooms"],
+      galleryLabel: "Classroom photographs",
+    },
+    gallery: [
+      { src: "/project-photos/smart-classroom-installation.webp", caption: "Smart board installation in a classroom", alt: "Smart board being installed in a classroom; retouched for tidiness and privacy", width: 591, height: 1050, enhanced: true },
+      { src: "/project-photos/hikvision-interactive-display.webp", caption: "Hikvision interactive display example", alt: "Example Hikvision interactive display", width: 878, height: 878, enhanced: true },
+    ],
+    infoPanels: [
+      { title: "Smart classroom concept", note: "A proposed service idea, separate from the photographs and completed work above.", items: ["Interactive display as the teaching wall", "Content sharing from teacher and learner devices", "Reliable classroom Wi-Fi and cabling to support the display"] },
+    ],
+  },
+  {
+    slug: "school-network-upgrade-and-training",
+    client: "School network upgrade",
+    title: "School Network Upgrade & Practical Training",
+    industry: "Schools & Education",
+    location: "",
+    hero: "/project-photos/classroom-technical-work.webp",
+    heroPhoto: { alt: "General in-progress technical work in a classroom, shown as an illustration", caption: "Technical work in progress · general illustration", width: 492, height: 865, portrait: true },
+    summary: "A school Siyakha supports had a complete network recable and restructure.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Network Recabling", "Network Restructure", "Practical Training"],
+    factual: {
+      overview: "A school Siyakha supports had a complete network recable and restructure. Siyakha also gave a security guard practical training. The photos are general in-progress technical illustrations, not the trainee or confirmation of the venue.",
+      scopeLabel: "Project scope",
+      scope: ["Complete network recable", "Network restructure", "Practical training for a security guard"],
+      galleryLabel: "In-progress illustrations",
+    },
+    gallery: [
+      { src: "/project-photos/computer-lab-in-progress.webp", caption: "Computer lab work in progress · general illustration", alt: "General illustration of computer lab technical work in progress", width: 460, height: 760, enhanced: true },
+    ],
+  },
+  {
+    slug: "pretoria-field-skills-development",
+    client: "Pretoria field skills development",
+    title: "Pretoria Field Skills Development",
+    industry: "Skills Development",
+    location: "Pretoria, Gauteng",
+    hero: "/project-photos/pretoria-training-group.webp",
+    heroPhoto: { alt: "Group of young women and men on site during a live Pretoria network project", caption: "On-site exposure during a live Pretoria project", width: 854, height: 518, portrait: false, preserveFullScene: true },
+    summary: "Siyakha Technology Solutions gave young women and men on-site exposure to how a data network is built during a live Pretoria project.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Skills Development", "On-site Exposure"],
+    factual: {
+      overview: "Siyakha Technology Solutions gave young women and men on-site exposure to how a data network is built during a live Pretoria project.",
+      scopeLabel: "Project scope",
+      scope: ["On-site exposure to data network installation", "Live project context in Pretoria"],
+      galleryLabel: "Project photographs",
+    },
+    gallery: [
+      { src: "/project-photos/pretoria-field-installation.webp", caption: "Field installation during the Pretoria project", alt: "Network installation work during the live Pretoria project", width: 428, height: 588, enhanced: true },
+    ],
+  },
+  {
+    slug: "creative-display-and-workstation-supply",
+    client: "Creative display supply",
+    title: "Creative Displays & Multi-Screen Workstations",
+    industry: "Creative & Media",
+    location: "",
+    hero: "/project-photos/jupiter-pana-creative-workspace-concept.webp",
+    heroPhoto: { alt: "Staged concept visual of a Jupiter Pana ultrawide display in a creative workspace", caption: "Concept visual · not an actual client office", width: 1400, height: 788, portrait: false },
+    summary: "Siyakha Technology Solutions supplied a Jupiter Pana ultrawide display and offers multi-screen workstation options for creative work.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Display Supply", "Multi-Screen Workstations"],
+    factual: {
+      overview: "Siyakha Technology Solutions supplied a Jupiter Pana ultrawide display, from the Pana 21:9 family, and offers multi-screen options for creative teams. Ultrawide and dual screens give space for palettes, editing timelines and previews side by side, while adjustable dual arms free up desk space. The supplied display was used with a separate tower PC. Staged visuals are concepts, not an actual office. Enquire for current options.",
+      scopeLabel: "What we can help with",
+      scope: ["Ultrawide display supply", "Dual- and multi-screen setups", "Adjustable dual monitor arms"],
+      galleryLabel: "Concepts and supply photo",
+    },
+    gallery: [
+      { src: "/project-photos/dual-screen-creative-workspace-concept.webp", caption: "Dual-screen creative workspace · concept", alt: "Staged concept visual of a dual-screen creative workspace", width: 1400, height: 788, enhanced: true },
+      { src: "/project-photos/ultrawide-boardroom-concept.webp", caption: "Ultrawide boardroom display · concept", alt: "Staged concept visual of an ultrawide display in a boardroom", width: 1400, height: 788, enhanced: true },
+      { src: "/project-photos/jupiter-display-packaging.webp", caption: "Jupiter display supplied by Siyakha · actual supply photo", alt: "Jupiter display packaging from the actual supply", width: 897, height: 540, enhanced: true },
+    ],
+    infoPanels: [
+      { title: "Pana 34 range features (check model)", note: "Range features only; the exact supplied unit, SKU and size are unconfirmed. Display only, no built-in PC.", items: ["3440×1440 resolution", "Up to 165 Hz", "10-point touch", "USB-C", "Integrated camera and speakers"] },
+      { title: "Need laptops too?", items: ["Laptop supply is available by enquiry through our refurbished laptop sales."], link: { to: "/case-studies/refurbished-laptop-sales", label: "See refurbished laptop sales" } },
+    ],
+  },
+  {
+    slug: "edenvale-microsoft-365-data-restoration",
+    client: "Edenvale automotive workshop",
+    title: "Edenvale Workshop: Microsoft 365 Migration & Data Restoration",
+    industry: "Automotive",
+    location: "Edenvale, Gauteng",
+    hero: "",
+    typeCover: { subtitle: "Microsoft 365 · Device setup · Data restoration", caption: "Supporting photo below" },
+    summary: "Siyakha Technology Solutions migrated an Edenvale automotive workshop to Microsoft 365, set up laptops and desktops, and assisted with restoring lost data.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Microsoft 365 Migration", "Laptop & Desktop Setup", "Data Restoration"],
+    factual: {
+      overview: "Siyakha Technology Solutions migrated an Edenvale automotive workshop to Microsoft 365, set up laptops and desktops, and assisted with restoring lost data.",
+      scopeLabel: "Project scope",
+      scope: ["Microsoft 365 migration", "Laptop and desktop setup", "Assistance restoring lost data"],
+      galleryLabel: "Supporting photo",
+    },
+    gallery: [
+      { src: "/project-photos/edenvale-network-cabinet.webp", caption: "Existing network cabinet on site", alt: "Existing network cabinet at the Edenvale workshop", width: 142, height: 139, enhanced: true, lowRes: true },
+    ],
+  },
+  {
+    slug: "famous-brands-johannesburg-field-support",
+    client: "Famous Brands",
+    title: "Famous Brands: On-Site Laptop Setup Call-Out",
+    industry: "Restaurants & Franchise",
+    location: "Johannesburg, Gauteng",
+    hero: "",
+    typeCover: { subtitle: "Field support · Staff laptop setup", caption: "Supporting photo below" },
+    summary: "Siyakha Technology Solutions was deployed on a call-out to one Famous Brands location in Johannesburg for on-site staff laptop setup.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Field Support", "Laptop Setup"],
+    factual: {
+      overview: "Siyakha Technology Solutions was deployed on a call-out to one Famous Brands location in Johannesburg for on-site staff laptop setup.",
+      scopeLabel: "Call-out scope",
+      scope: ["On-site staff laptop setup"],
+      galleryLabel: "Supporting photo",
+    },
+    gallery: [
+      { src: "/project-photos/famous-brands-laptop-setup.webp", caption: "Staff laptop setup on site", alt: "Staff laptop setup during the Famous Brands call-out", width: 150, height: 109, enhanced: true, lowRes: true },
+    ],
+  },
+  {
+    slug: "frederic-place-donated-website",
+    client: "Frederic Place Home for the Aged",
+    title: "Frederic Place: Donated Website",
+    industry: "Community",
+    location: "",
+    hero: "/project-photos/frederic-place-donated-website.webp",
+    heroPhoto: { alt: "Website preview for Frederic Place Home for the Aged", caption: "Website preview", width: 800, height: 600, portrait: false, preserveFullScene: true },
+    summary: "Siyakha Technology Solutions completed and donated a website to Frederic Place Home for the Aged as a community contribution.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Website Design", "Community Contribution"],
+    factual: {
+      overview: "Siyakha Technology Solutions completed and donated a website to Frederic Place Home for the Aged as a community contribution.",
+      scopeLabel: "Project scope",
+      scope: ["Website design and build", "Donated as a community contribution"],
+    },
+  },
+  {
+    slug: "always-on-it-helion-field-support",
+    client: "Always On IT",
+    title: "Always On IT: Helion Field Support",
+    industry: "Commercial & Corporate Offices",
+    location: "Johannesburg, Gauteng",
+    hero: "/project-photos/helion-johannesburg-office.webp",
+    heroPhoto: { alt: "Helion office in Johannesburg", caption: "Helion office, Johannesburg · field support context", width: 429, height: 536, portrait: true },
+    summary: "Siyakha Technology Solutions gave on-site field support to Always On IT on its Helion account in Johannesburg.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Field Support"],
+    factual: {
+      overview: "Siyakha Technology Solutions gave on-site field support to Always On IT on its Helion account in Johannesburg.",
+      scopeLabel: "Support scope",
+      scope: ["On-site field support for Always On IT"],
+      galleryLabel: "Project photographs",
+    },
+    gallery: [
+      { src: "/project-photos/helion-field-support.webp", caption: "On-site field support", alt: "On-site field support work for Always On IT at Helion", width: 413, height: 668, enhanced: true },
     ],
   },
   {
@@ -1034,13 +1251,14 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
-export const PROJECT_CATEGORIES = ["All", "Specialised Data Cabling", "Network Troubleshooting", "Projector & AV Installation"] as const;
+export const PROJECT_CATEGORIES = ["All", "Specialised Data Cabling", "Network Troubleshooting", "Projector & AV Installation", "Website Services"] as const;
 
 /** Explicit, owner-confirmed category membership; never inferred from prose. */
 export const PROJECT_CATEGORY_SLUGS: Record<Exclude<(typeof PROJECT_CATEGORIES)[number], "All">, readonly string[]> = {
-  "Specialised Data Cabling": ["sun-international-head-office", "sapath-network-infrastructure", "exmile-student-accommodation", "marist-brothers-linmeyer", "specialised-data-cabling"],
+  "Specialised Data Cabling": ["sun-international-head-office", "sapath-network-infrastructure", "exmile-student-accommodation", "marist-brothers-linmeyer", "specialised-data-cabling", "school-network-upgrade-and-training"],
   "Network Troubleshooting": ["platinum-life-network-infrastructure-support", "specialised-data-cabling"],
-  "Projector & AV Installation": ["tiger-brands-boardroom-technology", "projector-installations"],
+  "Projector & AV Installation": ["tiger-brands-boardroom-technology", "projector-installations", "smart-boards-in-classrooms"],
+  "Website Services": ["frederic-place-donated-website"],
 };
 
 export function getCaseStudy(slug: string) {

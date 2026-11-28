@@ -10,6 +10,8 @@ import ProjectServices from "@/components/site/ProjectServices";
 import ShareCaseStudy from "@/components/site/ShareCaseStudy";
 import SunInternationalGallery from "@/components/site/SunInternationalGallery";
 
+const COMPACT_GALLERY_SLUGS = new Set(["sun-international-head-office", "tiger-brands-boardroom-technology", "capital-air-randburg", "short-stay-guest-wifi", "sapath-network-infrastructure", "exmile-student-accommodation", "inco-creative-storage", "specialised-data-cabling", "projector-installations", "angolan-mining-business-forum", "smart-boards-in-classrooms", "school-network-upgrade-and-training", "pretoria-field-skills-development", "creative-display-and-workstation-supply", "edenvale-microsoft-365-data-restoration", "famous-brands-johannesburg-field-support", "always-on-it-helion-field-support"]);
+
 const CaseStudy = () => {
   const { slug = "" } = useParams();
   const study = getCaseStudy(slug);
@@ -139,7 +141,7 @@ const CaseStudy = () => {
             <p className="text-[11px] uppercase tracking-[0.28em] text-foreground/60 mb-8">
               {study.slug === "exmile-student-accommodation" ? "Project photographs" : study.factual?.galleryLabel ?? "On-Site Gallery"}
             </p>
-            {study.slug === "sun-international-head-office" || study.slug === "tiger-brands-boardroom-technology" || study.slug === "capital-air-randburg" || study.slug === "short-stay-guest-wifi" || study.slug === "sapath-network-infrastructure" || study.slug === "exmile-student-accommodation" || study.slug === "inco-creative-storage" || study.slug === "specialised-data-cabling" || study.slug === "projector-installations" ? <SunInternationalGallery photos={study.gallery} clientName={study.slug === "sun-international-head-office" ? undefined : study.client} /> : <>
+            {COMPACT_GALLERY_SLUGS.has(study.slug) ? <SunInternationalGallery photos={study.gallery} clientName={study.slug === "sun-international-head-office" ? undefined : study.client} /> : <>
             {study.gallery.some((g) => !g.enhanced) && <div className={`grid sm:grid-cols-2 ${study.gallery.filter((g) => !g.enhanced).length === 2 ? "lg:grid-cols-2" : study.factual ? "lg:grid-cols-3" : "lg:grid-cols-4"} gap-px bg-foreground/15 border border-foreground/15`}>
               {study.gallery.filter((g) => !g.enhanced).map((g) => (
                 <figure key={g.src} className="bg-background">
@@ -217,6 +219,23 @@ const CaseStudy = () => {
                 </figure>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {study.infoPanels && (
+        <section className="bg-background border-t border-foreground/10">
+          <div className="container mx-auto px-6 lg:px-10 py-16 grid md:grid-cols-2 gap-6">
+            {study.infoPanels.map((panel) => (
+              <div key={panel.title} className="border border-foreground/15 p-6 min-w-0">
+                <h2 className="text-[11px] uppercase tracking-[0.28em] text-foreground/70 mb-3">{panel.title}</h2>
+                {panel.note && <p className="text-sm text-foreground/60 mb-4">{panel.note}</p>}
+                <ul className="space-y-2 text-foreground/85">
+                  {panel.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                {panel.link && <Link to={panel.link.to} className="mt-5 inline-block text-[11px] uppercase tracking-[0.22em] border-b border-foreground/40 pb-1 hover:border-foreground">{panel.link.label}</Link>}
+              </div>
+            ))}
           </div>
         </section>
       )}

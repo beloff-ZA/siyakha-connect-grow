@@ -21,11 +21,12 @@ export default function SunInternationalGallery({ photos, clientName = "Sun Inte
               variant="ghost"
               aria-label={`View photograph ${index + 1}: ${item.caption}`}
               aria-haspopup="dialog"
-              className="block h-auto w-full overflow-hidden rounded-none border border-foreground/15 p-0 aspect-[4/3]"
+              className="flex h-auto w-full overflow-hidden rounded-none border border-foreground/15 p-0 aspect-[4/3] bg-muted/40"
               onClick={event => { opener.current = event.currentTarget; setSelected(index); }}
             >
               <img src={item.src} alt={item.alt ?? item.caption} width={item.width} height={item.height}
-                loading="lazy" decoding="async" className="h-full w-full object-cover object-center" />
+                loading="lazy" decoding="async" style={item.lowRes ? { maxWidth: item.width, maxHeight: item.height } : item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+                className={item.lowRes ? "m-auto object-contain" : item.thumbFit === "contain" ? "h-full w-full object-contain bg-muted" : "h-full w-full object-cover object-center"} />
             </Button>
             <figcaption className="pt-2 text-xs sm:text-sm leading-relaxed text-foreground/75">{item.caption}</figcaption>
           </figure>
@@ -44,7 +45,8 @@ export default function SunInternationalGallery({ photos, clientName = "Sun Inte
           <DialogTitle className="pr-10 text-sm sm:text-base leading-snug tracking-normal">{photo.caption}</DialogTitle>
           <DialogDescription className="sr-only">{clientName} project photograph</DialogDescription>
           <img src={photo.src} alt={photo.alt ?? photo.caption} width={photo.width} height={photo.height}
-            loading="lazy" decoding="async" className="block w-full h-[65dvh] object-contain" />
+            loading="lazy" decoding="async" style={photo.lowRes ? { maxWidth: photo.width * 2 } : undefined}
+            className="block mx-auto w-full h-[65dvh] object-contain" />
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Button variant="outline" size="icon" aria-label="Previous photograph" title="Previous photograph" onClick={() => move(-1)}><ChevronLeft /></Button>
