@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { CaseStudy } from "@/content/caseStudies";
 
-export default function SunInternationalGallery({ photos }: { photos: NonNullable<CaseStudy["gallery"]> }) {
+export default function SunInternationalGallery({ photos, clientName = "Sun International" }: { photos: NonNullable<CaseStudy["gallery"]>; clientName?: string }) {
   const [selected, setSelected] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const photo = selected === null ? undefined : photos[selected];
@@ -42,7 +42,7 @@ export default function SunInternationalGallery({ photos }: { photos: NonNullabl
           }}
         >
           <DialogTitle className="pr-10 text-sm sm:text-base leading-snug tracking-normal">{photo.caption}</DialogTitle>
-          <DialogDescription className="sr-only">Sun International project photograph</DialogDescription>
+          <DialogDescription className="sr-only">{clientName} project photograph</DialogDescription>
           <img src={photo.src} alt={photo.alt ?? photo.caption} width={photo.width} height={photo.height}
             loading="lazy" decoding="async" className="block w-full h-[65dvh] object-contain" />
           <div className="flex items-center justify-between gap-2">

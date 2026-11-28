@@ -30,6 +30,8 @@ import hikvisionLogo from "@/assets/hikvision-official-logo.svg.asset.json";
 import paradoxLogo from "@/assets/paradox-official-logo.png.asset.json";
 import tigerBrandsHero from "@/assets/tiger-brands-boardroom.jpg.asset.json";
 import tigerBrandsDetail from "@/assets/tiger-brands-screen-privacy.jpg.asset.json";
+import tigerBrandsDisplayCamera from "@/assets/tiger-brands-av-display-camera.webp.asset.json";
+import tigerBrandsSmartBoardAngle from "@/assets/tiger-brands-av-smart-board-angle.webp.asset.json";
 import stJosephHero from "@/assets/st-joseph-outdoor-installation.webp.asset.json";
 import nominationHero from "@/assets/nomination-italy-waterfront-storefront.webp.asset.json";
 import nominationLogo from "@/assets/nomination-official-logo.svg.asset.json";
@@ -391,9 +393,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     factual: {
       overview: "Appointed by Design Code Interior Designers, Siyakha Technology Solutions delivered smart board installation, TVs and a Paradox system for the Tiger Brands project.",
       scope: ["Smart board installation", "TVs", "Paradox system"],
-      galleryLabel: "Installation detail",
+      galleryLabel: "Boardroom AV installation",
     },
     gallery: [
+      { src: tigerBrandsDisplayCamera.url, caption: "Smart board and conferencing camera during installation", alt: "Wall-mounted smart board and conferencing camera at Tiger Brands; display content blurred for privacy", width: 1080, height: 1440, enhanced: true },
+      { src: tigerBrandsSmartBoardAngle.url, caption: "Wall-mounted smart board, side view", alt: "Side view of the wall-mounted smart board during the Tiger Brands boardroom AV installation", width: 1080, height: 1440, enhanced: true },
       { src: tigerBrandsDetail.url, caption: "Smart board installation · site clutter removed; display blurred for privacy", alt: "Tiger Brands wall-mounted smart board with display content blurred for privacy and temporary site clutter removed; unfinished ceiling remains visible", width: 941, height: 1672, enhanced: true },
     ],
   },

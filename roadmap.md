@@ -1,5 +1,9 @@
 # Roadmap — DIGICONNECT C/O SUN INTERNATIONAL site delivery
 
+## Tiger Brands installation gallery — unpublished
+- [x] Add the two exact authorized installation photos ahead of the existing detail and reuse the compact Sun gallery only for Tiger; preserve scope, hero, attribution and all other entries.
+- [x] All 31 focused tests and automatic preview build passed; exact hosted asset bytes verified, 1280/390/320px galleries and uncropped viewer/Next/Close/keyboard/focus checked with screenshots inspected. Sun retains six photos and its default description. Local CDN serving required forwarding to actual hosted assets for browser checks; no publication.
+
 ## Municipal CBD Microsoft 365 support — unpublished
 - [x] Add one fact-only CallTech contractor project, four confirmed services including one month of support, unknown region, and native photo-free cover; preserve curated homepage projects and all other work.
 - [x] All 431 tests and automatic preview build passed. Desktop/mobile card, direct route, contractor attribution, four service badges, native cover/caption, photo-free Article schema, canonical, Government/unknown-region filtering and enquiry navigation verified; screenshots inspected with no overflow or page errors. Changes limited to new content, sitemap, tests and this checklist; no publication or backend changes. Standalone typecheck/build not run (preview harness owns these checks); hosted-preview checks not run.

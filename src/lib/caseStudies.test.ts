@@ -261,6 +261,18 @@ describe("confirmed project scope", () => {
     expect(CASE_STUDIES.filter((s) => s.slug === "catch-22-connectivity")).toHaveLength(1);
   });
 
+  it("keeps the exact two authorized Tiger installation photos first and the existing detail third", () => {
+    const tiger = getCaseStudy("tiger-brands-boardroom-technology");
+    expect(tiger?.gallery).toHaveLength(3);
+    expect(tiger?.gallery?.slice(0, 2).map(photo => ({ filename: photo.src.split("/").pop(), width: photo.width, height: photo.height, enhanced: photo.enhanced }))).toEqual([
+      { filename: "tiger-brands-av-display-camera.webp", width: 1080, height: 1440, enhanced: true },
+      { filename: "tiger-brands-av-smart-board-angle.webp", width: 1080, height: 1440, enhanced: true },
+    ]);
+    expect(tiger?.gallery?.[2]?.src).toMatch(/\/tiger-brands-screen-privacy\.jpg$/);
+    expect(tiger?.hero).toMatch(/\/tiger-brands-boardroom\.jpg$/);
+    expect(tiger?.results).toEqual([]);
+  });
+
   it("keeps Design Code Interior Designers as Tiger Brands' appointing party only", () => {
     const tiger = getCaseStudy("tiger-brands-boardroom-technology");
     expect(tiger?.summary.startsWith("Appointed by Design Code Interior Designers,")).toBe(true);

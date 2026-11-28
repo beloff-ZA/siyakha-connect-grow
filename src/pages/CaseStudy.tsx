@@ -139,7 +139,7 @@ const CaseStudy = () => {
             <p className="text-[11px] uppercase tracking-[0.28em] text-foreground/60 mb-8">
               {study.factual?.galleryLabel ?? "On-Site Gallery"}
             </p>
-            {study.slug === "sun-international-head-office" ? <SunInternationalGallery photos={study.gallery} /> : <>
+            {study.slug === "sun-international-head-office" || study.slug === "tiger-brands-boardroom-technology" ? <SunInternationalGallery photos={study.gallery} clientName={study.slug === "tiger-brands-boardroom-technology" ? study.client : undefined} /> : <>
             {study.gallery.some((g) => !g.enhanced) && <div className={`grid sm:grid-cols-2 ${study.gallery.filter((g) => !g.enhanced).length === 2 ? "lg:grid-cols-2" : study.factual ? "lg:grid-cols-3" : "lg:grid-cols-4"} gap-px bg-foreground/15 border border-foreground/15`}>
               {study.gallery.filter((g) => !g.enhanced).map((g) => (
                 <figure key={g.src} className="bg-background">
