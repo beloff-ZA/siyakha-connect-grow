@@ -55,6 +55,13 @@ export default {
 				foreground: 'hsl(var(--orange-accent-foreground))',
 				hover: 'hsl(var(--orange-hover))'
 			},
+			ink: {
+				DEFAULT: 'hsl(var(--ink))',
+				soft: 'hsl(var(--ink-soft))',
+				foreground: 'hsl(var(--ink-foreground))'
+			},
+			signal: 'hsl(var(--signal))',
+			mustard: { DEFAULT: 'hsl(var(--mustard))', foreground: 'hsl(var(--mustard-foreground))' },
 			whatsapp: {
 				DEFAULT: 'hsl(var(--whatsapp))',
 				foreground: 'hsl(var(--whatsapp-foreground))',

@@ -44,6 +44,14 @@
     --orange-hover: 28 35% 42%;
 
     /* WhatsApp Green (kept) */
+    /* Homepage-only enterprise palette */
+    --ink: 219 63% 12%;                /* #0B1830 */
+    --ink-soft: 219 45% 18%;
+    --ink-foreground: 210 40% 97%;
+    --signal: 187 92% 69%;             /* #67E8F9, on ink only */
+    --mustard: 43 85% 55%;
+    --mustard-foreground: 219 63% 12%;
+
     --whatsapp: 142 70% 40%;
     --whatsapp-foreground: 0 0% 100%;
     --whatsapp-hover: 142 70% 34%;
