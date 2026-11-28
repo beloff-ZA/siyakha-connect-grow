@@ -8,6 +8,7 @@ import { ArrowLeft, CheckCircle2, Circle } from "lucide-react";
 import ProjectTypeCover from "@/components/site/ProjectTypeCover";
 import ProjectServices from "@/components/site/ProjectServices";
 import ShareCaseStudy from "@/components/site/ShareCaseStudy";
+import SunInternationalGallery from "@/components/site/SunInternationalGallery";
 
 const CaseStudy = () => {
   const { slug = "" } = useParams();
@@ -138,6 +139,7 @@ const CaseStudy = () => {
             <p className="text-[11px] uppercase tracking-[0.28em] text-foreground/60 mb-8">
               {study.factual?.galleryLabel ?? "On-Site Gallery"}
             </p>
+            {study.slug === "sun-international-head-office" ? <SunInternationalGallery photos={study.gallery} /> : <>
             {study.gallery.some((g) => !g.enhanced) && <div className={`grid sm:grid-cols-2 ${study.gallery.filter((g) => !g.enhanced).length === 2 ? "lg:grid-cols-2" : study.factual ? "lg:grid-cols-3" : "lg:grid-cols-4"} gap-px bg-foreground/15 border border-foreground/15`}>
               {study.gallery.filter((g) => !g.enhanced).map((g) => (
                 <figure key={g.src} className="bg-background">
@@ -176,6 +178,7 @@ const CaseStudy = () => {
                 </figcaption>
               </figure>
             ))}
+            </>}
           </div>
         </section>
       )}
