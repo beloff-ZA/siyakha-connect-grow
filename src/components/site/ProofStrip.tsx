@@ -69,10 +69,18 @@ const ProofStrip = () => (
         </div>
       </div>
 
-      <p className="mt-14 md:mt-20 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y border-border py-6">
-        <span className="font-display text-4xl md:text-5xl tracking-[-0.03em] text-ink leading-none">500+</span>
-        <span className="text-base md:text-lg text-foreground/80">Hikvision cameras installed in 2026 alone</span>
-      </p>
+      <dl className="mt-14 md:mt-20 grid gap-px bg-border border-y border-border sm:grid-cols-2">
+        {[
+          { figure: "500+", label: "Hikvision cameras installed in 2026 alone" },
+          { figure: "20,000 m", label: "of CAT6 cable installed in 2026 across 5 locations in South Africa" },
+        ].map((f) => (
+          <div key={f.figure} className="bg-background flex flex-wrap items-baseline gap-x-4 gap-y-1 py-6 sm:px-6 sm:first:pl-0">
+            <dt className="sr-only">{f.label}</dt>
+            <dd className="font-display text-4xl md:text-5xl tracking-[-0.03em] text-ink leading-none">{f.figure}</dd>
+            <dd className="text-base md:text-lg text-foreground/80">{f.label}</dd>
+          </div>
+        ))}
+      </dl>
 
       <div className="mt-10 md:mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
