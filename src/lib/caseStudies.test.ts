@@ -156,7 +156,7 @@ describe("confirmed project scope", () => {
     expect(study?.industry).toBe("Commercial & Corporate Offices");
     expect(study?.location).toBe("");
     expect(study?.hero).toMatch(/\/sun-international-head-office\.jpg$/);
-    expect(study?.gallery).toHaveLength(6);
+    expect(study?.gallery).toHaveLength(8);
     expect(study?.sequence).toBeUndefined();
     expect(study?.beforeAfter).toBeUndefined();
     expect(study?.quote).toBeUndefined();
@@ -169,9 +169,9 @@ describe("confirmed project scope", () => {
     expect(getCaseStudy("sun-international-head-office")?.year).toBeUndefined();
   });
 
-  it("uses the six authorized Sun International project photographs in supplied order", () => {
+  it("keeps the six Sun photographs in order and appends only the two authorized additions", () => {
     const study = getCaseStudy("sun-international-head-office");
-    const names = ["network-rack", "ceiling-access-point", "glass-facade", "lounge", "reception-sign", "lift-lobby"];
+    const names = ["network-rack", "ceiling-access-point", "glass-facade", "lounge", "reception-sign", "lift-lobby", "night-exterior", "wall-data-points"];
     expect(study?.gallery).toHaveLength(names.length);
     for (const [index, name] of names.entries()) {
       expect(study?.gallery?.[index]?.src).toMatch(new RegExp(`^/__l5e/assets-v1/[^/]+/sun-international-${name}\\.webp$`));
@@ -269,8 +269,24 @@ describe("confirmed project scope", () => {
       { filename: "tiger-brands-av-smart-board-angle.webp", width: 1080, height: 1440, enhanced: true },
     ]);
     expect(tiger?.gallery?.[2]?.src).toMatch(/\/tiger-brands-screen-privacy\.jpg$/);
-    expect(tiger?.hero).toMatch(/\/tiger-brands-boardroom\.jpg$/);
+    expect(tiger?.hero).toMatch(/\/tiger-brands-boardroom-clean\.webp$/);
+    expect(tiger?.heroPhoto).toMatchObject({ width: 1080, height: 1440, portrait: true });
+    expect(tiger?.gallery?.some(photo => photo.src === tiger.hero)).toBe(false);
     expect(tiger?.results).toEqual([]);
+  });
+
+  it("prepends the three authorized Capital Air photos while preserving all four previous shots", () => {
+    const study = getCaseStudy("capital-air-randburg");
+    expect(study?.gallery).toHaveLength(7);
+    expect(study?.gallery?.map(photo => photo.src.split("/").pop())).toEqual([
+      "capital-air-warehouse-cctv-cameras.webp", "capital-air-cctv-cabinet-installation.webp", "capital-air-alarm-keypad.webp",
+      "capital-air-exterior-close.jpg", "capital-air-exterior-wide.jpg", "capital-air-interior-wide.jpg", "capital-air-cabinet-painted-wall.png",
+    ]);
+    for (const photo of study?.gallery?.slice(0, 3) ?? []) {
+      expect(photo).toMatchObject({ width: 1080, height: 1440, enhanced: true });
+    }
+    expect(study?.hero).toMatch(/\/capital-air-exterior-hero\.jpg$/);
+    expect(study?.factual?.scope).toEqual(["32 Hikvision PT CCTV cameras", "Paradox alarm system"]);
   });
 
   it("keeps Design Code Interior Designers as Tiger Brands' appointing party only", () => {

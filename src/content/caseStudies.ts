@@ -19,6 +19,9 @@ import capitalAirClose from "@/assets/capital-air-exterior-close.jpg.asset.json"
 import capitalAirWide from "@/assets/capital-air-exterior-wide.jpg.asset.json";
 import capitalAirInterior from "@/assets/capital-air-interior-wide.jpg.asset.json";
 import capitalAirCabinet from "@/assets/capital-air-cabinet-painted-wall.png.asset.json";
+import capitalAirWarehouseCameras from "@/assets/capital-air-warehouse-cctv-cameras.webp.asset.json";
+import capitalAirCabinetInstallation from "@/assets/capital-air-cctv-cabinet-installation.webp.asset.json";
+import capitalAirAlarmKeypad from "@/assets/capital-air-alarm-keypad.webp.asset.json";
 import sunInternationalHero from "@/assets/sun-international-head-office.jpg.asset.json";
 import sunInternationalNetworkRack from "@/assets/sun-international-network-rack.webp.asset.json";
 import sunInternationalCeilingAccessPoint from "@/assets/sun-international-ceiling-access-point.webp.asset.json";
@@ -26,9 +29,11 @@ import sunInternationalGlassFacade from "@/assets/sun-international-glass-facade
 import sunInternationalLounge from "@/assets/sun-international-lounge.webp.asset.json";
 import sunInternationalReceptionSign from "@/assets/sun-international-reception-sign.webp.asset.json";
 import sunInternationalLiftLobby from "@/assets/sun-international-lift-lobby.webp.asset.json";
+import sunInternationalNightExterior from "@/assets/sun-international-night-exterior.webp.asset.json";
+import sunInternationalWallDataPoints from "@/assets/sun-international-wall-data-points.webp.asset.json";
 import hikvisionLogo from "@/assets/hikvision-official-logo.svg.asset.json";
 import paradoxLogo from "@/assets/paradox-official-logo.png.asset.json";
-import tigerBrandsHero from "@/assets/tiger-brands-boardroom.jpg.asset.json";
+import tigerBrandsHero from "@/assets/tiger-brands-boardroom-clean.webp.asset.json";
 import tigerBrandsDetail from "@/assets/tiger-brands-screen-privacy.jpg.asset.json";
 import tigerBrandsDisplayCamera from "@/assets/tiger-brands-av-display-camera.webp.asset.json";
 import tigerBrandsSmartBoardAngle from "@/assets/tiger-brands-av-smart-board-angle.webp.asset.json";
@@ -377,8 +382,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroPhoto: {
       alt: "Tiger Brands boardroom with conference table, seating and a display; Tiger Brands signage appears in the room",
       caption: "Tiger Brands boardroom",
-      width: 1086,
-      height: 1448,
+      width: 1080,
+      height: 1440,
       portrait: true,
     },
     summary: "Appointed by Design Code Interior Designers, Siyakha Technology Solutions delivered smart board installation, TVs and a Paradox system for the Tiger Brands project.",
@@ -434,6 +439,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       { src: sunInternationalLounge.url, caption: "Interior lounge", alt: "Interior lounge", width: 1080, height: 1440, enhanced: true },
       { src: sunInternationalReceptionSign.url, caption: "Sun International reception detail", alt: "Sun International reception detail", width: 1080, height: 1440, enhanced: true },
       { src: sunInternationalLiftLobby.url, caption: "Lift lobby", alt: "Lift lobby", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalNightExterior.url, caption: "Head office exterior at night", alt: "Head office exterior at night", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalWallDataPoints.url, caption: "Wall-mounted cabling during installation", alt: "Wall-mounted cabling during installation", width: 1080, height: 1440, enhanced: true },
     ],
   },
   {
@@ -462,6 +469,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       galleryLabel: "On-site photographs",
     },
     gallery: [
+      { src: capitalAirWarehouseCameras.url, caption: "Warehouse CCTV cameras", alt: "CCTV cameras mounted inside the Capital Air warehouse", width: 1080, height: 1440, enhanced: true },
+      { src: capitalAirCabinetInstallation.url, caption: "CCTV equipment cabinet installation", alt: "Technician working on a wall-mounted CCTV equipment cabinet at Capital Air", width: 1080, height: 1440, enhanced: true },
+      { src: capitalAirAlarmKeypad.url, caption: "Alarm keypad on site", alt: "Person using a wall-mounted alarm keypad at Capital Air", width: 1080, height: 1440, enhanced: true },
       { src: capitalAirClose.url, caption: "Building exterior", alt: "Close view of the Capital Air building exterior in Randburg", width: 1152, height: 1536 },
       { src: capitalAirWide.url, caption: "Wider exterior view", alt: "Wider view of the Capital Air building exterior and driveway", width: 1152, height: 1536 },
       { src: capitalAirInterior.url, caption: "Selected installation view", alt: "Interior of the Capital Air warehouse space", width: 1152, height: 1536 },
