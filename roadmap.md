@@ -134,3 +134,7 @@
 ## Hospitality TV solutions for restaurants (pending placement)
 - [x] Mine team photo added to Impala Platinum gallery (faces published as-is, user-approved)
 - [x] Hospitality TV solutions & concepts added to Restaurant Solutions project (northern-johannesburg-restaurant-av-wifi) with welcome-screen concept photo
+
+## Homepage December campaign banner removal — unpublished preview
+- [x] Removed the homepage "December 2026 · Cabinet photo quotes / UNTANGLE THE YEAR." banner section and its now-unused campaign content import from Index.tsx only; the standalone /december-cleanup page, quote form, popup code and campaign libraries remain untouched pending the owner's answer on whether the page itself should also go.
+- [x] All 457 tests and automatic preview build passed. Rendered homepage checked at 1280 and 390px: no "UNTANGLE THE YEAR", "Cabinet photo quotes", "20% off server clean-up" or "Request a quote" text, the digital-tools and lower assessment sections still follow the hero with no overflow, and /december-cleanup still serves the campaign with its form. No publication, backend, form or unrelated content changes.
