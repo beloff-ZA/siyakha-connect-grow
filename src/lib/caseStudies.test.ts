@@ -561,4 +561,13 @@ describe("confirmed project scope", () => {
     expect(study?.gallery?.[0]?.caption).toContain("concept");
     expect(JSON.stringify(study)).not.toMatch(/Palazzo|hotel chain|Sun International/i);
   });
+
+  it("includes school halls in projector scope without placing the photographed unit in a specific hall", () => {
+    const study = getCaseStudy("projector-installations");
+    expect(study?.summary).toContain("classrooms, school halls, training rooms and boardrooms");
+    expect(study?.factual?.overview).toContain("classrooms, school halls, training rooms and boardrooms");
+    expect(study?.factual?.scope).toContain("Classrooms, school halls, training rooms and boardrooms");
+    expect(study?.gallery?.[0]?.caption).toBe("InFocus projector installed by Siyakha");
+    expect(JSON.stringify(study?.gallery)).not.toMatch(/hall/i);
+  });
 });

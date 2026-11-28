@@ -57,7 +57,7 @@ const Schools = () => (
           <div className="max-w-3xl">
             <p className="text-[11px] uppercase tracking-[0.28em] text-foreground/60 mb-4">Projector installations</p>
             <h2 className="font-display font-light text-3xl md:text-5xl tracking-[-0.02em] text-foreground leading-[1.05]">
-              Projectors for <span className="italic font-extralight">classrooms and training rooms</span>.
+              Projectors for <span className="italic font-extralight">classrooms, school halls, training rooms and boardrooms</span>.
             </h2>
             <p className="mt-6 text-foreground/75 leading-relaxed">Projector mounting, AV cable routing, picture alignment and testing.</p>
             <Link to="/case-studies/projector-installations" className="mt-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-foreground border-b border-foreground/40 pb-1 hover:border-foreground">
