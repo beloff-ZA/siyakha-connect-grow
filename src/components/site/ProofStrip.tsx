@@ -69,7 +69,12 @@ const ProofStrip = () => (
         </div>
       </div>
 
-      <div className="mt-14 md:mt-20 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+      <p className="mt-14 md:mt-20 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y border-border py-6">
+        <span className="font-display text-4xl md:text-5xl tracking-[-0.03em] text-ink leading-none">500+</span>
+        <span className="text-base md:text-lg text-foreground/80">Hikvision cameras installed in 2026 alone</span>
+      </p>
+
+      <div className="mt-10 md:mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
           <h3 className="text-[11px] uppercase tracking-[0.28em] text-foreground/75 mb-4">More cases</h3>
           <ul className="grid gap-px bg-border border border-border sm:grid-cols-2">
