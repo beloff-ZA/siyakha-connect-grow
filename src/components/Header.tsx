@@ -3,8 +3,6 @@ import siyakhaWordmark from "@/assets/siyakha-wordmark.png";
 import LanguageToggle from "@/components/LanguageToggle";
 import { useTranslation } from "react-i18next";
 import { ChevronDown, Menu } from "lucide-react";
-import WhatsAppChooser, { WhatsAppChoiceList } from "@/components/site/WhatsAppChooser";
-import { CONTACT } from "@/lib/contact";
 import { DIVISIONS } from "@/content/divisions";
 import { BRAND } from "@/lib/brand";
 import { enquiryHref } from "@/lib/leadForm";
@@ -29,14 +27,6 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="bg-foreground text-background">
-        <div className="container mx-auto px-6 lg:px-10 py-2.5">
-          <div className="flex items-center justify-center gap-x-5 gap-y-1.5 flex-wrap text-center">
-            <WhatsAppChooser className="text-sm md:text-base font-medium tracking-wide hover:text-background/80" />
-          </div>
-        </div>
-      </div>
-
       <div className="bg-background/90 border-b border-border backdrop-blur-md">
         <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex items-center justify-between gap-3 h-20 md:h-28">
@@ -136,10 +126,6 @@ const Header = () => {
                     <SheetDescription className="sr-only">Site navigation</SheetDescription>
                   </SheetHeader>
                   <div className="flex flex-col gap-6 pt-8 overflow-y-auto">
-                    <div className="border border-border">
-                      <p className="px-3 pt-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">WhatsApp {CONTACT.whatsappDisplay}</p>
-                      <WhatsAppChoiceList onPick={() => setMenuOpen(false)} />
-                    </div>
                     <div className="flex flex-col gap-2">
                       <Link
                         to={enquiryHref("Managed IT Services")}
