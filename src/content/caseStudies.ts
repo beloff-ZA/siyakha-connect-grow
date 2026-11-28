@@ -1347,6 +1347,28 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
+    slug: "repair-solution-network-build",
+    client: "Repair Solution",
+    title: "Repair Solution: Network Build & IT Support",
+    industry: "Commercial & Corporate Offices",
+    location: "",
+    year: "2017",
+    hero: "",
+    typeCover: { subtitle: "Structured cabling · Server setup · Network & desktop support", caption: "Project photograph below" },
+    summary: "From Nikita’s ICT project archive: a 2017 network build for Repair Solution, covering structured cabling, server setup and maintenance, network support and desktop support.",
+    problem: "", solution: "", process: [], results: [],
+    services: ["Structured cabling", "Server setup and maintenance", "Network support", "Desktop support"],
+    factual: {
+      overview: "From Nikita’s ICT project archive: a 2017 network build for Repair Solution, covering structured cabling, server setup and maintenance, network support and desktop support.",
+      scopeLabel: "Project scope",
+      scope: ["Structured cabling", "Server setup and maintenance", "Network support", "Desktop support"],
+      galleryLabel: "Project photographs",
+    },
+    gallery: [
+      { src: "/project-photos/repair-solution-2017-network-cabinet.webp", caption: "Network cabinet and patching from the 2017 project", alt: "Network cabinet with patching from the 2017 Repair Solution project", width: 382, height: 313, enhanced: true },
+    ],
+  },
+  {
     slug: "eve-on-board-guest-wifi-website-voip",
     client: "Eve on Board",
     title: "Eve on Board: Guest Wi-Fi, Website & VoIP Support",
@@ -1383,7 +1405,7 @@ export const PROJECT_CATEGORIES = ["All", "Specialised Data Cabling", "Network T
 
 /** Explicit, owner-confirmed category membership; never inferred from prose. */
 export const PROJECT_CATEGORY_SLUGS: Record<Exclude<(typeof PROJECT_CATEGORIES)[number], "All">, readonly string[]> = {
-  "Specialised Data Cabling": ["sun-international-head-office", "sapath-network-infrastructure", "exmile-student-accommodation", "marist-brothers-linmeyer", "specialised-data-cabling", "school-network-upgrade-and-training", "insurance-network-infrastructure", "fibre-network-projects"],
+  "Specialised Data Cabling": ["sun-international-head-office", "sapath-network-infrastructure", "exmile-student-accommodation", "marist-brothers-linmeyer", "specialised-data-cabling", "school-network-upgrade-and-training", "insurance-network-infrastructure", "fibre-network-projects", "repair-solution-network-build"],
   "Network Troubleshooting": ["platinum-life-network-infrastructure-support", "specialised-data-cabling", "tiger-brands-fourways-cctv-support"],
   "Projector & AV Installation": ["tiger-brands-boardroom-technology", "projector-installations", "smart-boards-in-classrooms"],
   "Website Services": ["frederic-place-donated-website"],
