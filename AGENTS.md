@@ -17,3 +17,4 @@
 - Projects category filters use explicit PROJECT_CATEGORY_SLUGS membership in caseStudies.ts; categories are never inferred from prose, so support requests and AV work are not misclassified.
 - Bundled portfolio photos live as exact bytes in `public/project-photos/` (manifest-verified, no recompression); CaseStudy compact gallery uses the `COMPACT_GALLERY_SLUGS` set, and `infoPanels` hold clearly labelled concept/range-feature content so it is never presented as project evidence.
 - Homepage-only ink/signal/mustard tokens live in index.css + tailwind config and are used only by homepage sections; keeps the approved navy direction from leaking into global header/footer or other routes.
+- Public floating WhatsApp is mounted only by Footer and reuses WhatsAppChooser; stickyContactRoutes suppresses the mobile duplicate where StickyContactBar already provides the chooser.

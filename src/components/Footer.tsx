@@ -6,6 +6,7 @@ import { ArrowRight, Wrench } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { enquiryHref } from "@/lib/leadForm";
 import { SERVICE_COVERAGE_COPY } from "@/lib/seoSchema";
+import FloatingWhatsApp from "@/components/site/FloatingWhatsApp";
 
 
 const Footer = () => {
@@ -121,6 +122,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
+      <FloatingWhatsApp />
     </footer>
   );
 };

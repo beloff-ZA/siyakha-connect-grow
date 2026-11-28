@@ -23,16 +23,21 @@ export const WhatsAppChoiceList = ({ onPick }: { onPick?: () => void }) => (
 );
 
 /** Compact accessible chooser of prewritten WhatsApp questions; nothing is sent automatically. */
-const WhatsAppChooser = ({ className = "", label }: { className?: string; label?: string }) => (
+const WhatsAppChooser = ({ className = "", label, compact = false, side = "bottom" }: {
+  className?: string;
+  label?: string;
+  compact?: boolean;
+  side?: "top" | "bottom";
+}) => (
   <Popover>
     <PopoverTrigger
       aria-label={`WhatsApp ${CONTACT.whatsappDisplay}: choose a question`}
       className={`inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current rounded-sm ${className}`}
     >
       <MessageCircle className="h-4 w-4 flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />
-      <span>{label ?? `WhatsApp ${CONTACT.whatsappDisplay}`}</span>
+      <span className={compact ? "hidden lg:inline" : undefined}>{label ?? `WhatsApp ${CONTACT.whatsappDisplay}`}</span>
     </PopoverTrigger>
-    <PopoverContent align="center" className="w-[min(20rem,calc(100vw-2rem))] p-1 rounded-none">
+    <PopoverContent side={side} sideOffset={8} collisionPadding={16} align="center" className="w-[min(20rem,calc(100vw-2rem))] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto p-1 rounded-none">
       <p className="px-3 pt-2 pb-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
         Pick a question · you can edit it in WhatsApp
       </p>
