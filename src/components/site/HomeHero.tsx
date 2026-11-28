@@ -131,10 +131,10 @@ const HomeHero = () => {
             LEVEL 1 B-BBEE ICT SERVICE PROVIDER
           </p>
           <h1 className="mt-4 font-display font-normal text-[2.15rem] leading-[1.05] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] tracking-normal">
-            Enterprise ICT that makes your business run better.
+            Enterprise technology built for the way you work.
           </h1>
           <p className="mt-4 md:mt-5 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed text-ink-foreground/85">
-            Advanced IT infrastructure, security and automation that simplify how your teams work. We design, deploy and support it across South Africa.
+            We design, deploy and support the infrastructure, security and automation that keep your teams connected and your operations running smoothly.
           </p>
           {note && (
             <div data-testid="hero-slide-note" className="mt-3 max-w-xl text-xs md:text-sm leading-relaxed text-ink-foreground/85">
