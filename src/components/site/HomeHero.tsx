@@ -1,5 +1,7 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
+import cableVideo from "@/assets/hero-cable-management.mp4.asset.json";
 import paballoPhoto from "@/assets/paballo-siyakha-team.webp.asset.json";
 import sunExterior from "@/assets/sun-international-head-office.jpg.asset.json";
 import { enquiryHref } from "@/lib/leadForm";
@@ -10,6 +12,82 @@ import { enquiryHref } from "@/lib/leadForm";
  * Sun International exterior is a separate, labelled project card and is never
  * captioned as Paballo's work.
  */
+/** Paballo still shows first; the cable-management clip plays over it only when motion is allowed and playback succeeds. */
+const HeroMedia = () => {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [allowMotion, setAllowMotion] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setAllowMotion(!mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!allowMotion || failed || !v) return;
+    v.play().catch(() => setFailed(true));
+  }, [allowMotion, failed]);
+
+  const showVideo = allowMotion && !failed;
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) v.play().catch(() => setFailed(true));
+    else v.pause();
+  };
+
+  return (
+    <div className="relative border border-ink-foreground/15 bg-ink-soft p-2">
+      <div className="relative">
+        <img
+          src={paballoPhoto.url}
+          alt="Paballo with an in-vehicle display setup"
+          width={385}
+          height={505}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="block w-full h-auto max-h-[30vh] sm:max-h-[46vh] lg:max-h-[30rem] object-cover object-top"
+        />
+        {showVideo && (
+          <video
+            ref={ref}
+            src={cableVideo.url}
+            poster={paballoPhoto.url}
+            muted
+            loop
+            playsInline
+            autoPlay
+            preload="metadata"
+            aria-hidden="true"
+            tabIndex={-1}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onError={() => setFailed(true)}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${playing ? "opacity-100" : "opacity-0"}`}
+          />
+        )}
+      </div>
+      {showVideo && (
+        <button
+          type="button"
+          onClick={toggle}
+          aria-pressed={!playing}
+          aria-label={playing ? "Pause background video" : "Play background video"}
+          className="absolute bottom-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink/80 text-ink-foreground border border-ink-foreground/30 hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+        >
+          {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
+        </button>
+      )}
+    </div>
+  );
+};
+
 const HomeHero = () => (
   <section className="relative bg-ink text-ink-foreground overflow-hidden">
     <div
@@ -28,18 +106,7 @@ const HomeHero = () => (
 
       <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:self-center">
         <figure className="grid grid-cols-[minmax(0,13rem)_minmax(0,1fr)] lg:block gap-4 items-start">
-          <div className="relative border border-ink-foreground/15 bg-ink-soft p-2">
-            <img
-              src={paballoPhoto.url}
-              alt="Paballo with an in-vehicle display setup"
-              width={385}
-              height={505}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="block w-full h-auto max-h-[30vh] sm:max-h-[46vh] lg:max-h-[30rem] object-cover object-top"
-            />
-          </div>
+          <HeroMedia />
           <figcaption className="text-[11px] uppercase tracking-[0.2em] text-ink-foreground/70 lg:mt-3 max-w-[9rem] lg:max-w-none">
             Paballo, Siyakha Technology Solutions
           </figcaption>
