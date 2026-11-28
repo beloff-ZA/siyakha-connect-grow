@@ -125,10 +125,44 @@ describe("confirmed project scope", () => {
     expect(CASE_STUDIES.filter((s) => s.slug === "impala-platinum-laptop-rollout")).toHaveLength(1);
   });
 
-  it("records Sun International's 980 network points as scope, not a performance result", () => {
+  it("records Sun International's updated 1,000+ data points as scope without the superseded count", () => {
     const study = getCaseStudy("sun-international-head-office");
-    expect(study?.factual?.scopeMetric?.value).toBe(980);
+    expect(study?.factual?.scopeMetric).toEqual({ value: "1,000+", label: "Data points across five floors" });
+    expect(study?.factual?.scope).toContain("1,000+ data points");
+    expect(study?.summary).toContain("1,000+ data points");
+    expect(study?.factual?.overview).toContain("1,000+ data points");
+    expect(JSON.stringify(study)).not.toContain("980");
     expect(study?.results).toEqual([]);
+  });
+
+  it("records the confirmed 50 Wi-Fi access points in Sun International's summary, overview and scope", () => {
+    const study = getCaseStudy("sun-international-head-office");
+    expect(study?.summary).toContain("50 Wi-Fi access points");
+    expect(study?.factual?.overview).toContain("50 Wi-Fi access points");
+    expect(study?.factual?.scope).toContain("50 Wi-Fi access points");
+  });
+
+  it("records completed data point repositioning and installation across five floors", () => {
+    const study = getCaseStudy("sun-international-head-office");
+    expect(study?.summary).toContain("completed data point repositioning and installation across five floors");
+    expect(study?.factual?.overview).toContain("completed data point repositioning and installation across five floors");
+    expect(study?.factual?.scope).toContain("Data point repositioning and installation across five floors");
+  });
+
+  it("preserves one Sun International entry, its exterior photo and taxonomy without additional disclosures", () => {
+    const study = getCaseStudy("sun-international-head-office");
+    expect(CASE_STUDIES.filter(s => s.slug === "sun-international-head-office")).toHaveLength(1);
+    expect(study?.client).toBe("Sun International Head Office");
+    expect(study?.industry).toBe("Commercial & Corporate Offices");
+    expect(study?.location).toBe("");
+    expect(study?.hero).toMatch(/\/sun-international-head-office\.jpg$/);
+    expect(study?.gallery).toBeUndefined();
+    expect(study?.sequence).toBeUndefined();
+    expect(study?.beforeAfter).toBeUndefined();
+    expect(study?.quote).toBeUndefined();
+    expect(study?.equipment).toBeUndefined();
+    expect(study?.factual?.scope).toEqual(expect.arrayContaining(["Building-wide network cabling", "Rerouting of all cabling", "CCTV points", "Screens", "Boardrooms"]));
+    expect(study?.services).toEqual(["Network Cabling", "Cable Rerouting", "CCTV Points", "Data Points", "Screens", "Boardrooms", "Wi-Fi Access Points"]);
   });
 
   it("leaves Sun International's unknown project date unset", () => {
