@@ -239,6 +239,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     gallery: [
       { src: shortStayTv.url, caption: "Smart TV setup in a guest lounge", alt: "Wall-mounted smart TV setup in a guest lounge", width: 1080, height: 1440, enhanced: true },
       { src: shortStayLivingArea.url, caption: "Living-area entertainment setup", alt: "Living area with a TV, seating and entertainment setup", width: 1440, height: 1080, enhanced: true },
+      { src: "/project-photos/short-stay-guest-router-kit.webp", caption: "Guest Wi-Fi router setup for a short-stay property", alt: "Guest Wi-Fi router setup for a short-stay property", width: 330, height: 206, enhanced: true },
     ],
   },
   {
@@ -1055,8 +1056,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "School Network Upgrade & Practical Training",
     industry: "Schools & Education",
     location: "",
-    hero: "/project-photos/classroom-technical-work.webp",
-    heroPhoto: { alt: "General in-progress technical work in a classroom, shown as an illustration", caption: "Technical work in progress · general illustration", width: 492, height: 865, portrait: true },
+    hero: "/project-photos/school-recabelling-computer-lab.webp",
+    heroPhoto: { alt: "Computer lab network work in progress at the school", caption: "Computer lab network work in progress", width: 1300, height: 511, portrait: false, preserveFullScene: true },
     summary: "A school Siyakha supports had a complete network recable and restructure.",
     problem: "",
     solution: "",
@@ -1064,13 +1065,15 @@ export const CASE_STUDIES: CaseStudy[] = [
     results: [],
     services: ["Network Recabling", "Network Restructure", "Practical Training"],
     factual: {
-      overview: "A school Siyakha supports had a complete network recable and restructure. Siyakha also gave a security guard practical training. The photos are general in-progress technical illustrations, not the trainee or confirmation of the venue.",
+      overview: "A school Siyakha supports had a complete network recable and restructure. Siyakha also gave a security guard practical training. The cover and first gallery photo show network work in progress at this school; the last two photos are general illustrations from other work.",
       scopeLabel: "Project scope",
       scope: ["Complete network recable", "Network restructure", "Practical training for a security guard"],
-      galleryLabel: "In-progress illustrations",
+      galleryLabel: "School photo and general illustrations",
     },
     gallery: [
-      { src: "/project-photos/computer-lab-in-progress.webp", caption: "Computer lab work in progress · general illustration", alt: "General illustration of computer lab technical work in progress", width: 460, height: 760, enhanced: true },
+      { src: "/project-photos/school-recabelling-workstations.webp", caption: "Computer lab network work in progress", alt: "Computer lab workstations during network work in progress at the school", width: 475, height: 487, enhanced: true },
+      { src: "/project-photos/classroom-technical-work.webp", caption: "General illustration · not this school", alt: "General illustration of classroom technical work from other work", width: 492, height: 865, enhanced: true },
+      { src: "/project-photos/computer-lab-in-progress.webp", caption: "General illustration · not this school", alt: "General illustration of computer lab technical work from other work", width: 460, height: 760, enhanced: true },
     ],
   },
   {

@@ -14,8 +14,8 @@ describe("confirmed project scope", () => {
   it("adds the November batch before Eve with all 27 bundled photos in their specified entries", () => {
     expect(CASE_STUDIES.slice(-9, -1).map(s => s.slug)).toEqual(["smart-boards-in-classrooms", "school-network-upgrade-and-training", "pretoria-field-skills-development", "creative-display-and-workstation-supply", "edenvale-microsoft-365-data-restoration", "famous-brands-johannesburg-field-support", "frederic-place-donated-website", "always-on-it-helion-field-support"]);
     const used = CASE_STUDIES.flatMap(s => [s.hero, ...(s.gallery ?? []).map(g => g.src)]).filter(u => u.startsWith("/project-photos/"));
-    expect(new Set(used).size).toBe(27);
-    expect(used.length).toBe(27);
+    expect(new Set(used).size).toBe(30);
+    expect(used.length).toBe(30);
     expect(PROJECT_CATEGORY_SLUGS["Website Services"]).toEqual(["frederic-place-donated-website"]);
     expect(PROJECT_CATEGORY_SLUGS["Projector & AV Installation"]).toContain("smart-boards-in-classrooms");
     expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).toContain("school-network-upgrade-and-training");
@@ -165,13 +165,14 @@ describe("confirmed project scope", () => {
     expect(study?.process).toEqual([]);
     expect(LATEST_PROJECT_SLUGS).not.toContain("short-stay-guest-wifi");
   });
-  it("uses only the supplied short-stay cover and two example photos in order", () => {
+  it("uses only the supplied short-stay cover and three example photos in order", () => {
     const study = getCaseStudy("short-stay-guest-wifi");
     expect(study?.hero).toMatch(/\/short-stay-guest-wifi-lounge\.webp$/);
     expect(study?.heroPhoto).toMatchObject({ width: 1080, height: 1440, portrait: true });
-    expect(study?.gallery).toHaveLength(2);
+    expect(study?.gallery).toHaveLength(3);
     expect(study?.gallery?.[0]).toMatchObject({ src: expect.stringMatching(/\/short-stay-guest-wifi-tv-privacy\.webp$/), width: 1080, height: 1440, enhanced: true });
     expect(study?.gallery?.[1]).toMatchObject({ src: expect.stringMatching(/\/short-stay-guest-wifi-living-area\.webp$/), width: 1440, height: 1080, enhanced: true });
+    expect(study?.gallery?.[2]).toMatchObject({ src: "/project-photos/short-stay-guest-router-kit.webp", width: 330, height: 206 });
   });
   it("adds one municipal contractor support entry without replacing curated homepage projects", () => {
     const slug = "municipal-cbd-calltech-microsoft-365";
