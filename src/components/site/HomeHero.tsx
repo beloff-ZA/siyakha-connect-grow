@@ -21,6 +21,10 @@ export const HERO_SLIDES = [
     ] as Marker[],
   },
   { src: "/media/home/siyakha-hero-bus.webp", label: "Safer school transport", alt: "School bus interior with a ceiling dome camera", focusX: 0.72 },
+  {
+    src: "/media/home/siyakha-hero-mining.webp", label: "Mining AI administration & technology solutions", alt: "Illustrative scene: haul truck in an open-pit mine at dusk", focusX: 0.7,
+    note: { title: "Mining AI administration & technology solutions", text: "Digital workflows, reporting and technology support for mining operations.", to: "/services/ai-solutions", cta: "Explore AI & automation" },
+  },
 ] as const;
 
 export const HERO_INTERVAL_MS = 3500;
@@ -60,6 +64,8 @@ const HomeHero = () => {
     return () => { img.removeEventListener("load", done); img.removeEventListener("error", done); };
   }, []);
 
+  const active = HERO_SLIDES[index];
+  const note = "note" in active ? active.note : null;
   const rotating = !reduced && !paused && !hovering;
   useEffect(() => {
     if (!rotating) return;
@@ -120,17 +126,24 @@ const HomeHero = () => {
 
       <div className="relative h-full container mx-auto px-5 sm:px-6 lg:px-10 flex flex-col justify-end md:justify-center pb-24 md:pb-20 pt-10">
         <div className="max-w-2xl">
-          <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-signal">
-            <span aria-hidden="true" className="h-px w-8 bg-mustard" />
-            South African managed IT &amp; network engineering
+          <p className={`flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] ${note ? "text-mustard" : "text-signal"}`}>
+            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-mustard" />
+            {note ? note.title : <>South African managed IT &amp; network engineering</>}
           </p>
           <h1 className="mt-4 font-display font-normal text-[2.15rem] leading-[1.05] sm:text-5xl lg:text-[4.25rem] xl:text-[4.75rem] tracking-[-0.03em]">
             IT infrastructure that keeps your business running.
           </h1>
-          <p className="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-ink-foreground/85 hidden sm:block">
-            Managed IT, connectivity, security and digital systems for businesses, schools and multi-site operations.
-            From site assessment and installation to ongoing support.
-          </p>
+          {note ? (
+            <p data-testid="hero-slide-note" className="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-ink-foreground/85 hidden sm:block">
+              {note.text}{" "}
+              <Link to={note.to} className="text-signal underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-sm">{note.cta}</Link>
+            </p>
+          ) : (
+            <p className="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-ink-foreground/85 hidden sm:block">
+              Managed IT, connectivity, security and digital systems for businesses, schools and multi-site operations.
+              From site assessment and installation to ongoing support.
+            </p>
+          )}
           <div className="mt-6 md:mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
             <Link
               to={enquiryHref("Office Networking & Structured Cabling")}
@@ -142,7 +155,7 @@ const HomeHero = () => {
               to="/projects"
               className="inline-flex items-center justify-center min-h-[48px] border border-ink-foreground/50 bg-ink/40 text-ink-foreground px-6 py-3 text-[13px] uppercase tracking-[0.16em] hover:border-ink-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
-              View our projects
+              View our cases
             </Link>
             <Link
               to={enquiryHref("Managed IT Services")}
@@ -157,7 +170,7 @@ const HomeHero = () => {
       {/* Phone-only device labels for the fleet scene (markers are hidden below md). */}
       {index === 2 && (
         <p data-testid="hero-marker-strip" className="md:hidden absolute left-5 right-5 bottom-[4.25rem] flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.16em]" aria-hidden="true">
-          {HERO_SLIDES[2].markers.map((m) => (
+          {(HERO_SLIDES[2].markers ?? []).map((m) => (
             <span key={m.label} className="inline-flex items-center gap-1.5 bg-ink/85 border border-signal/50 px-2 py-1">
               <span className="h-1.5 w-1.5 rounded-full bg-signal" />{m.label}
             </span>
@@ -187,7 +200,7 @@ const HomeHero = () => {
                 className="group min-w-0 flex-1 text-left py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
               >
                 <span className={`block h-0.5 ${i === index ? "bg-signal" : "bg-ink-foreground/35 group-hover:bg-ink-foreground/70"}`} />
-                <span className={`mt-2 hidden md:block truncate text-[11px] uppercase tracking-[0.18em] ${i === index ? "text-ink-foreground" : "text-ink-foreground/60"}`}>{s.label}</span>
+                <span className={`mt-2 hidden md:block line-clamp-2 text-[11px] leading-snug uppercase tracking-[0.18em] ${i === index ? "text-ink-foreground" : "text-ink-foreground/60"}`}>{s.label}</span>
               </button>
             ))}
           </div>

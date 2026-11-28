@@ -6,7 +6,7 @@ const FeaturedProjectsBand = () => (
     <div className="container mx-auto px-6 lg:px-10 py-20 md:py-28">
       <div className="max-w-3xl mb-14">
         <p className="text-[11px] uppercase tracking-[0.28em] text-foreground/60 mb-4">
-          Recent Projects
+          Recent Cases
         </p>
         <h2 className="font-display font-light text-3xl md:text-5xl tracking-[-0.02em] text-foreground leading-[1.05]">
           Built. Delivered.

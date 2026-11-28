@@ -24,7 +24,7 @@ const CaseStudiesTriad = () => (
           to="/projects"
           className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-foreground/70 hover:text-foreground"
         >
-          All projects <ArrowUpRight className="h-3.5 w-3.5" />
+          All cases <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-foreground/15 border border-foreground/15">

@@ -22,7 +22,7 @@ const Header = () => {
 
   const companyLinks = [
     { to: "/about", label: "About" },
-    { to: "/projects", label: "Projects" },
+    { to: "/projects", label: "Cases" },
     { to: "/partner-engineers", label: "Partner Engineers" },
     { to: "/shop", label: "Shop" },
   ];
@@ -80,7 +80,7 @@ const Header = () => {
                 to="/projects"
                 className="text-[11px] uppercase tracking-[0.22em] text-foreground/75 hover:text-foreground transition-colors"
               >
-                Projects
+                Cases
               </Link>
 
               <Link

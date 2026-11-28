@@ -71,7 +71,7 @@ const ProofStrip = () => (
 
       <div className="mt-14 md:mt-20 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
-          <h3 className="text-[11px] uppercase tracking-[0.28em] text-foreground/75 mb-4">More projects</h3>
+          <h3 className="text-[11px] uppercase tracking-[0.28em] text-foreground/75 mb-4">More cases</h3>
           <ul className="grid gap-px bg-border border border-border sm:grid-cols-2">
             {PROOF_ITEMS.map((item) => (
               <li key={item.to} className="bg-card">
@@ -96,7 +96,7 @@ const ProofStrip = () => (
             Our services <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link to="/projects" className={`inline-flex items-center gap-2 min-h-[44px] border border-ink px-5 py-3 text-[12px] uppercase tracking-[0.18em] text-ink hover:bg-ink hover:text-ink-foreground ${linkFocus}`}>
-            All projects <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            All cases <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </nav>
       </div>

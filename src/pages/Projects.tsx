@@ -33,8 +33,8 @@ const Projects = () => {
   return (
     <div className="min-h-screen bg-background">
       <SiteSEO
-        title="Projects — Siyakha Interlink"
-        description="Filterable case studies across estates, commercial sites, schools and government — from South Africa, the GCC and the UK."
+        title="Cases — Siyakha Technology Solutions"
+        description="See how our team has solved technology challenges over 10+ years across businesses, schools and multi-site operations."
         path="/projects"
       />
       <Header />
@@ -47,8 +47,11 @@ const Projects = () => {
             <ArrowLeft className="h-3.5 w-3.5" /> Back home
           </Link>
           <h1 className="font-display font-light text-4xl md:text-6xl tracking-[-0.02em] text-foreground leading-[1.02]">
-            Projects.
+            Cases.
           </h1>
+          <p className="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-foreground/75">
+            See how our team has solved technology challenges over 10+ years across businesses, schools and multi-site operations.
+          </p>
 
           <div className="mt-8 flex flex-wrap gap-3 text-[11px] uppercase tracking-[0.22em]">
             <Link to="/case-studies/specialised-data-cabling" className="inline-flex items-center gap-2 border-b border-foreground/40 pb-1 text-foreground hover:border-foreground">Specialised data cabling & troubleshooting <ArrowUpRight className="h-3.5 w-3.5" /></Link>
@@ -56,8 +59,8 @@ const Projects = () => {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-6">
-            <div role="group" aria-label="Project category">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-foreground/50 mb-2">Project category</p>
+            <div role="group" aria-label="Case category">
+              <p className="text-[10px] uppercase tracking-[0.24em] text-foreground/50 mb-2">Case category</p>
               <div className="flex flex-wrap gap-2">
                 {PROJECT_CATEGORIES.map((c) => (
                   <Button

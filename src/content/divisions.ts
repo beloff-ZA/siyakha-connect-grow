@@ -75,7 +75,7 @@ export const DIVISIONS: Division[] = [
     ctaLabel: "Request a site assessment",
     related: [
       { to: "/cloud-networking", label: "Networking & connectivity" },
-      { to: "/projects", label: "See our projects" },
+      { to: "/projects", label: "See our cases" },
       { to: "/partner-engineers", label: "Smart-hands engineers" },
     ],
   },

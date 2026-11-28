@@ -12,7 +12,7 @@ const LatestProjectFeature = () => {
   return (
     <section aria-labelledby="latest-project-heading" className="bg-background border-t border-foreground/10">
       <div className="container mx-auto px-6 lg:px-10 py-14 md:py-20">
-        <h2 id="latest-project-heading" className="text-[11px] uppercase tracking-[0.28em] text-foreground/60 mb-8">Latest projects</h2>
+        <h2 id="latest-project-heading" className="text-[11px] uppercase tracking-[0.28em] text-foreground/60 mb-8">Latest cases</h2>
         <div className={`grid md:grid-cols-2 ${studies.length >= 12 ? "lg:grid-cols-3" : ""} gap-6`}>
         {studies.map((study, index) => (
         <Link
@@ -43,7 +43,7 @@ const LatestProjectFeature = () => {
             {study.status && <p className="mt-3 text-sm font-semibold border-l-2 border-foreground pl-3">{study.status}</p>}
             <p className="mt-4 text-sm text-foreground/75 leading-relaxed max-w-xl">{study.summary}</p>
             <span className="mt-auto pt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-foreground/70 group-hover:text-foreground">
-              View project <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              View case <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
           </div>
         </Link>
