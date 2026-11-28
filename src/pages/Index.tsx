@@ -61,7 +61,6 @@ const Index = () => {
       alternateName: ["Siyakha Technology", "Siyakha Interlink"],
       description:
         "Siyakha Technology Solutions is a South African technology partner delivering managed IT, network and cabling projects, commercial CCTV and access control, websites and hosting, and AI and business-process solutions for growing businesses, professional practices, schools, student accommodation, restaurants and multi-site properties.",
-      telephone: CONTACT.phoneE164,
       email: CONTACT.email,
       url: origin,
       logo: `${origin}/lovable-uploads/5dbb43e5-c5a0-4c28-a6aa-36941849d46a.png`,
@@ -81,7 +80,6 @@ const Index = () => {
         {
           "@type": "ContactPoint",
           contactType: "sales",
-          telephone: CONTACT.phoneE164,
           email: CONTACT.email,
           areaServed: "ZA",
           availableLanguage: ["en"],

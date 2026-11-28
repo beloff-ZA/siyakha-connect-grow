@@ -89,7 +89,7 @@ const JobCardSignoff: React.FC = () => {
       <div className="mx-auto max-w-md p-6 text-center">
         <h1 className="text-xl font-semibold">Sign-off link unavailable</h1>
         <p className="mt-2 text-sm text-muted-foreground">{error}</p>
-        <p className="mt-4 text-sm">Please contact Siyakha Technology Solutions on 087 723 9183.</p>
+        <p className="mt-4 text-sm">Please contact Siyakha Technology Solutions on WhatsApp 081 501 2993 or nikita@siyakhatechnology.co.za.</p>
       </div>
     );
 

@@ -54,13 +54,6 @@ const LeadCtaRow = ({
         WhatsApp {CONTACT.whatsappDisplay}
       </a>
       <a
-        href={`tel:${CONTACT.phoneE164}`}
-        onClick={() => trackEvent("click_phone", { context, service: service ?? null })}
-        className={`${base} ${secondaryCls}`}
-      >
-        Call {CONTACT.phoneDisplay}
-      </a>
-      <a
         href={`mailto:${CONTACT.email}`}
         onClick={() => trackEvent("click_email", { context, service: service ?? null })}
         className={`${base} ${secondaryCls}`}

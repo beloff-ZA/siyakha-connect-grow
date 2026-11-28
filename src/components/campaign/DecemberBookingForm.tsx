@@ -145,7 +145,7 @@ const DecemberBookingForm = () => {
       // Values stay in state — nothing is lost on API or network failure.
       setFormError(
         result.error ??
-          `Something went wrong. Please call ${CONTACT.phoneDisplay} or WhatsApp ${CONTACT.whatsappDisplay}.`,
+          `Something went wrong. Please WhatsApp ${CONTACT.whatsappDisplay}.`,
       );
       toast.error("We could not store your photo quote request — please try again or call us.", { id: "december-photo-quote" });
       return;
@@ -191,16 +191,12 @@ const DecemberBookingForm = () => {
           Thank you — we have your cabinet photo and quote request.
         </h3>
         <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-          Siyakha will contact you to confirm scope, quotation and availability. If it is urgent, call{" "}
-          <a className="underline" href={`tel:${CONTACT.phoneE164}`}>
-            {CONTACT.phoneDisplay}
-          </a>{" "}
-          or WhatsApp {CONTACT.whatsappDisplay}.
+          Siyakha will contact you to confirm scope, quotation and availability. If it is urgent, WhatsApp {CONTACT.whatsappDisplay}.
         </p>
         {notificationStatus !== "sent" && (
           <p className="mt-3 text-sm text-muted-foreground">
             Your request and photo are saved, but email notification to the full quote team is not confirmed.
-            Please call or WhatsApp us if you need prompt assistance.
+            Please WhatsApp or email us if you need prompt assistance.
           </p>
         )}
         {notificationStatus === "sent" && <p className="mt-3 text-xs text-muted-foreground">Quote-team notifications accepted for sending; inbox delivery is not confirmed.</p>}
@@ -215,11 +211,7 @@ const DecemberBookingForm = () => {
           December 2026 bookings have closed.
         </h3>
         <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-          We still handle cabinet clean-ups and network maintenance year-round — call{" "}
-          <a className="underline" href={`tel:${CONTACT.phoneE164}`}>
-            {CONTACT.phoneDisplay}
-          </a>{" "}
-          or WhatsApp {CONTACT.whatsappDisplay} and we'll help.
+          We still handle cabinet clean-ups and network maintenance year-round — WhatsApp {CONTACT.whatsappDisplay} and we'll help.
         </p>
       </div>
     );
@@ -563,7 +555,7 @@ const DecemberBookingForm = () => {
       </div>
       {step === STEPS.length - 1 && (
         <p className="text-xs text-muted-foreground">
-          {CAMPAIGN.ctaFollow} Prefer to talk? Call {CONTACT.phoneDisplay} or WhatsApp{" "}
+          {CAMPAIGN.ctaFollow} Prefer to talk? WhatsApp{" "}
           {CONTACT.whatsappDisplay}.
         </p>
       )}

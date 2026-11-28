@@ -31,10 +31,6 @@ const QualifyForm = () => (
               </a>
             </p>
             <p>
-              <a className="hover:text-background" href={`tel:${CONTACT.phoneE164}`}>
-                {CONTACT.phoneDisplay}
-              </a>{" "}
-              ·{" "}
               <WhatsAppChooser className="hover:text-background underline-offset-4 hover:underline" />
             </p>
             <p className="text-background/50">

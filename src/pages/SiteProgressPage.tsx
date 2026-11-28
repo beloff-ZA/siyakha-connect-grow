@@ -370,7 +370,7 @@ const SiteProgressPage: React.FC = () => {
 
         <footer className="mt-10 border-t border-border pt-6 text-xs text-muted-foreground">
           <p>
-            Prepared by Siyakha Technology Solutions · 087 723 9183 · Report generated {fmtStamp(data.generated_at)}.
+            Prepared by Siyakha Technology Solutions · Report generated {fmtStamp(data.generated_at)}.
           </p>
           <p className="mt-1">
             This page shows approved site information only and is confidential to the named project stakeholders.

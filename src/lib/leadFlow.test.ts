@@ -284,7 +284,7 @@ describe("structured data", () => {
   it("describes the business and its real service areas only", () => {
     const schema = buildLocalBusinessSchema();
     expect(schema["@type"]).toBe("LocalBusiness");
-    expect(schema.telephone).toBe("+27877239183");
+    expect(JSON.stringify(schema)).not.toContain("877239183");
     const areas = schema.areaServed.map((a) => a.name);
     expect(areas).toEqual(["Johannesburg", "Sandton", "Durban", "Richards Bay", "Empangeni", "Jozini", "Eshowe"]);
     // No fabricated reviews or ratings.

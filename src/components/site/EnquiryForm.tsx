@@ -94,7 +94,7 @@ const EnquiryForm = ({ defaultService }: { defaultService?: string }) => {
       // No conversion event is fired when the server-side write fails.
       setFormError(
         result.error ??
-          `Something went wrong. Please call ${CONTACT.phoneDisplay} or WhatsApp ${CONTACT.whatsappDisplay}.`,
+          `Something went wrong. Please WhatsApp ${CONTACT.whatsappDisplay}.`,
       );
       toast.error("We could not send your enquiry — please try again or call us.");
       return;
@@ -145,11 +145,7 @@ const EnquiryForm = ({ defaultService }: { defaultService?: string }) => {
           Thank you — we have your enquiry.
         </h3>
         <p className="mt-4 text-sm text-background/75 leading-relaxed">
-          {CONTACT.ownerName} will reply personally within one business day. If it is urgent, call{" "}
-          <a className="underline" href={`tel:${CONTACT.phoneE164}`}>
-            {CONTACT.phoneDisplay}
-          </a>{" "}
-          or WhatsApp {CONTACT.whatsappDisplay}.
+          {CONTACT.ownerName} will reply personally within one business day. If it is urgent, WhatsApp {CONTACT.whatsappDisplay}.
         </p>
       </div>
     );
@@ -420,7 +416,7 @@ const EnquiryForm = ({ defaultService }: { defaultService?: string }) => {
         {submitting ? "Sending…" : "Request a site assessment"}
       </button>
       <p className="text-xs text-background/55">
-        Prefer to talk? Call {CONTACT.phoneDisplay} or WhatsApp {CONTACT.whatsappDisplay}.
+        Prefer to talk? WhatsApp {CONTACT.whatsappDisplay}.
       </p>
     </form>
   );

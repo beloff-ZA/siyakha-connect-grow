@@ -191,7 +191,7 @@ ${siteSurveySection(c.site_survey)}
 
 ${signSection}
 
-<div class="sh-note">Completed digitally by Siyakha Technology Solutions · 087 723 9183 · admin@siyakhatechnology.co.za</div>
+<div class="sh-note">Completed digitally by Siyakha Technology Solutions · admin@siyakhatechnology.co.za</div>
 <div class="sh-foot"><span>&copy; SatioBS form layout</span><span>${txt(
     [c.end_customer_company, c.city].filter(Boolean).join(" - "),
   )}</span></div>

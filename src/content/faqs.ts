@@ -31,7 +31,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "How quickly will someone respond to my enquiry?",
-    a: "Enquiries go directly to the owner. Nikita Jacobs replies personally within one business day, and you can call 087 723 9183 or WhatsApp 081 501 2993 for anything urgent.",
+    a: "Enquiries go directly to the owner. Nikita Jacobs replies personally within one business day, and you can WhatsApp 081 501 2993 for anything urgent.",
   },
 ];
 

@@ -9,7 +9,7 @@ import siyakhaWordmark from "@/assets/siyakha-wordmark.png";
 import rackPoster from "@/assets/hero-cable-management-poster.jpg.asset.json";
 import { CAMPAIGN } from "@/content/decemberCleanup";
 import { BRAND } from "@/lib/brand";
-import { CONTACT, telHref } from "@/lib/contact";
+import { CONTACT } from "@/lib/contact";
 
 const INCLUDED = [
   "Assessment of the cabinet, then proposed cable organisation, re-dress and labelling.",
@@ -105,12 +105,6 @@ const DecemberCleanup = () => {
               >
                 {CAMPAIGN.cta} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a
-                href={telHref}
-                className="inline-flex items-center justify-center border border-background/40 text-background px-7 py-3.5 text-[12px] uppercase tracking-[0.24em] hover:bg-background/10 transition-colors min-h-[48px] rounded-sm"
-              >
-                Call {CONTACT.phoneDisplay}
-              </a>
             </div>
           </div>
         </section>
@@ -185,11 +179,7 @@ const DecemberCleanup = () => {
         {/* Fallback contact */}
         <section className="container mx-auto px-6 lg:px-10 py-14 md:py-20 text-center">
           <p className="text-sm text-muted-foreground">
-            Prefer to talk it through? Call{" "}
-            <a href={telHref} className="underline text-foreground">
-              {CONTACT.phoneDisplay}
-            </a>
-            , WhatsApp {CONTACT.whatsappDisplay}, or email{" "}
+            Prefer to talk it through? WhatsApp {CONTACT.whatsappDisplay} or email{" "}
             <a href={`mailto:${CONTACT.email}`} className="underline text-foreground">
               {CONTACT.email}
             </a>

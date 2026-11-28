@@ -26,7 +26,6 @@ export function buildLocalBusinessSchema() {
     "@id": `${SITE_ORIGIN}/#localbusiness`,
     name: "Siyakha Technology Solutions",
     url: SITE_ORIGIN,
-    telephone: CONTACT.phoneE164,
     email: CONTACT.email,
     priceRange: "$$$",
     address: {
@@ -43,7 +42,6 @@ export function buildLocalBusinessSchema() {
       {
         "@type": "ContactPoint",
         contactType: "sales",
-        telephone: CONTACT.phoneE164,
         email: CONTACT.email,
         areaServed: "ZA",
         availableLanguage: ["en"],
@@ -68,7 +66,6 @@ export function buildServiceSchema(input: {
       "@type": "LocalBusiness",
       "@id": `${SITE_ORIGIN}/#localbusiness`,
       name: "Siyakha Technology Solutions",
-      telephone: CONTACT.phoneE164,
       email: CONTACT.email,
       url: SITE_ORIGIN,
     },
