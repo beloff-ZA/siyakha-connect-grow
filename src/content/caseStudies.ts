@@ -20,6 +20,12 @@ import capitalAirWide from "@/assets/capital-air-exterior-wide.jpg.asset.json";
 import capitalAirInterior from "@/assets/capital-air-interior-wide.jpg.asset.json";
 import capitalAirCabinet from "@/assets/capital-air-cabinet-painted-wall.png.asset.json";
 import sunInternationalHero from "@/assets/sun-international-head-office.jpg.asset.json";
+import sunInternationalNetworkRack from "@/assets/sun-international-network-rack.webp.asset.json";
+import sunInternationalCeilingAccessPoint from "@/assets/sun-international-ceiling-access-point.webp.asset.json";
+import sunInternationalGlassFacade from "@/assets/sun-international-glass-facade.webp.asset.json";
+import sunInternationalLounge from "@/assets/sun-international-lounge.webp.asset.json";
+import sunInternationalReceptionSign from "@/assets/sun-international-reception-sign.webp.asset.json";
+import sunInternationalLiftLobby from "@/assets/sun-international-lift-lobby.webp.asset.json";
 import hikvisionLogo from "@/assets/hikvision-official-logo.svg.asset.json";
 import paradoxLogo from "@/assets/paradox-official-logo.png.asset.json";
 import tigerBrandsHero from "@/assets/tiger-brands-boardroom.jpg.asset.json";
@@ -415,7 +421,16 @@ export const CASE_STUDIES: CaseStudy[] = [
       overview: "The Siyakha Technology Solutions team completed data point repositioning and installation across five floors at Sun International head office, covering 1,000+ data points and 50 Wi-Fi access points. Previously documented scope also includes building-wide network cabling and rerouting of all cabling, CCTV points, screens and boardrooms.",
       scope: ["1,000+ data points", "Data point repositioning and installation across five floors", "50 Wi-Fi access points", "Building-wide network cabling", "Rerouting of all cabling", "CCTV points", "Screens", "Boardrooms"],
       scopeMetric: { value: "1,000+", label: "Data points across five floors" },
+      galleryLabel: "Project photographs",
     },
+    gallery: [
+      { src: sunInternationalNetworkRack.url, caption: "Network rack and patch cabling", alt: "Network rack and patch cabling", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalCeilingAccessPoint.url, caption: "Ceiling-mounted Wi-Fi access point", alt: "Ceiling-mounted Wi-Fi access point", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalGlassFacade.url, caption: "Head office glass façade", alt: "Head office glass façade", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalLounge.url, caption: "Interior lounge", alt: "Interior lounge", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalReceptionSign.url, caption: "Sun International reception detail", alt: "Sun International reception detail", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalLiftLobby.url, caption: "Lift lobby", alt: "Lift lobby", width: 1080, height: 1440, enhanced: true },
+    ],
   },
   {
     slug: "capital-air-randburg",

@@ -156,7 +156,7 @@ describe("confirmed project scope", () => {
     expect(study?.industry).toBe("Commercial & Corporate Offices");
     expect(study?.location).toBe("");
     expect(study?.hero).toMatch(/\/sun-international-head-office\.jpg$/);
-    expect(study?.gallery).toBeUndefined();
+    expect(study?.gallery).toHaveLength(6);
     expect(study?.sequence).toBeUndefined();
     expect(study?.beforeAfter).toBeUndefined();
     expect(study?.quote).toBeUndefined();
@@ -167,6 +167,16 @@ describe("confirmed project scope", () => {
 
   it("leaves Sun International's unknown project date unset", () => {
     expect(getCaseStudy("sun-international-head-office")?.year).toBeUndefined();
+  });
+
+  it("uses the six authorized Sun International project photographs in supplied order", () => {
+    const study = getCaseStudy("sun-international-head-office");
+    const names = ["network-rack", "ceiling-access-point", "glass-facade", "lounge", "reception-sign", "lift-lobby"];
+    expect(study?.gallery).toHaveLength(names.length);
+    for (const [index, name] of names.entries()) {
+      expect(study?.gallery?.[index]?.src).toMatch(new RegExp(`^/__l5e/assets-v1/[^/]+/sun-international-${name}\\.webp$`));
+      expect(study?.gallery?.[index]).toMatchObject({ width: 1080, height: 1440, enhanced: true });
+    }
   });
 
   it("records St Joseph's confirmed location and scope without installation specifications", () => {
