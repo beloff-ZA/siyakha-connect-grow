@@ -69,6 +69,8 @@ import studentCabinet from "@/assets/student-rollout-cabinet-angle.webp.asset.js
 import studentCommsRoom from "@/assets/student-rollout-comms-room-wide.webp.asset.json";
 import platinumLifeRack from "@/assets/platinum-life-network-rack-privacy.webp.asset.json";
 import platinumLifeCabling from "@/assets/platinum-life-rack-cabling-privacy.webp.asset.json";
+import refurbishedKeyboard from "@/assets/refurbished-laptop-keyboard-view.webp.asset.json";
+import refurbishedConvertible from "@/assets/refurbished-laptop-convertible-view.webp.asset.json";
 
 export interface CaseStudy {
   slug: string;
@@ -108,6 +110,43 @@ export interface CaseStudy {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    slug: "sun-international-head-office",
+    client: "Sun International Head Office",
+    title: "Sun International Head Office: Five-Floor Network Rollout",
+    industry: "Commercial & Corporate Offices",
+    location: "",
+    hero: sunInternationalHero.url,
+    heroPhoto: {
+      alt: "Sun International head office exterior with the office building and entrance landscaping",
+      caption: "Sun International head office exterior",
+      width: 1152,
+      height: 1536,
+      portrait: true,
+    },
+    summary: "The Siyakha Technology Solutions team completed data point repositioning and installation across five floors at Sun International head office, covering 1,000+ data points and 50 Wi-Fi access points, alongside building-wide cabling and rerouting, CCTV points, screens and boardrooms.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Network Cabling", "Cable Rerouting", "CCTV Points", "Data Points", "Screens", "Boardrooms", "Wi-Fi Access Points"],
+    factual: {
+      overview: "The Siyakha Technology Solutions team completed data point repositioning and installation across five floors at Sun International head office, covering 1,000+ data points and 50 Wi-Fi access points. Previously documented scope also includes building-wide network cabling and rerouting of all cabling, CCTV points, screens and boardrooms.",
+      scope: ["1,000+ data points", "Data point repositioning and installation across five floors", "50 Wi-Fi access points", "Building-wide network cabling", "Rerouting of all cabling", "CCTV points", "Screens", "Boardrooms"],
+      scopeMetric: { value: "1,000+", label: "Data points across five floors" },
+      galleryLabel: "Project photographs",
+    },
+    gallery: [
+      { src: sunInternationalNetworkRack.url, caption: "Network rack and patch cabling", alt: "Network rack and patch cabling", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalCeilingAccessPoint.url, caption: "Ceiling-mounted Wi-Fi access point", alt: "Ceiling-mounted Wi-Fi access point", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalGlassFacade.url, caption: "Head office glass façade", alt: "Head office glass façade", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalLounge.url, caption: "Interior lounge", alt: "Interior lounge", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalReceptionSign.url, caption: "Sun International reception detail", alt: "Sun International reception detail", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalLiftLobby.url, caption: "Lift lobby", alt: "Lift lobby", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalNightExterior.url, caption: "Head office exterior at night", alt: "Head office exterior at night", width: 1080, height: 1440, enhanced: true },
+      { src: sunInternationalWallDataPoints.url, caption: "Wall-mounted cabling during installation", alt: "Wall-mounted cabling during installation", width: 1080, height: 1440, enhanced: true },
+    ],
+  },
+  {
     slug: "platinum-life-network-infrastructure-support",
     client: "Platinum Life",
     title: "Platinum Life: Network Infrastructure Support",
@@ -134,36 +173,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     gallery: [
       { src: platinumLifeCabling.url, caption: "Existing network equipment and cabling", alt: "Existing network equipment and cabling at the Platinum Life site, privacy-edited", width: 810, height: 1440, enhanced: true },
-    ],
-  },
-  {
-    slug: "eve-on-board-guest-wifi-website-voip",
-    client: "Eve on Board",
-    title: "Eve on Board: Guest Wi-Fi, Website & VoIP Support",
-    industry: "Beauty & Wellness",
-    location: "",
-    hero: eveHistoricalWebsite.url,
-    heroPhoto: {
-      alt: "Historical Eve on Board website screenshot",
-      caption: "Historical website screenshot",
-      width: 666,
-      height: 1440,
-      portrait: true,
-      preserveFullScene: true,
-    },
-    summary: "Siyakha Technology Solutions previously assisted Eve on Board with guest Wi-Fi, website support, and VoIP and telephony services. This is a past project; Siyakha no longer provides support for it.",
-    problem: "",
-    solution: "",
-    process: [],
-    results: [],
-    services: ["Guest Wi-Fi", "Website support", "VoIP and telephony services"],
-    factual: {
-      overview: "Siyakha Technology Solutions previously assisted Eve on Board with guest Wi-Fi, website support, and VoIP and telephony services. This is a past project; Siyakha no longer provides support for it.",
-      scopeLabel: "Past project scope",
-      scope: ["Guest Wi-Fi", "Website support", "VoIP and telephony services"],
-    },
-    gallery: [
-      { src: eveNetworkEquipment.url, caption: "Network equipment from the project", alt: "Network equipment arranged on a table from the Eve on Board project", width: 1440, height: 810, enhanced: true },
     ],
   },
   {
@@ -546,43 +555,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    slug: "sun-international-head-office",
-    client: "Sun International Head Office",
-    title: "Sun International Head Office: Five-Floor Network Rollout",
-    industry: "Commercial & Corporate Offices",
-    location: "",
-    hero: sunInternationalHero.url,
-    heroPhoto: {
-      alt: "Sun International head office exterior with the office building and entrance landscaping",
-      caption: "Sun International head office exterior",
-      width: 1152,
-      height: 1536,
-      portrait: true,
-    },
-    summary: "The Siyakha Technology Solutions team completed data point repositioning and installation across five floors at Sun International head office, covering 1,000+ data points and 50 Wi-Fi access points, alongside building-wide cabling and rerouting, CCTV points, screens and boardrooms.",
-    problem: "",
-    solution: "",
-    process: [],
-    results: [],
-    services: ["Network Cabling", "Cable Rerouting", "CCTV Points", "Data Points", "Screens", "Boardrooms", "Wi-Fi Access Points"],
-    factual: {
-      overview: "The Siyakha Technology Solutions team completed data point repositioning and installation across five floors at Sun International head office, covering 1,000+ data points and 50 Wi-Fi access points. Previously documented scope also includes building-wide network cabling and rerouting of all cabling, CCTV points, screens and boardrooms.",
-      scope: ["1,000+ data points", "Data point repositioning and installation across five floors", "50 Wi-Fi access points", "Building-wide network cabling", "Rerouting of all cabling", "CCTV points", "Screens", "Boardrooms"],
-      scopeMetric: { value: "1,000+", label: "Data points across five floors" },
-      galleryLabel: "Project photographs",
-    },
-    gallery: [
-      { src: sunInternationalNetworkRack.url, caption: "Network rack and patch cabling", alt: "Network rack and patch cabling", width: 1080, height: 1440, enhanced: true },
-      { src: sunInternationalCeilingAccessPoint.url, caption: "Ceiling-mounted Wi-Fi access point", alt: "Ceiling-mounted Wi-Fi access point", width: 1080, height: 1440, enhanced: true },
-      { src: sunInternationalGlassFacade.url, caption: "Head office glass façade", alt: "Head office glass façade", width: 1080, height: 1440, enhanced: true },
-      { src: sunInternationalLounge.url, caption: "Interior lounge", alt: "Interior lounge", width: 1080, height: 1440, enhanced: true },
-      { src: sunInternationalReceptionSign.url, caption: "Sun International reception detail", alt: "Sun International reception detail", width: 1080, height: 1440, enhanced: true },
-      { src: sunInternationalLiftLobby.url, caption: "Lift lobby", alt: "Lift lobby", width: 1080, height: 1440, enhanced: true },
-      { src: sunInternationalNightExterior.url, caption: "Head office exterior at night", alt: "Head office exterior at night", width: 1080, height: 1440, enhanced: true },
-      { src: sunInternationalWallDataPoints.url, caption: "Wall-mounted cabling during installation", alt: "Wall-mounted cabling during installation", width: 1080, height: 1440, enhanced: true },
-    ],
-  },
-  {
     slug: "capital-air-randburg",
     client: "Capital Air",
     title: "Capital Air: CCTV & Alarm Installation",
@@ -934,6 +906,64 @@ export const CASE_STUDIES: CaseStudy[] = [
         width: 960,
         height: 1280,
       },
+    ],
+  },
+  {
+    slug: "refurbished-laptop-sales",
+    client: "Refurbished laptop sales",
+    title: "Refurbished Laptop Sales",
+    industry: "Commercial & Corporate Offices",
+    location: "",
+    hero: refurbishedKeyboard.url,
+    heroPhoto: {
+      alt: "Example refurbished laptop, keyboard view",
+      caption: "Example refurbished laptop",
+      width: 1080,
+      height: 1440,
+      portrait: true,
+    },
+    summary: "Siyakha Technology Solutions offers refurbished laptops for work, study and everyday use. These photos show an example device. Enquire for current models, specifications and availability.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Refurbished laptop sales"],
+    factual: {
+      overview: "Siyakha Technology Solutions offers refurbished laptops for work, study and everyday use. These photos show an example device. Enquire for current models, specifications and availability.",
+      scope: ["Refurbished laptop sales"],
+    },
+    gallery: [
+      { src: refurbishedConvertible.url, caption: "Example device in convertible mode", alt: "Example refurbished laptop in convertible mode", width: 1080, height: 1440, enhanced: true },
+    ],
+  },
+  {
+    slug: "eve-on-board-guest-wifi-website-voip",
+    client: "Eve on Board",
+    title: "Eve on Board: Guest Wi-Fi, Website & VoIP Support",
+    industry: "Beauty & Wellness",
+    location: "",
+    hero: eveHistoricalWebsite.url,
+    heroPhoto: {
+      alt: "Historical Eve on Board website screenshot",
+      caption: "Historical website screenshot",
+      width: 666,
+      height: 1440,
+      portrait: true,
+      preserveFullScene: true,
+    },
+    summary: "Siyakha Technology Solutions previously assisted Eve on Board with guest Wi-Fi, website support, and VoIP and telephony services. This is a past project; Siyakha no longer provides support for it.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Guest Wi-Fi", "Website support", "VoIP and telephony services"],
+    factual: {
+      overview: "Siyakha Technology Solutions previously assisted Eve on Board with guest Wi-Fi, website support, and VoIP and telephony services. This is a past project; Siyakha no longer provides support for it.",
+      scopeLabel: "Past project scope",
+      scope: ["Guest Wi-Fi", "Website support", "VoIP and telephony services"],
+    },
+    gallery: [
+      { src: eveNetworkEquipment.url, caption: "Network equipment from the project", alt: "Network equipment arranged on a table from the Eve on Board project", width: 1440, height: 810, enhanced: true },
     ],
   },
 ];

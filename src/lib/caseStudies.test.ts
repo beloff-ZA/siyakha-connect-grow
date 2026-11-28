@@ -3,6 +3,59 @@ import { CASE_STUDIES, getCaseStudy, LATEST_PROJECT_SLUGS } from "@/content/case
 import { inferClientType, inferRegion } from "./projectFilters";
 
 describe("confirmed project scope", () => {
+  it("puts Sun first, the laptop showcase immediately before Eve last, preserving every other study's relative order", () => {
+    expect(CASE_STUDIES[0]?.slug).toBe("sun-international-head-office");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 1]?.slug).toBe("eve-on-board-guest-wifi-website-voip");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 2]?.slug).toBe("refurbished-laptop-sales");
+    expect(CASE_STUDIES.slice(1, -2).map(study => study.slug)).toEqual([
+      "platinum-life-network-infrastructure-support",
+      "taxi-fleet-advertising-wifi",
+      "short-stay-guest-wifi",
+      "municipal-cbd-calltech-microsoft-365",
+      "tcts-autobody-randburg",
+      "afro-muse-hair-and-beauty",
+      "angolan-mining-business-forum",
+      "impala-platinum-laptop-rollout",
+      "campuskey-port-elizabeth",
+      "sapath-network-infrastructure",
+      "catch-22-connectivity",
+      "nomination-italy-waterfront",
+      "st-josephs-marist-cape-town",
+      "tiger-brands-boardroom-technology",
+      "capital-air-randburg",
+      "kwamashu-training-facility",
+      "johannesburg-school-computer-lab",
+      "northern-johannesburg-restaurant-av-wifi",
+      "exmile-student-accommodation",
+      "franchise-firewall-wifi-rollout",
+      "inco-creative-storage",
+      "marist-brothers-linmeyer",
+    ]);
+  });
+  it("limits the laptop showcase to offered refurbished sales and exact example photos without inferred commercial or device claims", () => {
+    const slug = "refurbished-laptop-sales";
+    const study = getCaseStudy(slug);
+    expect(CASE_STUDIES.filter(item => item.slug === slug)).toHaveLength(1);
+    expect(study?.client).toBe("Refurbished laptop sales");
+    expect(study?.industry).toBe("Commercial & Corporate Offices");
+    expect(study?.services).toEqual(["Refurbished laptop sales"]);
+    expect(study?.factual?.scope).toEqual(study?.services);
+    expect(study?.location).toBe("");
+    expect(study?.year).toBeUndefined();
+    expect(study?.status).toBeUndefined();
+    expect(study?.equipment).toBeUndefined();
+    expect(study?.quote).toBeUndefined();
+    expect(study?.clientIdentity).toBeUndefined();
+    expect(study?.factual?.scopeMetric).toBeUndefined();
+    expect(study?.results).toEqual([]);
+    expect(study?.process).toEqual([]);
+    expect(JSON.stringify(study)).not.toMatch(/warranty|in stock|grade|order now|\b(?:HP|Dell|Lenovo|RAM|SSD|Intel|AMD)\b|R\s*\d/i);
+    expect(LATEST_PROJECT_SLUGS).not.toContain(slug);
+    expect(study?.hero).toMatch(/\/refurbished-laptop-keyboard-view\.webp$/);
+    expect(study?.heroPhoto).toMatchObject({ width: 1080, height: 1440, portrait: true });
+    expect(study?.gallery).toHaveLength(1);
+    expect(study?.gallery?.[0]).toMatchObject({ src: expect.stringMatching(/\/refurbished-laptop-convertible-view\.webp$/), width: 1080, height: 1440, enhanced: true });
+  });
   it("limits Platinum Life to one support request with contextual rack/cabling photos and no inferred delivery claims", () => {
     const slug = "platinum-life-network-infrastructure-support";
     const study = getCaseStudy(slug);
