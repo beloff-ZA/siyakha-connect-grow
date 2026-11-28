@@ -12,12 +12,10 @@ import IndustriesBand from "@/components/site/IndustriesBand";
 import TrustBand from "@/components/site/TrustBand";
 import CaseStudiesTriad from "@/components/site/CaseStudiesTriad";
 import LatestProjectFeature from "@/components/site/LatestProjectFeature";
-import FaqBand from "@/components/site/FaqBand";
 import QualifyForm from "@/components/site/QualifyForm";
 import StickyContactBar from "@/components/site/StickyContactBar";
 import Footer from "@/components/Footer";
 import { buildLocalBusinessSchema, SERVICE_AREAS } from "@/lib/seoSchema";
-import { HOME_FAQS, buildFaqSchema } from "@/content/faqs";
 import { DIVISIONS } from "@/content/divisions";
 import { BRAND } from "@/lib/brand";
 import { CONTACT } from "@/lib/contact";
@@ -121,7 +119,6 @@ const Index = () => {
   );
 
   const localBusinessJson = useMemo(() => buildLocalBusinessSchema(), []);
-  const faqJson = useMemo(() => buildFaqSchema(HOME_FAQS), []);
 
   return (
     <div className="min-h-screen bg-background">
@@ -174,7 +171,6 @@ const Index = () => {
         <TrustBand />
         <LatestProjectFeature />
         <CaseStudiesTriad />
-        <FaqBand />
         <section aria-labelledby="lower-cta" className="bg-ink text-ink-foreground">
           <div className="container mx-auto px-5 sm:px-6 lg:px-10 py-12 md:py-16 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-2xl">
@@ -198,7 +194,6 @@ const Index = () => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationJson) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJson) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJson) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJson) }} />
     </div>
   );
 };
