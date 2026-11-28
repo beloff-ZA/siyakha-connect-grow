@@ -61,6 +61,12 @@ import taxiFleetDisplay from "@/assets/taxi-fleet-advertising-display.webp.asset
 import taxiFleetScreenMount from "@/assets/taxi-fleet-screen-mount.webp.asset.json";
 import eveHistoricalWebsite from "@/assets/eve-on-board-historical-website.webp.asset.json";
 import eveNetworkEquipment from "@/assets/eve-on-board-network-equipment.webp.asset.json";
+import sapathAccessPoint from "@/assets/sapath-wall-mounted-access-point.webp.asset.json";
+import sapathCorridor from "@/assets/sapath-laboratory-corridor-privacy.webp.asset.json";
+import studentPatchLeads from "@/assets/student-rollout-labelled-patch-leads.webp.asset.json";
+import studentRack from "@/assets/student-rollout-rack-and-patch-panels.webp.asset.json";
+import studentCabinet from "@/assets/student-rollout-cabinet-angle.webp.asset.json";
+import studentCommsRoom from "@/assets/student-rollout-comms-room-wide.webp.asset.json";
 
 export interface CaseStudy {
   slug: string;
@@ -386,7 +392,12 @@ export const CASE_STUDIES: CaseStudy[] = [
     factual: {
       overview: "Siyakha Technology Solutions assisted SAPath laboratory in Cape Town with a network infrastructure upgrade, recabling, data points and onsite field support.",
       scope: ["Network infrastructure upgrade", "Recabling", "Data points", "Onsite field support"],
+      galleryLabel: "Project photographs",
     },
+    gallery: [
+      { src: sapathAccessPoint.url, caption: "Wall-mounted Wi-Fi access point", alt: "Wall-mounted Wi-Fi access point", width: 810, height: 1440, enhanced: true },
+      { src: sapathCorridor.url, caption: "Laboratory corridor", alt: "Laboratory corridor with work-area details blurred for privacy", width: 810, height: 1440, enhanced: true },
+    ],
   },
   {
     slug: "catch-22-connectivity",
@@ -728,6 +739,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Patch-Panel Terminations",
       "Managed Switching",
       "Fluke Certification",
+    ],
+    gallery: [
+      { src: studentPatchLeads.url, caption: "Labelled patch leads in the network cabinet", alt: "Labelled patch leads in the network cabinet", width: 810, height: 1440, enhanced: true },
+      { src: studentRack.url, caption: "Rack and patch panels", alt: "Rack and patch panels", width: 810, height: 1440, enhanced: true },
+      { src: studentCabinet.url, caption: "Network cabinet from the doorway", alt: "Network cabinet viewed from the doorway", width: 810, height: 1440, enhanced: true },
+      { src: studentCommsRoom.url, caption: "Comms room and network cabinet", alt: "Comms room and network cabinet", width: 1080, height: 1440, enhanced: true },
     ],
   },
   {

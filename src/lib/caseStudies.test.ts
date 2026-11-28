@@ -408,10 +408,24 @@ describe("confirmed project scope", () => {
     expect(study?.factual?.scopeMetric).toBeUndefined();
     expect(study?.process).toEqual([]);
     expect(study?.results).toEqual([]);
-    expect(study?.gallery).toBeUndefined();
+    expect(study?.gallery).toHaveLength(2);
     expect(study?.hero).toMatch(/\/sapath-site-interior\.webp$/);
-    expect(JSON.stringify(study)).not.toMatch(/Vincent|Pallotti|hospital|Wi-Fi|speedtest|certification/i);
+    expect(JSON.stringify({ ...study, gallery: undefined })).not.toMatch(/Vincent|Pallotti|hospital|Wi-Fi|speedtest|certification/i);
     expect(CASE_STUDIES.filter((s) => s.slug === "sapath-network-infrastructure")).toHaveLength(1);
+  });
+
+  it.each([
+    ["sapath-network-infrastructure", ["sapath-wall-mounted-access-point", "sapath-laboratory-corridor-privacy"], [810, 810]],
+    ["exmile-student-accommodation", ["student-rollout-labelled-patch-leads", "student-rollout-rack-and-patch-panels", "student-rollout-cabinet-angle", "student-rollout-comms-room-wide"], [810, 810, 810, 1080]],
+  ] as const)("keeps the exact authorized gallery assets and dimensions for %s", (slug, names, widths) => {
+    const study = getCaseStudy(slug);
+    expect(study?.gallery).toHaveLength(names.length);
+    names.forEach((name, index) => {
+      expect(study?.gallery?.[index]).toMatchObject({
+        src: expect.stringMatching(new RegExp(`^/__l5e/assets-v1/[^/]+/${name}\\.webp$`)),
+        width: widths[index], height: 1440, enhanced: true,
+      });
+    });
   });
 
   it("records Inco Creative as a scoped-and-supplied storage solution without invented outcomes, dates or location", () => {
