@@ -4,7 +4,7 @@ import { inferClientType, inferRegion } from "./projectFilters";
 
 describe("confirmed project scope", () => {
   it("maps project categories to explicit existing slugs", () => {
-    expect(PROJECT_CATEGORY_SLUGS["Network Troubleshooting"]).toEqual(["platinum-life-network-infrastructure-support", "specialised-data-cabling"]);
+    expect(PROJECT_CATEGORY_SLUGS["Network Troubleshooting"]).toEqual(["platinum-life-network-infrastructure-support", "specialised-data-cabling", "tiger-brands-fourways-cctv-support"]);
     expect(PROJECT_CATEGORY_SLUGS["Projector & AV Installation"]).toEqual(["tiger-brands-boardroom-technology", "projector-installations", "smart-boards-in-classrooms"]);
     expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).toContain("sun-international-head-office");
     Object.values(PROJECT_CATEGORY_SLUGS).flat().forEach(slug => expect(getCaseStudy(slug)).toBeDefined());
@@ -12,16 +12,17 @@ describe("confirmed project scope", () => {
   });
 
   it("adds the November batch before Eve with all 27 bundled photos in their specified entries", () => {
-    expect(CASE_STUDIES.slice(-11, -3).map(s => s.slug)).toEqual(["smart-boards-in-classrooms", "school-network-upgrade-and-training", "pretoria-field-skills-development", "creative-display-and-workstation-supply", "edenvale-microsoft-365-data-restoration", "famous-brands-johannesburg-field-support", "frederic-place-donated-website", "always-on-it-helion-field-support"]);
+    expect(CASE_STUDIES.slice(-12, -4).map(s => s.slug)).toEqual(["smart-boards-in-classrooms", "school-network-upgrade-and-training", "pretoria-field-skills-development", "creative-display-and-workstation-supply", "edenvale-microsoft-365-data-restoration", "famous-brands-johannesburg-field-support", "frederic-place-donated-website", "always-on-it-helion-field-support"]);
     const used = CASE_STUDIES.flatMap(s => [s.hero, ...(s.gallery ?? []).map(g => g.src)]).filter(u => u.startsWith("/project-photos/"));
-    expect(new Set(used).size).toBe(35);
-    expect(used.length).toBe(35);
+    expect(new Set(used).size).toBe(37);
+    expect(used.length).toBe(37);
     expect(PROJECT_CATEGORY_SLUGS["Website Services"]).toEqual(["frederic-place-donated-website"]);
     expect(PROJECT_CATEGORY_SLUGS["Projector & AV Installation"]).toContain("smart-boards-in-classrooms");
     expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).toContain("school-network-upgrade-and-training");
     expect(getCaseStudy("specialised-data-cabling")?.gallery).toHaveLength(7);
-    expect(CASE_STUDIES[CASE_STUDIES.length - 2]?.slug).toBe("rural-wireless-connectivity");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 3]?.slug).toBe("insurance-network-infrastructure");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 2]?.slug).toBe("tiger-brands-fourways-cctv-support");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 3]?.slug).toBe("rural-wireless-connectivity");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 4]?.slug).toBe("insurance-network-infrastructure");
     expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).toContain("insurance-network-infrastructure");
     expect(getCaseStudy("projector-installations")?.gallery?.[0]?.caption).toBe("InFocus projector installed by Siyakha");
   });
@@ -29,10 +30,10 @@ describe("confirmed project scope", () => {
   it("puts Sun first, the laptop showcase immediately before Eve last, preserving every other study's relative order", () => {
     expect(CASE_STUDIES[0]?.slug).toBe("sun-international-head-office");
     expect(CASE_STUDIES[CASE_STUDIES.length - 1]?.slug).toBe("eve-on-board-guest-wifi-website-voip");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 12]?.slug).toBe("projector-installations");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 13]?.slug).toBe("specialised-data-cabling");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 14]?.slug).toBe("refurbished-laptop-sales");
-    expect(CASE_STUDIES.slice(1, -14).map(study => study.slug)).toEqual([
+    expect(CASE_STUDIES[CASE_STUDIES.length - 13]?.slug).toBe("projector-installations");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 14]?.slug).toBe("specialised-data-cabling");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 15]?.slug).toBe("refurbished-laptop-sales");
+    expect(CASE_STUDIES.slice(1, -15).map(study => study.slug)).toEqual([
       "platinum-life-network-infrastructure-support",
       "taxi-fleet-advertising-wifi",
       "short-stay-guest-wifi",
@@ -129,6 +130,42 @@ describe("confirmed project scope", () => {
     expect(study?.heroPhoto).toMatchObject({ width: 666, height: 1440, portrait: true, preserveFullScene: true });
     expect(study?.gallery).toHaveLength(2);
     expect(study?.gallery?.[0]).toMatchObject({ src: expect.stringMatching(/\/eve-on-board-network-equipment\.webp$/), width: 1440, height: 810, enhanced: true });
+  });
+  it("adds one Tiger Brands Fourways CCTV support request with only confirmed troubleshooting wording and two privacy-edited photos", () => {
+    const slug = "tiger-brands-fourways-cctv-support";
+    const study = getCaseStudy(slug);
+    expect(CASE_STUDIES.filter(item => item.slug === slug)).toHaveLength(1);
+    expect(study?.client).toBe("Tiger Brands");
+    expect(study?.title).toBe("Tiger Brands Fourways: CCTV Troubleshooting & Recovery");
+    expect(study?.industry).toBe("Commercial & Corporate Offices");
+    expect(study?.location).toBe("Fourways, Johannesburg");
+    expect(study?.summary).toBe("Siyakha provided on-site support at a Tiger Brands site in Fourways, troubleshooting CCTV channels that had lost video and working to restore visibility. We assist stores and franchise teams with diagnosing CCTV faults and getting their systems working again.");
+    expect(study?.factual?.overview).toBe(study?.summary);
+    expect(study?.factual?.scopeLabel).toBe("Support request");
+    expect(study?.factual?.scope).toEqual(["On-site CCTV troubleshooting", "CCTV channels that had lost video", "Diagnostic support for stores and franchise teams"]);
+    expect(study?.year).toBeUndefined();
+    expect(study?.status).toBeUndefined();
+    expect(study?.equipment).toBeUndefined();
+    expect(study?.quote).toBeUndefined();
+    expect(study?.clientIdentity).toBeUndefined();
+    expect(study?.factual?.scopeMetric).toBeUndefined();
+    expect(study?.results).toEqual([]);
+    expect(study?.process).toEqual([]);
+    expect(LATEST_PROJECT_SLUGS).not.toContain(slug);
+    expect(PROJECT_CATEGORY_SLUGS["Network Troubleshooting"]).toContain(slug);
+    expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).not.toContain(slug);
+    expect(PROJECT_CATEGORY_SLUGS["Projector & AV Installation"]).not.toContain(slug);
+    expect(study?.hero).toMatch(/\/tiger-fourways-cctv-view-privacy\.webp$/);
+    expect(study?.heroPhoto).toMatchObject({ width: 1280, height: 720 });
+    expect(study?.heroPhoto?.portrait).toBe(false);
+    expect(study?.heroPhoto?.preserveFullScene).toBeUndefined();
+    expect(study?.heroPhoto?.caption).toBe("CCTV monitoring equipment during troubleshooting. Camera views obscured for privacy.");
+    expect(study?.heroPhoto?.alt).toContain("obscured for privacy");
+    expect(study?.gallery).toHaveLength(1);
+    expect(study?.gallery?.[0]).toMatchObject({ src: "/project-photos/tiger-fourways-cctv-no-video.webp", caption: "Technician investigating missing camera feeds. Site details obscured for privacy.", width: 839, height: 1050, enhanced: true });
+    expect(study?.infoPanels?.[0]?.link).toEqual({ to: "/case-studies/tiger-brands-boardroom-technology", label: "See the boardroom AV case study" });
+    expect(JSON.stringify(study)).not.toMatch(/SLA|uptime|retainer|ongoing service|commissioned|handover|before|after|completed|fully restored|\d+ (?:cameras|channels)/i);
+    expect(getCaseStudy("tiger-brands-boardroom-technology")?.title).toBe("Tiger Brands: Smart Board, TV & Paradox Installation");
   });
   it("adds one anonymous 20-taxi rollout with only confirmed scope and the two exact supplied photos", () => {
     const study = getCaseStudy("taxi-fleet-advertising-wifi");

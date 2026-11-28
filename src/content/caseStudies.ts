@@ -1268,6 +1268,39 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
   },
   {
+    slug: "tiger-brands-fourways-cctv-support",
+    client: "Tiger Brands",
+    title: "Tiger Brands Fourways: CCTV Troubleshooting & Recovery",
+    industry: "Commercial & Corporate Offices",
+    location: "Fourways, Johannesburg",
+    hero: "/project-photos/tiger-fourways-cctv-view-privacy.webp",
+    heroPhoto: {
+      alt: "CCTV monitoring equipment during troubleshooting, with camera views obscured for privacy",
+      caption: "CCTV monitoring equipment during troubleshooting. Camera views obscured for privacy.",
+      width: 1280,
+      height: 720,
+      portrait: false,
+    },
+    summary: "Siyakha provided on-site support at a Tiger Brands site in Fourways, troubleshooting CCTV channels that had lost video and working to restore visibility. We assist stores and franchise teams with diagnosing CCTV faults and getting their systems working again.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["CCTV troubleshooting", "CCTV recovery support"],
+    factual: {
+      overview: "Siyakha provided on-site support at a Tiger Brands site in Fourways, troubleshooting CCTV channels that had lost video and working to restore visibility. We assist stores and franchise teams with diagnosing CCTV faults and getting their systems working again.",
+      scopeLabel: "Support request",
+      scope: ["On-site CCTV troubleshooting", "CCTV channels that had lost video", "Diagnostic support for stores and franchise teams"],
+      galleryLabel: "Project photographs",
+    },
+    gallery: [
+      { src: "/project-photos/tiger-fourways-cctv-no-video.webp", caption: "Technician investigating missing camera feeds. Site details obscured for privacy.", alt: "Technician investigating CCTV channels with missing camera feeds; site details obscured for privacy", width: 839, height: 1050, enhanced: true },
+    ],
+    infoPanels: [
+      { title: "Other Tiger Brands work", note: "Separate from the boardroom AV project.", items: ["Smart board, TV and Paradox installation for a Tiger Brands boardroom"], link: { to: "/case-studies/tiger-brands-boardroom-technology", label: "See the boardroom AV case study" } },
+    ],
+  },
+  {
     slug: "eve-on-board-guest-wifi-website-voip",
     client: "Eve on Board",
     title: "Eve on Board: Guest Wi-Fi, Website & VoIP Support",
@@ -1305,7 +1338,7 @@ export const PROJECT_CATEGORIES = ["All", "Specialised Data Cabling", "Network T
 /** Explicit, owner-confirmed category membership; never inferred from prose. */
 export const PROJECT_CATEGORY_SLUGS: Record<Exclude<(typeof PROJECT_CATEGORIES)[number], "All">, readonly string[]> = {
   "Specialised Data Cabling": ["sun-international-head-office", "sapath-network-infrastructure", "exmile-student-accommodation", "marist-brothers-linmeyer", "specialised-data-cabling", "school-network-upgrade-and-training", "insurance-network-infrastructure"],
-  "Network Troubleshooting": ["platinum-life-network-infrastructure-support", "specialised-data-cabling"],
+  "Network Troubleshooting": ["platinum-life-network-infrastructure-support", "specialised-data-cabling", "tiger-brands-fourways-cctv-support"],
   "Projector & AV Installation": ["tiger-brands-boardroom-technology", "projector-installations", "smart-boards-in-classrooms"],
   "Website Services": ["frederic-place-donated-website"],
 };
