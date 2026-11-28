@@ -3,6 +3,30 @@ import { CASE_STUDIES, getCaseStudy, LATEST_PROJECT_SLUGS } from "@/content/case
 import { inferClientType, inferRegion } from "./projectFilters";
 
 describe("confirmed project scope", () => {
+  it("limits Platinum Life to one support request with contextual rack/cabling photos and no inferred delivery claims", () => {
+    const slug = "platinum-life-network-infrastructure-support";
+    const study = getCaseStudy(slug);
+    expect(CASE_STUDIES.filter(item => item.slug === slug)).toHaveLength(1);
+    expect(study?.client).toBe("Platinum Life");
+    expect(study?.industry).toBe("Commercial & Corporate Offices");
+    expect(study?.services).toEqual(["Network infrastructure support", "Existing network cabinet and cabling"]);
+    expect(study?.factual?.scope).toEqual(study?.services);
+    expect(study?.location).toBe("");
+    expect(study?.year).toBeUndefined();
+    expect(study?.status).toBeUndefined();
+    expect(study?.equipment).toBeUndefined();
+    expect(study?.quote).toBeUndefined();
+    expect(study?.clientIdentity).toBeUndefined();
+    expect(study?.factual?.scopeMetric).toBeUndefined();
+    expect(study?.results).toEqual([]);
+    expect(study?.process).toEqual([]);
+    expect(JSON.stringify(study)).not.toMatch(/completed|resolved|installed|retainer|ongoing|commissioned|Platinum (?:Tote|Mining)/i);
+    expect(LATEST_PROJECT_SLUGS).not.toContain(slug);
+    expect(study?.hero).toMatch(/\/platinum-life-network-rack-privacy\.webp$/);
+    expect(study?.heroPhoto).toMatchObject({ width: 1080, height: 1440, portrait: true });
+    expect(study?.gallery).toHaveLength(1);
+    expect(study?.gallery?.[0]).toMatchObject({ src: expect.stringMatching(/\/platinum-life-rack-cabling-privacy\.webp$/), width: 810, height: 1440, enhanced: true });
+  });
   it("keeps Eve on Board a single past project with no ongoing support or inferred equipment/date/location", () => {
     const slug = "eve-on-board-guest-wifi-website-voip";
     const study = getCaseStudy(slug);

@@ -67,6 +67,8 @@ import studentPatchLeads from "@/assets/student-rollout-labelled-patch-leads.web
 import studentRack from "@/assets/student-rollout-rack-and-patch-panels.webp.asset.json";
 import studentCabinet from "@/assets/student-rollout-cabinet-angle.webp.asset.json";
 import studentCommsRoom from "@/assets/student-rollout-comms-room-wide.webp.asset.json";
+import platinumLifeRack from "@/assets/platinum-life-network-rack-privacy.webp.asset.json";
+import platinumLifeCabling from "@/assets/platinum-life-rack-cabling-privacy.webp.asset.json";
 
 export interface CaseStudy {
   slug: string;
@@ -105,6 +107,35 @@ export interface CaseStudy {
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: "platinum-life-network-infrastructure-support",
+    client: "Platinum Life",
+    title: "Platinum Life: Network Infrastructure Support",
+    industry: "Commercial & Corporate Offices",
+    location: "",
+    hero: platinumLifeRack.url,
+    heroPhoto: {
+      alt: "Network cabinet at the Platinum Life site, privacy-edited",
+      caption: "Network cabinet at the Platinum Life site",
+      width: 1080,
+      height: 1440,
+      portrait: true,
+    },
+    summary: "A network infrastructure support request for Platinum Life, with the existing network cabinet and cabling shown for context.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Network infrastructure support", "Existing network cabinet and cabling"],
+    factual: {
+      overview: "A network infrastructure support request for Platinum Life, with the existing network cabinet and cabling shown for context.",
+      scopeLabel: "Support request",
+      scope: ["Network infrastructure support", "Existing network cabinet and cabling"],
+    },
+    gallery: [
+      { src: platinumLifeCabling.url, caption: "Existing network equipment and cabling", alt: "Existing network equipment and cabling at the Platinum Life site, privacy-edited", width: 810, height: 1440, enhanced: true },
+    ],
+  },
   {
     slug: "eve-on-board-guest-wifi-website-voip",
     client: "Eve on Board",
