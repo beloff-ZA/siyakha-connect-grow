@@ -12,17 +12,17 @@ describe("confirmed project scope", () => {
   });
 
   it("adds the November batch before Eve with all 27 bundled photos in their specified entries", () => {
-    expect(CASE_STUDIES.slice(-12, -4).map(s => s.slug)).toEqual(["smart-boards-in-classrooms", "school-network-upgrade-and-training", "pretoria-field-skills-development", "creative-display-and-workstation-supply", "edenvale-microsoft-365-data-restoration", "famous-brands-johannesburg-field-support", "frederic-place-donated-website", "always-on-it-helion-field-support"]);
+    expect(CASE_STUDIES.slice(-14, -6).map(s => s.slug)).toEqual(["smart-boards-in-classrooms", "school-network-upgrade-and-training", "pretoria-field-skills-development", "creative-display-and-workstation-supply", "edenvale-microsoft-365-data-restoration", "famous-brands-johannesburg-field-support", "frederic-place-donated-website", "always-on-it-helion-field-support"]);
     const used = CASE_STUDIES.flatMap(s => [s.hero, ...(s.gallery ?? []).map(g => g.src)]).filter(u => u.startsWith("/project-photos/"));
-    expect(new Set(used).size).toBe(37);
-    expect(used.length).toBe(37);
+    expect(new Set(used).size).toBe(44);
+    expect(used.length).toBe(44);
     expect(PROJECT_CATEGORY_SLUGS["Website Services"]).toEqual(["frederic-place-donated-website"]);
     expect(PROJECT_CATEGORY_SLUGS["Projector & AV Installation"]).toContain("smart-boards-in-classrooms");
     expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).toContain("school-network-upgrade-and-training");
     expect(getCaseStudy("specialised-data-cabling")?.gallery).toHaveLength(7);
-    expect(CASE_STUDIES[CASE_STUDIES.length - 2]?.slug).toBe("tiger-brands-fourways-cctv-support");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 3]?.slug).toBe("rural-wireless-connectivity");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 4]?.slug).toBe("insurance-network-infrastructure");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 4]?.slug).toBe("tiger-brands-fourways-cctv-support");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 5]?.slug).toBe("rural-wireless-connectivity");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 6]?.slug).toBe("insurance-network-infrastructure");
     expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).toContain("insurance-network-infrastructure");
     expect(getCaseStudy("projector-installations")?.gallery?.[0]?.caption).toBe("InFocus projector installed by Siyakha");
   });
@@ -30,10 +30,10 @@ describe("confirmed project scope", () => {
   it("puts Sun first, the laptop showcase immediately before Eve last, preserving every other study's relative order", () => {
     expect(CASE_STUDIES[0]?.slug).toBe("sun-international-head-office");
     expect(CASE_STUDIES[CASE_STUDIES.length - 1]?.slug).toBe("eve-on-board-guest-wifi-website-voip");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 13]?.slug).toBe("projector-installations");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 14]?.slug).toBe("specialised-data-cabling");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 15]?.slug).toBe("refurbished-laptop-sales");
-    expect(CASE_STUDIES.slice(1, -15).map(study => study.slug)).toEqual([
+    expect(CASE_STUDIES[CASE_STUDIES.length - 15]?.slug).toBe("projector-installations");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 16]?.slug).toBe("specialised-data-cabling");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 17]?.slug).toBe("refurbished-laptop-sales");
+    expect(CASE_STUDIES.slice(1, -17).map(study => study.slug)).toEqual([
       "platinum-life-network-infrastructure-support",
       "taxi-fleet-advertising-wifi",
       "short-stay-guest-wifi",
@@ -622,5 +622,24 @@ describe("confirmed project scope", () => {
     expect(study?.factual?.scope).toContain("Classrooms, school halls, training rooms and boardrooms");
     expect(study?.gallery?.[0]?.caption).toBe("InFocus projector installed by Siyakha");
     expect(JSON.stringify(study?.gallery?.[0])).not.toMatch(/hall/i);
+  });
+});
+describe("fibre and Umlazi café cases", () => {
+  it("adds fibre to cabling with its two photos", () => {
+    const f = getCaseStudy("fibre-network-projects")!;
+    expect(f.summary).toBe("Siyakha supports fibre projects, including work on fibre links and associated network cabinets.");
+    expect(f.gallery?.map(g => g.caption)).toEqual(["Network cabinet in a fibre project"]);
+    expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).toContain("fibre-network-projects");
+  });
+  it("keeps the café photo off KwaMashu and orders Umlazi gallery finished-first", () => {
+    const k = getCaseStudy("kwamashu-training-facility")!;
+    expect(k.hero).toBe("");
+    expect(k.typeCover).toBeDefined();
+    const u = getCaseStudy("57-internet-cafe-umlazi")!;
+    expect(u.location).toBe("Umlazi, KwaZulu-Natal");
+    expect(u.year).toBe("2014");
+    expect(u.gallery?.map(g => g.caption.split(":")[0])).toEqual(["Workstation setup", "Workstation setup", "Work in progress", "Work in progress"]);
+    expect(CASE_STUDIES[0].slug).toBe("sun-international-head-office");
+    expect(CASE_STUDIES.at(-1)?.slug).toBe("eve-on-board-guest-wifi-website-voip");
   });
 });

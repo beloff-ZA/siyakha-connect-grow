@@ -12,7 +12,6 @@ import franchiseCabinetAfter from "@/assets/case-franchise-cabinet-after.jpg";
 import franchiseCabinetCleanup1 from "@/assets/case-franchise-cabinet-cleanup-1.jpg";
 import franchiseCabinetCleanup2 from "@/assets/case-franchise-cabinet-cleanup-2.jpg";
 import franchiseCabinetCleanup3 from "@/assets/case-franchise-cabinet-cleanup-3.jpg";
-import kwamashuTrainingImg from "@/assets/case-kwamashu-training-room.jpg";
 import jhbComputerLabImg from "@/assets/case-jhb-computer-lab.jpg";
 import capitalAirHero from "@/assets/capital-air-exterior-hero.jpg.asset.json";
 import capitalAirClose from "@/assets/capital-air-exterior-close.jpg.asset.json";
@@ -607,7 +606,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Training & Skills Development",
     location: "Kwamashu, KwaZulu-Natal",
     year: "2016",
-    hero: kwamashuTrainingImg,
+    hero: "",
+    typeCover: { subtitle: "Workstations · Cabling · Network", caption: "Project photography not shown" },
     summary:
       "End-to-end training-room setup for a skills facility in Kwamashu — desktop workstations, webcams, headsets, structured cabling and a clean U-shaped lab layout ready for learners on day one.",
     problem:
@@ -1301,6 +1301,52 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
+    slug: "fibre-network-projects",
+    client: "Fibre Network Projects",
+    title: "Fibre Network Projects",
+    industry: "Fibre & Network Infrastructure",
+    location: "",
+    hero: "/project-photos/siyakha-fibre-field-work.webp",
+    heroPhoto: { alt: "On-site fibre work", caption: "On-site fibre work", width: 593, height: 799, portrait: true },
+    summary: "Siyakha supports fibre projects, including work on fibre links and associated network cabinets.",
+    problem: "", solution: "", process: [], results: [],
+    services: ["Fibre link work", "Network cabinets"],
+    factual: {
+      overview: "Siyakha supports fibre projects, including work on fibre links and associated network cabinets.",
+      scopeLabel: "Scope",
+      scope: ["Work on fibre links", "Associated network cabinets"],
+      galleryLabel: "Project photographs",
+    },
+    gallery: [
+      { src: "/project-photos/siyakha-fibre-network-cabinet.webp", caption: "Network cabinet in a fibre project", alt: "Network cabinet in a fibre project", width: 507, height: 685, enhanced: true },
+    ],
+  },
+  {
+    slug: "57-internet-cafe-umlazi",
+    client: "57 Internet Café",
+    title: "57 Internet Café: Umlazi Setup",
+    industry: "Internet Café",
+    location: "Umlazi, KwaZulu-Natal",
+    year: "2014",
+    hero: "/project-photos/umlazi-cafe-2014-overview.webp",
+    heroPhoto: { alt: "Internet café in Umlazi with desktop workstations arranged in a U-shape", caption: "Internet café workstation layout, Umlazi, 2014", width: 1048, height: 761, portrait: false },
+    summary: "An early project from Nikita's ICT work: the 2014 setup of an internet café in Umlazi, with desktop workstations and network cabling.",
+    problem: "", solution: "", process: [], results: [],
+    services: ["Desktop workstations", "Network cabling"],
+    factual: {
+      overview: "An early project from Nikita's ICT work: the 2014 setup of an internet café in Umlazi, with desktop workstations and network cabling.",
+      scopeLabel: "Setup scope",
+      scope: ["Desktop workstations", "Network cabling"],
+      galleryLabel: "Project photographs",
+    },
+    gallery: [
+      { src: "/project-photos/umlazi-cafe-2014-full-room.webp", caption: "Workstation setup: full room view", alt: "Full room view of the internet café workstation setup", width: 1048, height: 761, enhanced: true },
+      { src: "/project-photos/umlazi-cafe-2014-workstations.webp", caption: "Workstation setup: desktop workstations", alt: "Desktop workstations in the internet café", width: 1048, height: 761, enhanced: true },
+      { src: "/project-photos/umlazi-cafe-2014-equipment-staging.webp", caption: "Work in progress: equipment staging", alt: "Work in progress: computer equipment staged before setup", width: 1048, height: 761, enhanced: true },
+      { src: "/project-photos/umlazi-cafe-2014-cabling-in-progress.webp", caption: "Work in progress: network cabling", alt: "Work in progress: network cabling being installed", width: 1048, height: 761, enhanced: true },
+    ],
+  },
+  {
     slug: "eve-on-board-guest-wifi-website-voip",
     client: "Eve on Board",
     title: "Eve on Board: Guest Wi-Fi, Website & VoIP Support",
@@ -1337,7 +1383,7 @@ export const PROJECT_CATEGORIES = ["All", "Specialised Data Cabling", "Network T
 
 /** Explicit, owner-confirmed category membership; never inferred from prose. */
 export const PROJECT_CATEGORY_SLUGS: Record<Exclude<(typeof PROJECT_CATEGORIES)[number], "All">, readonly string[]> = {
-  "Specialised Data Cabling": ["sun-international-head-office", "sapath-network-infrastructure", "exmile-student-accommodation", "marist-brothers-linmeyer", "specialised-data-cabling", "school-network-upgrade-and-training", "insurance-network-infrastructure"],
+  "Specialised Data Cabling": ["sun-international-head-office", "sapath-network-infrastructure", "exmile-student-accommodation", "marist-brothers-linmeyer", "specialised-data-cabling", "school-network-upgrade-and-training", "insurance-network-infrastructure", "fibre-network-projects"],
   "Network Troubleshooting": ["platinum-life-network-infrastructure-support", "specialised-data-cabling", "tiger-brands-fourways-cctv-support"],
   "Projector & AV Installation": ["tiger-brands-boardroom-technology", "projector-installations", "smart-boards-in-classrooms"],
   "Website Services": ["frederic-place-donated-website"],

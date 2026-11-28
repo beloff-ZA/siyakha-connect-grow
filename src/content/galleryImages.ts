@@ -7,7 +7,6 @@ import franchiseSignage from "@/assets/case-franchise-digital-signage.jpg";
 import franchiseWifi from "@/assets/case-franchise-wifi.jpg";
 import exmileCabling from "@/assets/case-exmile-cabling.jpg";
 import exmileRack from "@/assets/case-exmile-rack.jpg";
-import kwamashu from "@/assets/case-kwamashu-training-room.jpg";
 import jhbLab from "@/assets/case-jhb-computer-lab.jpg";
 import tasteMoz from "@/assets/case-taste-mozambique.jpg";
 import nikitaSite from "@/assets/team-nikita-site-check.png";
@@ -26,7 +25,6 @@ export const galleryImages: GalleryImage[] = [
   { src: retailPartnerPhoto.url, alt: "Privacy-edited retail premises view · ICT partner project context", caption: "Retail project context · people and vehicle identifiers obscured for privacy", location: "ICT partner project support" },
   { src: nikitaSite, alt: "Nikita Jacobs inspecting a labelled patch panel", caption: "Site check", location: "On-site" },
   { src: franchiseWifi, alt: "Wi-Fi access point install", caption: "Guest Wi-Fi rollout", location: "Retail" },
-  { src: kwamashu, alt: "Training room computer lab", caption: "Training facility", location: "Kwamashu" },
   { src: jhbLab, alt: "School computer lab install", caption: "Computer lab", location: "Johannesburg" },
   { src: exmileCabling, alt: "Cabling run through building", caption: "Cable tray run", location: "Student accommodation" },
   { src: franchiseSignage, alt: "Digital signage install", caption: "Digital signage", location: "Retail" },

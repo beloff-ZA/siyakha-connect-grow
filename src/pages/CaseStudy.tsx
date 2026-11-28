@@ -10,7 +10,7 @@ import ProjectServices from "@/components/site/ProjectServices";
 import ShareCaseStudy from "@/components/site/ShareCaseStudy";
 import SunInternationalGallery from "@/components/site/SunInternationalGallery";
 
-const COMPACT_GALLERY_SLUGS = new Set(["sun-international-head-office", "tiger-brands-boardroom-technology", "capital-air-randburg", "short-stay-guest-wifi", "sapath-network-infrastructure", "exmile-student-accommodation", "inco-creative-storage", "specialised-data-cabling", "projector-installations", "angolan-mining-business-forum", "smart-boards-in-classrooms", "school-network-upgrade-and-training", "pretoria-field-skills-development", "creative-display-and-workstation-supply", "edenvale-microsoft-365-data-restoration", "famous-brands-johannesburg-field-support", "always-on-it-helion-field-support", "insurance-network-infrastructure", "tiger-brands-fourways-cctv-support"]);
+const COMPACT_GALLERY_SLUGS = new Set(["sun-international-head-office", "tiger-brands-boardroom-technology", "capital-air-randburg", "short-stay-guest-wifi", "sapath-network-infrastructure", "exmile-student-accommodation", "inco-creative-storage", "specialised-data-cabling", "projector-installations", "angolan-mining-business-forum", "smart-boards-in-classrooms", "school-network-upgrade-and-training", "pretoria-field-skills-development", "creative-display-and-workstation-supply", "edenvale-microsoft-365-data-restoration", "famous-brands-johannesburg-field-support", "always-on-it-helion-field-support", "insurance-network-infrastructure", "tiger-brands-fourways-cctv-support", "fibre-network-projects", "57-internet-cafe-umlazi"]);
 
 const CaseStudy = () => {
   const { slug = "" } = useParams();
