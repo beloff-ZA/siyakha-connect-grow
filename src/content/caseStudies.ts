@@ -1248,6 +1248,26 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
+    slug: "rural-wireless-connectivity",
+    client: "Rural wireless connectivity",
+    title: "Rural Wireless Connectivity",
+    industry: "Connectivity",
+    location: "",
+    hero: "/project-photos/rural-wireless-mast-installation.webp",
+    heroPhoto: { alt: "Wireless equipment being prepared on site for mast mounting on a rural connectivity project", caption: "On-site preparation of wireless equipment for a rural connectivity project", width: 459, height: 724, portrait: true, preserveFullScene: true },
+    summary: "Siyakha worked on a rural wireless connectivity project, with mast-mounted wireless equipment prepared on site.",
+    problem: "",
+    solution: "",
+    process: [],
+    results: [],
+    services: ["Wireless Connectivity"],
+    factual: {
+      overview: "Siyakha worked on a rural wireless connectivity project, with mast-mounted wireless equipment prepared on site.",
+      scopeLabel: "Project scope",
+      scope: ["Rural wireless connectivity", "Mast-mounted wireless equipment prepared on site"],
+    },
+  },
+  {
     slug: "eve-on-board-guest-wifi-website-voip",
     client: "Eve on Board",
     title: "Eve on Board: Guest Wi-Fi, Website & VoIP Support",
@@ -1269,12 +1289,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     results: [],
     services: ["Guest Wi-Fi", "Website support", "VoIP and telephony services"],
     factual: {
-      overview: "Siyakha Technology Solutions previously assisted Eve on Board with guest Wi-Fi, website support, and VoIP and telephony services. This is a past project; Siyakha no longer provides support for it.",
+      overview: "Siyakha Technology Solutions previously assisted Eve on Board with guest Wi-Fi, website support, and VoIP and telephony services. Siyakha prepared failover Wi-Fi equipment for the sites. This is a past project; Siyakha no longer provides support for it.",
       scopeLabel: "Past project scope",
       scope: ["Guest Wi-Fi", "Website support", "VoIP and telephony services"],
     },
     gallery: [
       { src: eveNetworkEquipment.url, caption: "Network equipment from the project", alt: "Network equipment arranged on a table from the Eve on Board project", width: 1440, height: 810, enhanced: true },
+      { src: "/project-photos/eve-on-board-failover-kit-staging.webp", caption: "Failover Wi-Fi equipment staged for deployment · retouched photo", alt: "Failover Wi-Fi equipment staged for deployment, retouched photo from past Eve on Board work", width: 747, height: 1040, enhanced: true },
     ],
   },
 ];

@@ -12,15 +12,16 @@ describe("confirmed project scope", () => {
   });
 
   it("adds the November batch before Eve with all 27 bundled photos in their specified entries", () => {
-    expect(CASE_STUDIES.slice(-10, -2).map(s => s.slug)).toEqual(["smart-boards-in-classrooms", "school-network-upgrade-and-training", "pretoria-field-skills-development", "creative-display-and-workstation-supply", "edenvale-microsoft-365-data-restoration", "famous-brands-johannesburg-field-support", "frederic-place-donated-website", "always-on-it-helion-field-support"]);
+    expect(CASE_STUDIES.slice(-11, -3).map(s => s.slug)).toEqual(["smart-boards-in-classrooms", "school-network-upgrade-and-training", "pretoria-field-skills-development", "creative-display-and-workstation-supply", "edenvale-microsoft-365-data-restoration", "famous-brands-johannesburg-field-support", "frederic-place-donated-website", "always-on-it-helion-field-support"]);
     const used = CASE_STUDIES.flatMap(s => [s.hero, ...(s.gallery ?? []).map(g => g.src)]).filter(u => u.startsWith("/project-photos/"));
-    expect(new Set(used).size).toBe(33);
-    expect(used.length).toBe(33);
+    expect(new Set(used).size).toBe(35);
+    expect(used.length).toBe(35);
     expect(PROJECT_CATEGORY_SLUGS["Website Services"]).toEqual(["frederic-place-donated-website"]);
     expect(PROJECT_CATEGORY_SLUGS["Projector & AV Installation"]).toContain("smart-boards-in-classrooms");
     expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).toContain("school-network-upgrade-and-training");
     expect(getCaseStudy("specialised-data-cabling")?.gallery).toHaveLength(7);
-    expect(CASE_STUDIES[CASE_STUDIES.length - 2]?.slug).toBe("insurance-network-infrastructure");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 2]?.slug).toBe("rural-wireless-connectivity");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 3]?.slug).toBe("insurance-network-infrastructure");
     expect(PROJECT_CATEGORY_SLUGS["Specialised Data Cabling"]).toContain("insurance-network-infrastructure");
     expect(getCaseStudy("projector-installations")?.gallery?.[0]?.caption).toBe("InFocus projector installed by Siyakha");
   });
@@ -28,10 +29,10 @@ describe("confirmed project scope", () => {
   it("puts Sun first, the laptop showcase immediately before Eve last, preserving every other study's relative order", () => {
     expect(CASE_STUDIES[0]?.slug).toBe("sun-international-head-office");
     expect(CASE_STUDIES[CASE_STUDIES.length - 1]?.slug).toBe("eve-on-board-guest-wifi-website-voip");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 11]?.slug).toBe("projector-installations");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 12]?.slug).toBe("specialised-data-cabling");
-    expect(CASE_STUDIES[CASE_STUDIES.length - 13]?.slug).toBe("refurbished-laptop-sales");
-    expect(CASE_STUDIES.slice(1, -13).map(study => study.slug)).toEqual([
+    expect(CASE_STUDIES[CASE_STUDIES.length - 12]?.slug).toBe("projector-installations");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 13]?.slug).toBe("specialised-data-cabling");
+    expect(CASE_STUDIES[CASE_STUDIES.length - 14]?.slug).toBe("refurbished-laptop-sales");
+    expect(CASE_STUDIES.slice(1, -14).map(study => study.slug)).toEqual([
       "platinum-life-network-infrastructure-support",
       "taxi-fleet-advertising-wifi",
       "short-stay-guest-wifi",
@@ -110,7 +111,7 @@ describe("confirmed project scope", () => {
     expect(CASE_STUDIES.filter(item => item.slug === slug)).toHaveLength(1);
     expect(study?.client).toBe("Eve on Board");
     expect(study?.summary).toContain("This is a past project; Siyakha no longer provides support for it.");
-    expect(study?.factual?.overview).toBe(study?.summary);
+    expect(study?.factual?.overview).toBe(study?.summary?.replace("services. This is", "services. Siyakha prepared failover Wi-Fi equipment for the sites. This is"));
     expect(study?.services).toEqual(["Guest Wi-Fi", "Website support", "VoIP and telephony services"]);
     expect(study?.factual?.scope).toEqual(study?.services);
     expect(study?.location).toBe("");
@@ -126,7 +127,7 @@ describe("confirmed project scope", () => {
     const study = getCaseStudy("eve-on-board-guest-wifi-website-voip");
     expect(study?.hero).toMatch(/\/eve-on-board-historical-website\.webp$/);
     expect(study?.heroPhoto).toMatchObject({ width: 666, height: 1440, portrait: true, preserveFullScene: true });
-    expect(study?.gallery).toHaveLength(1);
+    expect(study?.gallery).toHaveLength(2);
     expect(study?.gallery?.[0]).toMatchObject({ src: expect.stringMatching(/\/eve-on-board-network-equipment\.webp$/), width: 1440, height: 810, enhanced: true });
   });
   it("adds one anonymous 20-taxi rollout with only confirmed scope and the two exact supplied photos", () => {

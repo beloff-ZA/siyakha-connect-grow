@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import HomeHero from "@/components/site/HomeHero";
 import { CAMPAIGN } from "@/content/decemberCleanup";
 import DivisionsBand from "@/components/site/DivisionsBand";
+import DigitalToolsBand from "@/components/site/DigitalToolsBand";
 import IndustriesBand from "@/components/site/IndustriesBand";
 import TrustBand from "@/components/site/TrustBand";
 import CaseStudiesTriad from "@/components/site/CaseStudiesTriad";
@@ -148,6 +149,7 @@ const Index = () => {
           </div>
         </section>
         <DivisionsBand />
+        <DigitalToolsBand />
         <IndustriesBand />
         <TrustBand />
         <LatestProjectFeature />
