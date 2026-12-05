@@ -2,6 +2,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.23.8";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { checkQuotas, clientIp, memoryAllow, normaliseText, readBoundedJson, rpcConsumer, type QuotaRule } from "../_shared/mailQuota.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 
@@ -16,6 +18,20 @@ function esc(s: unknown) {
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 }
+const QUOTA_PEPPER = Deno.env.get("MAIL_QUOTA_PEPPER") ?? "siyakha-mail-quota";
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
+const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const MAX_BODY_BYTES = 16 * 1024;
+
+export function enquiryRules(ip: string, email: string, message: string): QuotaRule[] {
+  return [
+    { bucket: "enquiry:global", subject: "all", limit: 60, windowSeconds: 3600 },
+    { bucket: "enquiry:ip", subject: ip, limit: 5, windowSeconds: 3600 },
+    { bucket: "enquiry:email", subject: email.toLowerCase(), limit: 3, windowSeconds: 86400 },
+    { bucket: "enquiry:dup", subject: `${email.toLowerCase()}|${normaliseText(message)}`, limit: 1, windowSeconds: 86400 },
+  ];
+}
+
 const isEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
 const EnquirySchema = z.object({
@@ -41,7 +57,11 @@ serve(async (req: Request) => {
   if (!RESEND_API_KEY) return json({ error: "Email service not configured" }, 500);
 
   try {
-    const parsed = EnquirySchema.safeParse(await req.json());
+    if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+    let body: unknown;
+    try { body = await readBoundedJson(req, MAX_BODY_BYTES); }
+    catch { return json({ error: "Invalid request." }, 400); }
+    const parsed = EnquirySchema.safeParse(body);
     if (!parsed.success) return json({ error: "Please complete all required fields and the verification check." }, 400);
     const {
       name, email, company, phone, region, clientType, timeline, role, message,
@@ -53,6 +73,15 @@ serve(async (req: Request) => {
     }
 
     if (!isEmail(email)) return json({ error: "A valid email is required." }, 400);
+
+    const ip = clientIp(req);
+    const outcome = SUPABASE_URL && SERVICE_KEY
+      ? await checkQuotas(enquiryRules(ip, email, message), rpcConsumer(createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } })), QUOTA_PEPPER)
+      : "unavailable";
+    if (outcome === "limited") return json({ error: "Too many enquiries. Please try again later or contact us on WhatsApp." }, 429);
+    if (outcome === "unavailable" && (!memoryAllow("enquiry:global", 20, 3600_000) || !memoryAllow(`enquiry:ip:${ip}`, 3, 3600_000))) {
+      return json({ error: "Too many enquiries. Please try again later or contact us on WhatsApp." }, 429);
+    }
 
     const subject = `Project enquiry — ${clientType || "General"} · ${region || "—"} · ${company || name}`;
     const html = `

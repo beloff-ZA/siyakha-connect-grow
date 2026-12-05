@@ -1,6 +1,26 @@
 // Public edge function — receives a quote request from /shop/quote
 // Emails Nikita and Accounts with the customer's cart + billing details.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { checkQuotas, clientIp, memoryAllow, normaliseText, readBoundedJson, rpcConsumer, type QuotaRule } from "../_shared/mailQuota.ts";
+
+const QUOTA_PEPPER = Deno.env.get("MAIL_QUOTA_PEPPER") ?? "siyakha-mail-quota";
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
+const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const MAX_BODY_BYTES = 256 * 1024;
+
+export function quoteRules(ip: string, email: string, fingerprint: string): QuotaRule[] {
+  return [
+    { bucket: "quote:global", subject: "all", limit: 60, windowSeconds: 3600 },
+    { bucket: "quote:ip", subject: ip, limit: 5, windowSeconds: 3600 },
+    { bucket: "quote:email", subject: email, limit: 3, windowSeconds: 86400 },
+    { bucket: "quote:dup", subject: `${email}|${fingerprint}`, limit: 1, windowSeconds: 86400 },
+  ];
+}
+/** Customer auto-confirmation: at most one per address per day. */
+export function confirmationRules(email: string): QuotaRule[] {
+  return [{ bucket: "quote:confirm", subject: email, limit: 1, windowSeconds: 86400 }];
+}
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 
@@ -150,7 +170,9 @@ serve(async (req) => {
   }
 
   try {
-    const payload = await req.json() as Payload;
+    let payload: Payload;
+    try { payload = await readBoundedJson(req, MAX_BODY_BYTES) as Payload; }
+    catch { return new Response(JSON.stringify({ error: "Invalid request." }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }); }
     const c = payload.customer;
     const errors: string[] = [];
     if (!c || !c.contactName || c.contactName.length < 2) errors.push("Contact name is required");
@@ -193,6 +215,18 @@ serve(async (req) => {
     const subject = `Quote request${cleanNeedSupport ? " — INSTALL SUPPORT" : ""} — ${cleanCustomer.company || cleanCustomer.contactName} (${cleanItems.length} item${cleanItems.length !== 1 ? "s" : ""})`;
 
 
+    const ip = clientIp(req);
+    const fingerprint = normaliseText(cleanItems.map((i) => `${i.sku || i.title}x${i.quantity}`).join(",") + "|" + cleanCustomer.notes);
+    const consume = SUPABASE_URL && SERVICE_KEY
+      ? rpcConsumer(createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } }))
+      : null;
+    const outcome = consume ? await checkQuotas(quoteRules(ip, cleanCustomer.email, fingerprint), consume, QUOTA_PEPPER) : "unavailable";
+    const limited = outcome === "limited" ||
+      (outcome === "unavailable" && (!memoryAllow("quote:global", 20, 3600_000) || !memoryAllow(`quote:ip:${ip}`, 3, 3600_000)));
+    if (limited) {
+      return new Response(JSON.stringify({ error: "Too many quote requests. Please try again later or contact us on WhatsApp." }), { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
@@ -207,11 +241,13 @@ serve(async (req) => {
     const data = await res.json();
     if (!res.ok) {
       console.error("Resend error", data);
-      return new Response(JSON.stringify({ error: "Failed to send", details: data }), { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      return new Response(JSON.stringify({ error: "Failed to send" }), { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
-    // Confirmation to the customer (best-effort, don't fail the request if this errors)
-    try {
+    // Confirmation to the customer (best-effort). Fails closed: sent only when the
+    // durable store confirms this address has not already been confirmed today.
+    const confirmOk = consume ? (await checkQuotas(confirmationRules(cleanCustomer.email), consume, QUOTA_PEPPER)) === "allowed" : false;
+    if (confirmOk) try {
       await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
