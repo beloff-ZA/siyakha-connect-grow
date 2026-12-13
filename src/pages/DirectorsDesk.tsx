@@ -7,15 +7,9 @@ import { enquiryHref } from "@/lib/leadForm";
 
 const BASE = "/media/directors-desk";
 
-const FEATURED = {
-  src: `${BASE}/directors-desk-2.webp`,
-  width: 665,
-  height: 878,
-  alt: "Two men standing side by side on a balcony with a glass railing, with a coastal city and the sea behind them.",
-};
-
 // Alt text describes the scene only; no names or places are inferred.
 const GALLERY = [
+  { file: "directors-desk-2.webp", width: 665, height: 878, alt: "Two men standing side by side on a balcony with a glass railing, with a coastal city and the sea behind them." },
   { file: "directors-desk-1.webp", width: 197, height: 244, alt: "Two men in blue workwear standing in a vehicle workshop beside a white vehicle, with tools on the floor." },
   { file: "directors-desk-3.webp", width: 659, height: 878, alt: "Three people seated at an outdoor table in a garden courtyard with a fountain; one gives a thumbs-up." },
   { file: "directors-desk-4.webp", width: 1170, height: 878, alt: "Three men and a young child gathered on a paved driveway with camping chairs and food, with vehicles parked behind them." },
@@ -69,16 +63,6 @@ const DirectorsDesk = () => (
           <p className="text-[17px] md:text-lg text-foreground">
             <strong>Nikita Jacobs, Director of Siyakha Technology Solutions</strong>
           </p>
-
-          <figure className="mt-8">
-            <img
-              src={FEATURED.src}
-              width={FEATURED.width}
-              height={FEATURED.height}
-              alt={FEATURED.alt}
-              className="block w-full max-w-[665px] h-auto mx-auto"
-            />
-          </figure>
 
           <p className={`${P} mt-10`}>
             <strong>Lord, may Your will be done.</strong>
@@ -187,19 +171,26 @@ const DirectorsDesk = () => (
             <h2 id="desk-photos" className="text-[11px] uppercase tracking-[0.28em] text-foreground/60 mb-8">
               Photographs
             </h2>
-            <ul className="columns-1 sm:columns-2 gap-4 [&>li]:mb-4 [&>li]:break-inside-avoid">
+            <ul className="grid grid-cols-[repeat(auto-fill,112px)] gap-3">
               {GALLERY.map((g) => (
                 <li key={g.file}>
-                  <img
-                    src={`${BASE}/${g.file}`}
-                    width={g.width}
-                    height={g.height}
-                    alt={g.alt}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ maxWidth: g.width }}
-                    className="block w-full h-auto mx-auto"
-                  />
+                  <a
+                    href={`${BASE}/${g.file}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View full-size photo: ${g.alt}`}
+                    className="flex h-28 w-28 items-center justify-center bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
+                  >
+                    <img
+                      src={`${BASE}/${g.file}`}
+                      width={g.width}
+                      height={g.height}
+                      alt={g.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-full w-full object-contain"
+                    />
+                  </a>
                 </li>
               ))}
             </ul>
