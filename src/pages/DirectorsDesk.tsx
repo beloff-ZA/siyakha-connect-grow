@@ -25,6 +25,13 @@ const GALLERY = [
   { file: "directors-desk-9.webp", width: 1560, height: 878, alt: "Four people posing in an airport departures hall: a woman seated in a wheelchair in front, with two men and a woman standing behind her." },
   { file: "directors-desk-10.webp", width: 1560, height: 878, alt: "Selfie of two men smiling in a hardware store aisle; one wears a cream hat." },
   { file: "directors-desk-11.webp", width: 659, height: 878, alt: "A man and a woman holding hands on a paved walkway beside a river, with trees behind them." },
+  { file: "directors-desk-12.webp", width: 659, height: 878, alt: "Three people standing together between two parked white cars on a paved driveway after dark." },
+  { file: "directors-desk-13.webp", width: 659, height: 878, alt: "Two men talking beside a weighted sled in a gym, with other people exercising in the background." },
+  { file: "directors-desk-14.webp", width: 916, height: 711, alt: "Selfie of four people smiling in the sunshine in front of a waterfall." },
+  { file: "directors-desk-15.webp", width: 683, height: 878, alt: "A man and a woman seated close together in a narrow boat on a canal lined with old buildings." },
+  { file: "directors-desk-16.webp", width: 659, height: 878, alt: "A group of adults and children seated around a long wooden restaurant table with food and drinks, smiling at the camera." },
+  { file: "directors-desk-17.webp", width: 170, height: 227, alt: "Another view of the same group seated around the long wooden restaurant table." },
+  { file: "directors-desk-18.webp", width: 494, height: 878, alt: "Selfie of two smiling men in white polo shirts seated indoors; one holds a round white wireless access point." },
 ];
 
 const P = "mt-6 text-[17px] md:text-lg leading-[1.75] text-foreground/85";
