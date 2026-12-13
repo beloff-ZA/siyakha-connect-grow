@@ -20,6 +20,7 @@ import About from "./pages/About";
 import AudiencePage from "./pages/AudiencePage";
 import CapabilityPage from "./pages/CapabilityPage";
 import Projects from "./pages/Projects";
+import DirectorsDesk from "./pages/DirectorsDesk";
 import BrandWifi from "./pages/BrandWifi";
 import ServicesIndex from "./pages/ServicesIndex";
 import ServiceDivisionPage from "./pages/ServiceDivisionPage";
@@ -163,6 +164,7 @@ function App() {
               <Route path="/schools" element={<Schools />} />
               <Route path="/cloud-networking" element={<CloudNetworking />} />
               <Route path="/about" element={<About />} />
+              <Route path="/directors-desk" element={<DirectorsDesk />} />
               <Route path="/brand-wifi" element={<BrandWifi />} />
 
               {/* Service divisions */}

@@ -146,6 +146,20 @@ const Index = () => {
         <TrustBand />
         <LatestProjectFeature />
         <CaseStudiesTriad />
+        <section aria-labelledby="desk-teaser" className="bg-background border-t border-border">
+          <div className="container mx-auto px-5 sm:px-6 lg:px-10 py-8 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.24em] text-foreground/60">Siyakha Director’s Desk · 13 December 2026</p>
+              <h2 id="desk-teaser" className="mt-2 font-display text-xl md:text-2xl text-foreground">Siyakha ’27: Back to Basics</h2>
+            </div>
+            <Link
+              to="/directors-desk"
+              className="inline-flex items-center gap-2 min-h-[44px] text-[13px] font-medium uppercase tracking-[0.16em] text-foreground underline underline-offset-4 hover:text-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+            >
+              Read the letter <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
         <section aria-labelledby="lower-cta" className="bg-ink text-ink-foreground">
           <div className="container mx-auto px-5 sm:px-6 lg:px-10 py-12 md:py-16 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-2xl">
